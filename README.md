@@ -9,7 +9,7 @@ scripts/build-iso.sh                 # -> result-iso/iso/ark-bios-nixos.iso (nix
 scripts/write-usb.sh /dev/sdX        # dd the ISO onto a whole USB stick (UEFI and legacy boot)
 ```
 
-Boot the ARK from the stick. The ISO runs `ark-bios apply -y` right after boot (`ark1550.bios.applyOnBoot`, only on boards with SMBIOS board_name `SHARKBAY`) and prints the result to the serial console COM1 (115200 8N1), ending with `ARK-BIOS: OK` or `ARK-BIOS: FAILED`; the same output is in `journalctl -u ark-bios-apply`. Then pull the stick and reboot. By hand:
+Boot the ARK from the stick. The ISO runs `ark-bios apply -y` right after boot (`ark1550.bios.applyOnBoot`, only on boards with SMBIOS board_name `SHARKBAY`) and prints the result to the serial console COM1 (115200 8N1), ending with `ARK-BIOS: OK` or `ARK-BIOS: FAILED`; the same output is in `journalctl -u ark-bios-apply`. If the RTC read before 2020 at boot, it adds `ARK-BIOS: WARNING CMOS/RTC reset`: the unit lost CMOS (usually a dead CMOS battery), the BIOS reloaded factory settings and will do so again after the next power loss. Then pull the stick and reboot. By hand:
 
 ```sh
 ark-bios status      # dump + what would change, writes nothing

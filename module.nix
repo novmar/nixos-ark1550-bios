@@ -156,11 +156,21 @@ in
         StandardError = "journal+console";
       };
       script = ''
+        # Read before NTP/the kernel can correct it: a lost CMOS starts the clock at 2013,
+        # and the BIOS then also reloads factory settings (typically a dead CMOS battery).
+        rtc=$(cat /sys/class/rtc/rtc0/since_epoch 2>/dev/null || true)
+        cmos() {
+          if [ -n "$rtc" ] && [ "$rtc" -lt 1577836800 ]; then
+            echo "ARK-BIOS: WARNING CMOS/RTC reset (clock $(date -u -d @"$rtc" +%F)), BIOS lost its settings - check the CMOS battery"
+          fi
+        }
         echo "ARK-BIOS: ark-bios apply -y ..."
         if ${ark-bios}/bin/ark-bios apply -y; then
           echo "ARK-BIOS: OK (details above; new values take effect after a reboot)"
+          cmos
         else
           echo "ARK-BIOS: FAILED (journalctl -u ark-bios-apply)"
+          cmos
           exit 1
         fi
       '';
