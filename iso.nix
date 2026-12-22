@@ -14,6 +14,8 @@ in
   ark1550.bios = {
     enable = true;
     clearPassword = true;
+    # Write the settings right after boot; the result goes to the serial console (COM1).
+    applyOnBoot = true;
     settings = {
       restore-ac-power-loss = "Power On";
       lan1-pxe-rom = "Enabled";
@@ -53,7 +55,8 @@ in
 
   services.getty.helpLine = lib.mkForce ''
 
-        ARK-1550 BIOS:  ark-bios status    what would change (writes nothing)
+        ARK-1550 BIOS:  applied automatically at boot (journalctl -u ark-bios-apply)
+                        ark-bios status    what would change (writes nothing)
                         ark-bios apply     writes /etc/ark-bios/settings + removes the password
         Backups: /root/ark-bios (and ark-bios/ on a Ventoy stick when booted from one)
   '';
