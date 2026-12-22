@@ -1,0 +1,12 @@
+# Zkopiruj jako local.nix (je v .gitignore) a uprav. Pouziva ho
+# scripts/build-iso.sh pro pristup do ISO po siti.
+{
+  # SSH klice pro roota.
+  rootAuthorizedKeys = [
+    "ssh-ed25519 AAAA... ja@pocitac"
+  ];
+
+  # Heslo roota pro SSH; null = jen klic. Pokud flashka pobezi v siti, kde
+  # jsou i cizi lide, radeji null.
+  rootPassword = null;
+}
