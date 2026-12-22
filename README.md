@@ -1,6 +1,18 @@
 # nixos-ark1550-bios
 
-Back up and set the BIOS of the Advantech ARK-1550 (MIO-5271, BIOS V1.10) straight from Linux, without the setup UI and without clear CMOS. It reads the SPI flash, lists every setup option, writes the chosen values, removes the administrator password and verifies the result. Every setup option is a NixOS option with its factory value and allowed values; whatever is set in Nix is exactly what `ark-bios apply` writes. Made for dozens of units without clicking through the BIOS.
+Back up and set the BIOS of the Advantech ARK-1550 (MIO-5271, BIOS V1.10 and V1.12) straight from Linux, without the setup UI and without clear CMOS. It reads the SPI flash, lists every setup option, writes the chosen values, removes the administrator password and verifies the result. Every setup option is a NixOS option with its factory value and allowed values; whatever is set in Nix is exactly what `ark-bios apply` writes. Made for dozens of units without clicking through the BIOS.
+
+## What you need
+
+Any x86_64 Linux with [Nix](https://nixos.org/download/) (not necessarily NixOS) and a few GB of free disk space for the build. Install Nix, open a new terminal and get the repo:
+
+```sh
+sh <(curl -L https://nixos.org/nix/install) --daemon   # official installer, see nixos.org/download
+git clone https://github.com/novmar/nixos-ark1550-bios && cd nixos-ark1550-bios
+cp local.nix.example local.nix                         # your SSH key / root password for the ISO
+```
+
+The scripts enable flakes themselves. For running `nix build` / `nix develop` by hand, add `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf` (or `/etc/nix/nix.conf`).
 
 ## Quick start
 
