@@ -32158,24 +32158,29 @@ null
 
 
 
-## ark1550\.bios\.version
+## ark1550\.bios\.versions
 
 
 
-Firmware version (directory in bios/versions)\. Option offsets are valid only
-for it; ` ark-bios ` writes nothing on other firmware\.
+Firmware versions (directories in bios/versions) the settings are written on\.
+Option types and docs come from the first one; every other listed version must
+have the same layout (variable, offset, values) for each option that is set,
+otherwise evaluation fails\. ` ark-bios ` writes nothing on firmware not listed\.
 
 
 
 *Type:*
-value “mio5271-v110” (singular enum)
+non-empty (list of (one of “mio5271-v110”, “mio5271-v112”))
 
 
 
 *Default:*
 
 ```nix
-"mio5271-v110"
+[
+  "mio5271-v110"
+  "mio5271-v112"
+]
 ```
 
 

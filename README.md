@@ -56,7 +56,7 @@ The boot order is not changed, it depends on the disk of the particular unit (by
         {
           ark1550.bios = {
             enable = true;                       # ark-bios + /etc/ark-bios/settings
-            version = "mio5271-v110";            # default
+            versions = [ "mio5271-v110" "mio5271-v112" ];  # default: all in bios/versions
             clearPassword = true;
             settings = {
               restore-ac-power-loss = "Power On";  # OneOf -> enum of labels
@@ -100,7 +100,14 @@ The data of one version lives in `bios/versions/<id>/`:
 
 `biosdump.py`, `biosset.py` and `ark-bios` compare the dump against every `info.json` and refuse unknown firmware.
 
-So far there is only `mio5271-v110`: ARK-1550 / MIO-5271, AMI Aptio 4.6.5, BIOS V1.10 (04/21/2014, `C500X005.ROM`), verified on three units with identical BIOS code.
+Known versions (same setup layout and factory values, different BIOS code):
+
+| id | BIOS | Date | ROM |
+|---|---|---|---|
+| `mio5271-v110` | V1.10 | 04/21/2014 | `C500X005.ROM` |
+| `mio5271-v112` | V1.12 | 01/12/2017 (startup text 01/23/2017) | `C500X007.ROM` |
+
+Both are ARK-1550 / MIO-5271, AMI Aptio 4.6.5. The module writes the same settings on every version in `ark1550.bios.versions` (default: all) and fails evaluation if a set option has a different layout in one of them.
 
 ### New BIOS version
 
@@ -108,7 +115,7 @@ So far there is only `mio5271-v110`: ARK-1550 / MIO-5271, AMI Aptio 4.6.5, BIOS 
 2. `nix develop -c bios/extract.py dump.bin <board>-v<version> --board <board>` writes `bios/versions/<id>/options.json` and `info.json`.
 3. Check the fingerprint on a second dump (another unit, or the same unit after saving settings in setup): `bios/biosdump.py dump2.bin` must recognise the version.
 4. Optionally `manual.json` (same format as `mio5271-v110`, descriptions in your own words); `extract.py` reports entries that match no option.
-5. `nix build .#docs && cp result docs/options.md`, commit. In NixOS then `ark1550.bios.version = "<id>"`.
+5. `nix build .#docs && cp result docs/options.md`, commit. The new version is then in the default `ark1550.bios.versions`; if its layout differs for a set option, evaluation says which.
 
 ## Checks
 
@@ -120,7 +127,7 @@ Against dumps (not in the repo): `biosset.py` with the lines from `/etc/ark-bios
 
 ## Safety
 
-- **Known firmware only.** The scripts check the SHA-256 of the BIOS code (for V1.10 `0xC50000`–end, past the NVRAM). On another unit or version they list and write nothing. `/etc/ark-bios/settings` also carries `Version=`, so settings meant for a different version are not written.
+- **Known firmware only.** The scripts check the SHA-256 of the BIOS code (`0xC50000`–end, past the NVRAM). On another unit or version they list and write nothing. `/etc/ark-bios/settings` also carries `Version=` (list of versions), so settings are not written on other firmware.
 - BIOS Lock must stay off (the default), otherwise writing from Linux is not possible.
 - Last resort: recovery via clear CMOS (switch SW3) or reprogramming the SPI flash from a backup with a programmer.
 

@@ -1,0 +1,320 @@
+{
+ "id": "mio5271-v112",
+ "board": "MIO-5271",
+ "rom_name": [
+  "C500X007.ROM"
+ ],
+ "sign_on": [
+  "ARK-1550 BIOS V1.12 (01/23/2017)"
+ ],
+ "smbios_bios": {
+  "vendor": "American Megatrends Inc.",
+  "version": "4.6.5",
+  "release_date": "01/12/2017"
+ },
+ "ami_fid": {
+  "bios_tag": "550032",
+  "firmware_guid": "76183244-C0C1-469A-ACB9-BD90CA0F0F87",
+  "core_version": "04.06",
+  "project_version": "00.32",
+  "build": "2017-01-12 09:24:00",
+  "oem_id": "ALASKA",
+  "oem_table_id": "A M I"
+ },
+ "flash_size": 16777216,
+ "flash_regions": {
+  "descriptor": [
+   "0x000000",
+   "0x001000"
+  ],
+  "bios": [
+   "0xC00000",
+   "0x1000000"
+  ],
+  "me": [
+   "0x003000",
+   "0xC00000"
+  ],
+  "gbe": [
+   "0x001000",
+   "0x003000"
+  ]
+ },
+ "fw_code": {
+  "start": "0xC50000",
+  "end": "0x1000000",
+  "sha256": "d44707c3e202ca6cdcb44a654e60d4f9f11dc5586185fde72ff0312dbeddcfa3"
+ },
+ "nvram": {
+  "ffs": "CEF5B9A3-476D-497F-9FDC-E98143E0422C",
+  "area": [
+   "0xC00000",
+   "0xC50000"
+  ],
+  "store_size": "0x20000"
+ },
+ "variables": [
+  {
+   "name": "AMICallback",
+   "guid": "9CF0F18E-7C7D-49DE-B5AA-BBBAD6B21007",
+   "size": 2
+  },
+  {
+   "name": "AMITSESetup",
+   "guid": "C811FA38-42C8-4579-A9BB-60E94EDDFB34",
+   "size": 81
+  },
+  {
+   "name": "AddBootOption",
+   "guid": "19D96D3F-6A6A-47D2-B195-7B2432DA3BE2",
+   "size": 46
+  },
+  {
+   "name": "AmiGopPolicySetupData",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 2
+  },
+  {
+   "name": "BootManager",
+   "guid": "B4909CF3-7B93-4751-9BD8-5BA8220B9BB2",
+   "size": 2
+  },
+  {
+   "name": "BootNowCount",
+   "guid": "052E6EB0-F240-42C5-8309-45874545C6B4",
+   "size": 2
+  },
+  {
+   "name": "BootOrder",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 2
+  },
+  {
+   "name": "DebuggerSerialPortsEnabledVar",
+   "guid": "97CA1A5B-B760-4D1F-A54B-D19092032C90",
+   "size": 1
+  },
+  {
+   "name": "DelBootOption",
+   "guid": "F6C73719-F34C-479C-B32F-277FCBBCFE4F",
+   "size": 2
+  },
+  {
+   "name": "DriverHealthCount",
+   "guid": "7459A7D4-6533-4480-BBA7-79E25A4443C9",
+   "size": 2
+  },
+  {
+   "name": "DriverHlthEnable",
+   "guid": "0885F288-418C-4BE1-A6AF-8BAD61DA08FE",
+   "size": 2
+  },
+  {
+   "name": "DriverManager",
+   "guid": "C0B4FB05-15E5-4588-9FE9-B3D39C067715",
+   "size": 2
+  },
+  {
+   "name": "DriverOrder",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 2
+  },
+  {
+   "name": "DrvHealthCtrlCnt",
+   "guid": "58279C2D-FB19-466E-B42E-CD437016DC25",
+   "size": 2
+  },
+  {
+   "name": "DynamicPageCount",
+   "guid": "B63BF800-F267-4F55-9217-E97FB3B69846",
+   "size": 2
+  },
+  {
+   "name": "IDESecDev",
+   "guid": "3DD0DE67-02D7-4129-914A-9F377CC34B0D",
+   "size": 144
+  },
+  {
+   "name": "IccAdvancedSetupDataVar",
+   "guid": "7B77FB8B-1E0D-4D7E-953F-3980A261E077",
+   "size": 74
+  },
+  {
+   "name": "LegacyDev",
+   "guid": "A56074DB-65FE-45F7-BD21-2D2BDD8E9652",
+   "size": 2
+  },
+  {
+   "name": "LegacyDevOrder",
+   "guid": "A56074DB-65FE-45F7-BD21-2D2BDD8E9652",
+   "size": 2
+  },
+  {
+   "name": "LegacyGroup",
+   "guid": "A56074DB-65FE-45F7-BD21-2D2BDD8E9652",
+   "size": 2
+  },
+  {
+   "name": "NBGopPlatformData",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 2
+  },
+  {
+   "name": "NBPlatformData",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 14
+  },
+  {
+   "name": "PNP0501_0_NV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 3
+  },
+  {
+   "name": "PNP0501_0_VV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 9
+  },
+  {
+   "name": "PNP0501_1_NV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 3
+  },
+  {
+   "name": "PNP0501_1_VV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 9
+  },
+  {
+   "name": "PNP0501_2_NV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 3
+  },
+  {
+   "name": "PNP0501_2_VV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 9
+  },
+  {
+   "name": "PNP0501_3_NV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 3
+  },
+  {
+   "name": "PNP0501_3_VV",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 9
+  },
+  {
+   "name": "PlatformLang",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 2
+  },
+  {
+   "name": "PlatformLangCodes",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 2
+  },
+  {
+   "name": "SbPlatformData",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 6
+  },
+  {
+   "name": "SecureBoot",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 1
+  },
+  {
+   "name": "SerialPortsEnabledVar",
+   "guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "size": 2
+  },
+  {
+   "name": "Setup",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 1184
+  },
+  {
+   "name": "SetupAmtFeatures",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 1
+  },
+  {
+   "name": "SetupCpuFeatures",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 34
+  },
+  {
+   "name": "SetupPlatformData",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 16
+  },
+  {
+   "name": "Shell",
+   "guid": "C57AD6B7-0515-40A8-9D21-551652854E37",
+   "size": 2
+  },
+  {
+   "name": "SystemAccess",
+   "guid": "E770BB69-BCB4-4D04-9E97-23FF9456FEAC",
+   "size": 1
+  },
+  {
+   "name": "TdtAdvancedSetupDataVar",
+   "guid": "7B77FB8B-1E0D-4D7E-953F-3980A261E076",
+   "size": 1
+  },
+  {
+   "name": "Timeout",
+   "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "size": 2
+  },
+  {
+   "name": "UsbMassDevNum",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 2
+  },
+  {
+   "name": "UsbMassDevValid",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 16
+  },
+  {
+   "name": "UsbSupport",
+   "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "size": 32
+  }
+ ],
+ "setup_module": {
+  "ffs": "899407D7-99FE-43D8-9A21-79EC328CAC21",
+  "ifr_sha256": "a53a5fb9632bd93b7f5aea98b49d2d0b9be9110ff6c7ce8450a5e7e6915f28d7"
+ },
+ "std_defaults": {
+  "ffs": "9221315B-30BB-46B5-813E-1B1BF4712BD3",
+  "variables": [
+   "AMITSESetup C811FA38-42C8-4579-A9BB-60E94EDDFB34",
+   "IccAdvancedSetupDataVar 7B77FB8B-1E0D-4D7E-953F-3980A261E077",
+   "PNP0501_0_NV 560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "PNP0501_1_NV 560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "PNP0501_2_NV 560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "PNP0501_3_NV 560BF58A-1E0D-4D7E-953F-2980A261E031",
+   "PlatformLang 8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "Setup 80E1202E-2697-4264-9CC9-80762C3E5863",
+   "Setup EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+   "Timeout 8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+   "UsbSupport EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9"
+  ]
+ },
+ "ifrextractor": "1.6.1",
+ "options": 1083,
+ "manual": {
+  "title": "ARK-1550 User Manual (Embedded IPC)",
+  "url": "https://advdownload.advantech.com/productfile/Downloadfile4/1-1CBEQUH/ARK-1550_User%20Manual(EN)_ed.2.PDF",
+  "edition": "2nd edition (2017); chapter 3 BIOS settings, pp. 21-51"
+ },
+ "bios_download": {
+  "url": null,
+  "version": "V1.12",
+  "note": "On its ARK-1550 support page Advantech publicly offers only manuals and drivers, no BIOS download. A newer version V1.17 (ARK-1550-S9A1E) is evidenced only by a BIOS menu attached on the Intel Community forum; the ROM file is not available."
+ }
+}

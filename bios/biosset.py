@@ -37,8 +37,8 @@ def main():
     allowed = set()
     for s in sets:
         if s.startswith("Version="):
-            # settings are written for a specific version (offsets); other firmware = nothing
-            if s[8:] != info["id"]:
+            # settings are written for specific versions (offsets); other firmware = nothing
+            if info["id"] not in s[8:].split(","):
                 sys.exit(f"settings are for {s[8:]}, firmware in the dump is {info['id']}")
             continue
         if s == "Password=clear":
