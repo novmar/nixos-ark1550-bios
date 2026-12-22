@@ -1,85 +1,86 @@
 #!/usr/bin/env bash
-# ark-bios: nastaveni BIOSu Advantech ARK-1550 (MIO-5271) ze skriptu, bez
-# klikani a bez clear CMOS. Verzi firmwaru pozna biosdump.py podle otisku kodu
-# BIOSu; na neznamem firmwaru nic nezapise.
+# ark-bios: set the BIOS of Advantech ARK-1550 (MIO-5271) from a script, without
+# the setup UI and without clear CMOS. biosdump.py identifies the firmware
+# version by the fingerprint of the BIOS code; on unknown firmware nothing is written.
 #
-#   ark-bios stav          dump + co by "obnov" zmenil (nic nezapisuje)
-#   ark-bios obnov [-y]    dump, zaloha, zapis nastaveni, overeni
+#   ark-bios status        dump + what "apply" would change (writes nothing)
+#   ark-bios apply [-y]    dump, backup, write the settings, verify
 #
-# Co se zapise, je v /etc/ark-bios/nastaveni (NixOS volby ark1550.bios), jinou
-# cestu jde dat v ARK_BIOS_NASTAVENI. Zalohy (dump pred/po, vypis nastaveni)
-# jdou do /root/ark-bios/<mac>/<cas> a pri bootu z Ventoy flashky i na ni.
+# What gets written is in /etc/ark-bios/settings (NixOS options ark1550.bios);
+# another path can be given in ARK_BIOS_SETTINGS. Backups (dump before/after,
+# settings listing) go to /root/ark-bios/<mac>/<time> and, when booted from a
+# Ventoy stick, to the stick as well.
 set -euo pipefail
 export PATH=@path@:$PATH
 
 share=@share@
-conf=${ARK_BIOS_NASTAVENI:-/etc/ark-bios/nastaveni}
+conf=${ARK_BIOS_SETTINGS:-/etc/ark-bios/settings}
 cmd=${1:-}; yes=${2:-}
-case "$cmd" in stav|obnov) ;; *) sed -n '2,11p' "$0"; exit 1;; esac
+case "$cmd" in status|apply) ;; *) sed -n '2,12p' "$0"; exit 1;; esac
 [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
-[ -r "$conf" ] || { echo "chybi $conf (NixOS volba ark1550.bios.enable)" >&2; exit 1; }
-# radky Setup+0x19E=1, Password=clear, Version=...; komentare za #
-mapfile -t nastaveni < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' "$conf")
+[ -r "$conf" ] || { echo "$conf is missing (NixOS option ark1550.bios.enable)" >&2; exit 1; }
+# lines Setup+0x19E=1, Password=clear, Version=...; comments after #
+mapfile -t settings < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' "$conf")
 
 iface=$(ls /sys/class/net | grep '^en' | sort | head -1)   # eno1 = LAN1
 mac=$(tr -d : < "/sys/class/net/$iface/address")
 work=/root/ark-bios/$mac/$(date +%F_%H%M%S)
 mkdir -p "$work"
 
-# lpc_ich a iTCO_wdt drzi oblast pameti, pres kterou flashrom cte SPI flash.
+# lpc_ich and iTCO_wdt hold the memory region flashrom reads the SPI flash through.
 modprobe -r iTCO_wdt lpc_ich 2>/dev/null || true
 
 echo "==> dump flash ($mac)"
-flashrom -p internal -r "$work/pred.bin" >"$work/flashrom-cteni.log" 2>&1 \
-  || { tail -5 "$work/flashrom-cteni.log"; exit 1; }
-python3 "$share/biosdump.py" "$work/pred.bin" > "$work/pred-nastaveni.txt"
+flashrom -p internal -r "$work/before.bin" >"$work/flashrom-read.log" 2>&1 \
+  || { tail -5 "$work/flashrom-read.log"; exit 1; }
+python3 "$share/biosdump.py" "$work/before.bin" > "$work/before-settings.txt"
 
-echo "==> zmeny proti $conf"
-cp "$conf" "$work/nastaveni"
-python3 "$share/biosset.py" "$work/pred.bin" "$work/novy.bin" "${nastaveni[@]}" | tee "$work/zmeny.txt"
+echo "==> changes against $conf"
+cp "$conf" "$work/settings"
+python3 "$share/biosset.py" "$work/before.bin" "$work/new.bin" "${settings[@]}" | tee "$work/changes.txt"
 
 save() {
-  # Ventoy drzi /dev/sdX1 pres device-mapper; zapisovat jde jen pres /dev/mapper.
-  # /dev/mapper/... se radi pred /dev/sdX1, a pres mapper to jde i za behu z Ventoy.
+  # Ventoy holds /dev/sdX1 through device-mapper; writing works only via /dev/mapper.
+  # /dev/mapper/... sorts before /dev/sdX1, and the mapper works even while running from Ventoy.
   dev=$(lsblk -rno PATH,LABEL,FSTYPE | awk '$2=="Ventoy" && $3=="exfat" {print $1}' | sort | head -1)
-  [ -n "$dev" ] || { echo "    (Ventoy flashka nenalezena, zaloha jen v $work)"; return; }
+  [ -n "$dev" ] || { echo "    (no Ventoy stick found, backup only in $work)"; return; }
   mnt=$(mktemp -d)
   if mount -t exfat "$dev" "$mnt" 2>/dev/null; then
     dst="$mnt/ark-bios/$mac/$(basename "$work")"
     if mkdir -p "$dst" && cp "$work"/* "$dst"/ && sync; then
-      echo "    zaloha i na flashce: ark-bios/$mac/$(basename "$work")"
+      echo "    backup also on the stick: ark-bios/$mac/$(basename "$work")"
     else
-      echo "    (na $dev nejde zapsat, zaloha jen v $work)"
+      echo "    (cannot write to $dev, backup only in $work)"
     fi
     umount "$mnt"
   else
-    echo "    ($dev nejde pripojit, zaloha jen v $work)"
+    echo "    (cannot mount $dev, backup only in $work)"
   fi
   rmdir "$mnt"
 }
 
-if cmp -s "$work/pred.bin" "$work/novy.bin"; then
-  echo "==> BIOS uz ma pozadovane nastaveni, neni co zapisovat"
+if cmp -s "$work/before.bin" "$work/new.bin"; then
+  echo "==> BIOS already has the requested settings, nothing to write"
   save; exit 0
 fi
-if [ "$cmd" = stav ]; then
-  echo "==> nic nezapsano (ark-bios obnov to zapise)"
+if [ "$cmd" = status ]; then
+  echo "==> nothing written (ark-bios apply writes it)"
   save; exit 0
 fi
 
 if [ "$yes" != "-y" ]; then
-  read -r -p "Zapsat do flash? Napis ano: " ok
-  [ "$ok" = ano ] || { echo "nic nezapsano"; save; exit 1; }
+  read -r -p "Write to flash? Type yes: " ok
+  [ "$ok" = yes ] || { echo "nothing written"; save; exit 1; }
 fi
 
-echo "==> zapis (jen BIOS region)"
-flashrom -p internal --ifd -i bios -w "$work/novy.bin" >"$work/flashrom-zapis.log" 2>&1 \
-  || { tail -5 "$work/flashrom-zapis.log"; save; exit 1; }
-flashrom -p internal -r "$work/po.bin" >>"$work/flashrom-zapis.log" 2>&1
-if cmp -s "$work/novy.bin" "$work/po.bin"; then
-  python3 "$share/biosdump.py" "$work/po.bin" > "$work/po-nastaveni.txt"
-  echo "==> HOTOVO, flash overena. Projevi se po restartu (reboot)."
+echo "==> writing (BIOS region only)"
+flashrom -p internal --ifd -i bios -w "$work/new.bin" >"$work/flashrom-write.log" 2>&1 \
+  || { tail -5 "$work/flashrom-write.log"; save; exit 1; }
+flashrom -p internal -r "$work/after.bin" >>"$work/flashrom-write.log" 2>&1
+if cmp -s "$work/new.bin" "$work/after.bin"; then
+  python3 "$share/biosdump.py" "$work/after.bin" > "$work/after-settings.txt"
+  echo "==> DONE, flash verified. Takes effect after a restart (reboot)."
 else
-  echo "!!! zpetne nactena flash se lisi od zapisovane, viz $work"; save; exit 1
+  echo "!!! flash read back differs from what was written, see $work"; save; exit 1
 fi
 save

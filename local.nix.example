@@ -1,12 +1,12 @@
-# Zkopiruj jako local.nix (je v .gitignore) a uprav. Pouziva ho
-# scripts/build-iso.sh pro pristup do ISO po siti.
+# Copy to local.nix (it is in .gitignore) and edit. Used by
+# scripts/build-iso.sh for network access to the ISO.
 {
-  # SSH klice pro roota.
+  # SSH keys for root.
   rootAuthorizedKeys = [
-    "ssh-ed25519 AAAA... ja@pocitac"
+    "ssh-ed25519 AAAA... me@computer"
   ];
 
-  # Heslo roota pro SSH; null = jen klic. Pokud flashka pobezi v siti, kde
-  # jsou i cizi lide, radeji null.
+  # Root password for SSH; null = key only. If the stick will run on a network
+  # shared with other people, better leave it null.
   rootPassword = null;
 }

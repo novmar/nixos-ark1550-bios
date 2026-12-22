@@ -1,7 +1,7 @@
 local.nix
 result*
 __pycache__/
-# Dumpy konkretnich kusu (MAC, zakodovana hesla) ani vytazky z firmwaru
-# (IFR, StdDefaults) sem nepatri; do gitu jdou jen bios/versions/*/*.json.
+# Dumps of individual units (MACs, encoded passwords) and firmware extracts
+# (IFR, StdDefaults) do not belong here; only bios/versions/*/*.json go into git.
 *.bin
 *.ifr.txt

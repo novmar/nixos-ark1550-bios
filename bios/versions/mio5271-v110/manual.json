@@ -2,12 +2,12 @@
  "manual": {
   "title": "ARK-1550 User Manual (Embedded IPC)",
   "url": "https://advdownload.advantech.com/productfile/Downloadfile4/1-1CBEQUH/ARK-1550_User%20Manual(EN)_ed.2.PDF",
-  "edition": "2. vydani (2017); kapitola 3 BIOS settings, str. 21-51"
+  "edition": "2nd edition (2017); chapter 3 BIOS settings, pp. 21-51"
  },
  "bios_download": {
   "url": null,
   "version": "V1.10",
-  "note": "Advantech na webu podpory pro ARK-1550 verejne nabizi jen manualy a ovladace, BIOS ke stazeni ne. Existenci novejsi verze V1.17 (ARK-1550-S9A1E) doklada jen BIOS menu prilozene na foru Intel Community; soubor ROM k dispozici neni."
+  "note": "On its ARK-1550 support page Advantech publicly offers only manuals and drivers, no BIOS download. A newer version V1.17 (ARK-1550-S9A1E) is evidenced only by a BIOS menu attached on the Intel Community forum; the ROM file is not available."
  },
  "sources": [
   "https://advdownload.advantech.com/productfile/Downloadfile4/1-1CBEQUH/ARK-1550_User%20Manual(EN)_ed.2.PDF",
@@ -20,357 +20,357 @@
   {
    "menu": "PCI Subsystem Settings",
    "prompt": "PCI Latency Timer",
-   "description": "Kolik taktu sbernice PCI smi zarizeni drzet sbernici, nez ji musi uvolnit. Vyssi hodnota = vetsi propustnost jednoho zarizeni, horsi odezva ostatnich.",
+   "description": "How many PCI bus clocks a device may hold the bus before it has to release it. Higher = more throughput for one device, worse response for the others.",
    "values": {},
    "page": 25
   },
   {
    "menu": "PCI Subsystem Settings",
    "prompt": "VGA Palette Snoop",
-   "description": "Zda maji dalsi karty sledovat zapisy do palety VGA (jen pro stare zachytne karty).",
+   "description": "Whether other cards should watch writes to the VGA palette (only for old capture cards).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 25
   },
   {
    "menu": "PCI Subsystem Settings",
    "prompt": "PERR# Generation",
-   "description": "Zda chyba parity na PCI vyvola signal PERR#.",
+   "description": "Whether a PCI parity error raises the PERR# signal.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 25
   },
   {
    "menu": "PCI Subsystem Settings",
    "prompt": "SERR# Generation",
-   "description": "Zda vazna systemova chyba na PCI vyvola signal SERR#.",
+   "description": "Whether a serious PCI system error raises the SERR# signal.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 25
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Relaxed Ordering",
-   "description": "Povoli zarizenim PCIe volnejsi poradi transakci (muze zrychlit prenosy).",
+   "description": "Lets PCIe devices use a looser transaction order (can speed up transfers).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Extended Tag",
-   "description": "Povoli 8bitove znacky transakci, tj. vic soubeznych pozadavku.",
+   "description": "Allows 8-bit transaction tags, i.e. more outstanding requests at once.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "No Snoop",
-   "description": "Povoli transakce bez kontroly koherence cache CPU.",
+   "description": "Allows transactions that skip the CPU cache coherence check.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Maximum Payload",
-   "description": "Nejvetsi velikost datove casti paketu PCIe. Auto = dle schopnosti zarizeni.",
+   "description": "Largest size of the data part of a PCIe packet. Auto = per device capabilities.",
    "values": {},
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Maximum Read Request",
-   "description": "Nejvetsi velikost jednoho cteciho pozadavku PCIe. Auto = dle zarizeni.",
+   "description": "Largest size of a single PCIe read request. Auto = per device.",
    "values": {},
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky PCIe (Active State Power Management) pro zarizeni za porty.",
+   "description": "Power saving of the PCIe link (Active State Power Management) for devices behind the ports.",
    "values": {
-    "Disabled": "bez uspory",
-    "Auto": "dle schopnosti linky",
-    "Force L0s": "vynutit stav L0s"
+    "Disabled": "no power saving",
+    "Auto": "per link capabilities",
+    "Force L0s": "force the L0s state"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Extended Synch",
-   "description": "Prodlouzena synchronizace linky (delsi trenovaci sekvence, pro mereni).",
+   "description": "Extended link synchronization (longer training sequence, for measurements).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Link Training Retry",
-   "description": "Kolikrat BIOS zkusi znovu natrenovat linku, kdyz se nepodari.",
+   "description": "How many times the BIOS retries training a link that failed.",
    "values": {},
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Link Training Timeout (uS)",
-   "description": "Jak dlouho (mikrosekundy) BIOS ceka pred kontrolou, zda se linka natrenovala.",
+   "description": "How long (microseconds) the BIOS waits before checking whether the link has trained.",
    "values": {},
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Unpopulated Links",
-   "description": "Co s porty bez pripojeneho zarizeni.",
+   "description": "What to do with ports that have no device attached.",
    "values": {
-    "Keep Link ON": "nechat linku napajenou",
-    "Disabled": "vypnout kvuli uspore"
+    "Keep Link ON": "keep the link powered",
+    "Disabled": "turn off to save power"
    },
    "page": 26
   },
   {
    "menu": "PCI Express Settings",
    "prompt": "Restore PCIE Registers",
-   "description": "Po probuzeni z S3 obnovi konfiguraci PCIe, kterou nenastavuje zadny ovladac.",
+   "description": "After resume from S3, restores the PCIe configuration that no driver sets up.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 26
   },
   {
    "menu": "ACPI Settings",
    "prompt": "Enable ACPI Auto Configuration",
-   "description": "BIOS sam sestavi nastaveni ACPI; pri zapnuti se rucni volby ACPI ignoruji.",
+   "description": "The BIOS builds the ACPI setup itself; when on, the manual ACPI options are ignored.",
    "values": {},
    "page": 27
   },
   {
    "menu": "ACPI Settings",
    "prompt": "Enable Hibernation",
-   "description": "Zda OS smi pouzit hibernaci (S4). Nekterym OS nemusi fungovat.",
+   "description": "Whether the OS may use hibernation (S4). May not work with some OSes.",
    "values": {},
    "page": 27
   },
   {
    "menu": "ACPI Settings",
    "prompt": "ACPI Sleep State",
-   "description": "Jaky stav uspani BIOS nabidne OS pri pozadavku na suspend.",
+   "description": "Which sleep state the BIOS offers the OS when it asks for suspend.",
    "values": {
-    "Suspend Disabled": "uspani nepovoleno",
-    "S1 only(CPU Stop Clock)": "jen S1, zastavi se hodiny CPU",
-    "S3 only(Suspend to RAM)": "jen S3, uspani do RAM",
-    "Both S1 and S3 available for OS to choose from": "OS si vybere S1 nebo S3"
+    "Suspend Disabled": "sleep not allowed",
+    "S1 only(CPU Stop Clock)": "S1 only, CPU clock stops",
+    "S3 only(Suspend to RAM)": "S3 only, suspend to RAM",
+    "Both S1 and S3 available for OS to choose from": "the OS picks S1 or S3"
    },
    "page": 27
   },
   {
    "menu": "ACPI Settings",
    "prompt": "Lock Legacy Resources",
-   "description": "Zamkne prostredky (IO/IRQ) starych zarizeni, aby je OS nepresouval.",
+   "description": "Locks the resources (IO/IRQ) of legacy devices so the OS does not move them.",
    "values": {},
    "page": 27
   },
   {
    "menu": "ACPI Settings",
    "prompt": "S3 Video Repost",
-   "description": "Po probuzeni z S3 znovu spusti video BIOS (VBIOS).",
+   "description": "Re-runs the video BIOS (VBIOS) after resume from S3.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 27
   },
   {
    "menu": "ACPI Settings",
    "prompt": "ACPI Low Power S0 Idle",
-   "description": "Hlasi OS podporu usporneho stavu S0 idle (connected standby).",
+   "description": "Reports to the OS support for the low-power S0 idle state (connected standby).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 27
   },
   {
    "menu": "Trusted Computing",
    "prompt": "Security Device Support",
-   "description": "Zapne podporu TPM v BIOSu a predani TPM do OS.",
+   "description": "Turns on TPM support in the BIOS and hands the TPM over to the OS.",
    "values": {
-    "Disable": "TPM se v BIOSu nepouziva",
-    "Enable": "TPM je aktivni"
+    "Disable": "TPM not used by the BIOS",
+    "Enable": "TPM is active"
    },
    "page": 28
   },
   {
    "menu": "S5 RTC Wake Settings",
    "prompt": "Wake system with Fixed Time",
-   "description": "Probuzeni z vypnuteho stavu (S5) hodinami RTC v pevne zadany cas (den/hodina/minuta/sekunda).",
+   "description": "Wake from the off state (S5) by the RTC at a fixed time (day/hour/minute/second).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 29
   },
   {
    "menu": "S5 RTC Wake Settings",
    "prompt": "Wake system with Dynamic Time",
-   "description": "Probuzeni z S5 po uplynuti zadaneho poctu minut od vypnuti.",
+   "description": "Wake from S5 after a given number of minutes since power-off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Hyper-threading",
-   "description": "Intel Hyper-Threading: dve vlakna na jadro.",
+   "description": "Intel Hyper-Threading: two threads per core.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Active Processor Cores",
-   "description": "Pocet aktivnich jader CPU.",
+   "description": "Number of active CPU cores.",
    "values": {
-    "All": "vsechna jadra"
+    "All": "all cores"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Limit CPUID Maximum",
-   "description": "Omezi nejvyssi hodnotu CPUID kvuli starym OS (napr. Windows NT). Pro moderni OS vypnout.",
+   "description": "Caps the highest CPUID value for old OSes (e.g. Windows NT). Turn off for modern OSes.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Execute Disable Bit",
-   "description": "Ochrana stranek proti spusteni kodu (NX/XD).",
+   "description": "Page protection against code execution (NX/XD).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Intel Virtualization Technology",
-   "description": "Hardwarova virtualizace Intel VT-x (nutna pro KVM apod.).",
+   "description": "Intel VT-x hardware virtualization (needed for KVM and the like).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Hardware Prefetcher",
-   "description": "Procesor sam prednacita data z pameti do cache.",
+   "description": "The processor prefetches data from memory into the cache on its own.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Adjacent Cache Line Prefetch",
-   "description": "K pozadovanemu radku cache se prednacte i sousedni.",
+   "description": "Along with the requested cache line, the neighbouring one is prefetched too.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 30
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Turbo Mode",
-   "description": "Intel Turbo Boost: kratkodobe zvyseni frekvence nad zakladni.",
+   "description": "Intel Turbo Boost: short-term frequency increase above base.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "CPU Configuration",
    "prompt": "EIST",
-   "description": "Enhanced Intel SpeedStep: OS meni frekvenci a napeti CPU podle zateze.",
+   "description": "Enhanced Intel SpeedStep: the OS changes CPU frequency and voltage with the load.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "CPU Configuration",
    "prompt": "CPU C states",
-   "description": "Zapne usporne stavy CPU C3 a hlubsi.",
+   "description": "Enables CPU power-saving states C3 and deeper.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "CPU Configuration",
    "prompt": "Package C State limit",
-   "description": "Nejhlubsi povoleny usporny stav celeho pouzdra CPU.",
+   "description": "Deepest allowed power-saving state of the whole CPU package.",
    "values": {
-    "AUTO": "dle CPU"
+    "AUTO": "per CPU"
    },
    "page": null
   },
   {
    "menu": "CPU Configuration",
    "prompt": "CPU AES",
-   "description": "Instrukce AES-NI pro hardwarove sifrovani.",
+   "description": "AES-NI instructions for hardware encryption.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "SATA Configuration",
    "prompt": "SATA Controller(s)",
-   "description": "Zapne nebo vypne radic SATA.",
+   "description": "Turns the SATA controller on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "SATA Mode Selection",
-   "description": "Rezim radice SATA.",
+   "description": "Mode of the SATA controller.",
    "values": {
-    "IDE": "kompatibilni rezim IDE",
-    "AHCI": "nativni AHCI (NCQ, hot plug), doporuceno pro Linux",
+    "IDE": "IDE compatibility mode",
+    "AHCI": "native AHCI (NCQ, hot plug), recommended for Linux",
     "RAID": "Intel RST RAID"
    },
    "page": 31
@@ -378,20 +378,20 @@
   {
    "menu": "SATA Configuration",
    "prompt": "Aggressive LPM Support",
-   "description": "Radic SATA smi uvadet linky do usporneho stavu (ALPM).",
+   "description": "The SATA controller may put links into a power-saving state (ALPM).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "SATA Controller Speed",
-   "description": "Nejvyssi rychlost linek SATA.",
+   "description": "Highest speed of the SATA links.",
    "values": {
-    "Default": "nejvyssi podporovana",
-    "Gen1": "1,5 Gb/s",
+    "Default": "highest supported",
+    "Gen1": "1.5 Gb/s",
     "Gen2": "3 Gb/s",
     "Gen3": "6 Gb/s"
    },
@@ -400,89 +400,89 @@
   {
    "menu": "SATA Configuration",
    "prompt": "Port 0",
-   "description": "Zapne nebo vypne port SATA 0.",
+   "description": "Turns SATA port 0 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Port 1",
-   "description": "Zapne nebo vypne port SATA 1.",
+   "description": "Turns SATA port 1 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Port 2",
-   "description": "Zapne nebo vypne port SATA 2.",
+   "description": "Turns SATA port 2 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Port 3",
-   "description": "Zapne nebo vypne port SATA 3.",
+   "description": "Turns SATA port 3 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Port 4",
-   "description": "Zapne nebo vypne port SATA 4.",
+   "description": "Turns SATA port 4 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Port 5",
-   "description": "Zapne nebo vypne port SATA 5.",
+   "description": "Turns SATA port 5 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "Hot Plug",
-   "description": "Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu).",
+   "description": "The port tells the OS it supports swapping disks while running (for a removable disk in a bay).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "External SATA",
-   "description": "Oznaci port jako externi eSATA.",
+   "description": "Marks the port as external eSATA.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 31
   },
   {
    "menu": "SATA Configuration",
    "prompt": "SATA Device Type",
-   "description": "Typ zarizeni na portu (rotacni disk nebo SSD).",
+   "description": "Type of device on the port (rotating disk or SSD).",
    "values": {
-    "Hard Disk Drive": "rotacni disk",
+    "Hard Disk Drive": "rotating disk",
     "Solid State Drive": "SSD"
    },
    "page": 31
@@ -490,653 +490,653 @@
   {
    "menu": "Intel(R) Rapid Start Technology",
    "prompt": "Intel(R) Rapid Start Technology",
-   "description": "Intel Rapid Start: z uspani S3 po case presune obsah RAM na SSD oddil a vypne se. Vyzaduje specialni oddil.",
+   "description": "Intel Rapid Start: after a while in S3 moves the RAM content to an SSD partition and powers off. Needs a special partition.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 32
   },
   {
    "menu": "AMT Configuration",
    "prompt": "Amt Wait Timer",
-   "description": "Doba cekani pred dotazem na bootovaci volby AMT (ASF_GET_BOOT_OPTIONS).",
+   "description": "Wait time before asking AMT for boot options (ASF_GET_BOOT_OPTIONS).",
    "values": {},
    "page": 33
   },
   {
    "menu": "AMT Configuration",
    "prompt": "Disable ME",
-   "description": "Docasne vypne Intel ME (soft disable).",
+   "description": "Temporarily turns Intel ME off (soft disable).",
    "values": {
-    "Disabled": "ME bezi",
-    "Enabled": "ME docasne vypnuto"
+    "Disabled": "ME running",
+    "Enabled": "ME temporarily off"
    },
    "page": 33
   },
   {
    "menu": "AMT Configuration",
    "prompt": "ASF",
-   "description": "Podpora standardu ASF pro hlaseni udalosti vzdalene sprave.",
+   "description": "Support for the ASF standard for reporting events to remote management.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 33
   },
   {
    "menu": "AMT Configuration",
    "prompt": "Activate Remote Assistance Process",
-   "description": "Spusti CIRA, tj. pripojeni AMT ke vzdalene konzoli spravce.",
+   "description": "Starts CIRA, i.e. AMT connecting to the administrator's remote console.",
    "values": {},
    "page": 33
   },
   {
    "menu": "AMT Configuration",
    "prompt": "USB Configure",
-   "description": "Zda lze AMT nakonfigurovat z USB klice.",
+   "description": "Whether AMT can be configured from a USB key.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 33
   },
   {
    "menu": "AMT Configuration",
    "prompt": "PET Progress",
-   "description": "Zda se posilaji udalosti PET o prubehu startu.",
+   "description": "Whether PET events about boot progress are sent.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 34
   },
   {
    "menu": "AMT Configuration",
    "prompt": "WatchDog",
-   "description": "Watchdog AMT, ktery hlida start BIOSu a OS.",
+   "description": "AMT watchdog that monitors the start of the BIOS and the OS.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 34
   },
   {
    "menu": "AMT Configuration",
    "prompt": "OS Timer",
-   "description": "Limit watchdogu AMT pro start OS.",
+   "description": "AMT watchdog limit for the OS start.",
    "values": {},
    "page": 34
   },
   {
    "menu": "AMT Configuration",
    "prompt": "BIOS Timer",
-   "description": "Limit watchdogu AMT pro beh BIOSu.",
+   "description": "AMT watchdog limit for the BIOS run.",
    "values": {},
    "page": 34
   },
   {
    "menu": "Firmware Update Configuration",
    "prompt": "Me FW Image Re-Flash",
-   "description": "Povoli prepsani firmwaru Intel ME (nutne pro jeho aktualizaci).",
+   "description": "Allows rewriting the Intel ME firmware (needed to update it).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 34
   },
   {
    "menu": "USB Configuration",
    "prompt": "Legacy USB Support",
-   "description": "Obsluha USB klavesnice a disku v BIOSu a v DOSu.",
+   "description": "Handling of USB keyboard and disks in the BIOS and in DOS.",
    "values": {
-    "Enabled": "zapnuto",
-    "Disabled": "vypnuto; USB jen pro EFI aplikace",
-    "Auto": "vypne se, kdyz neni zadne USB zarizeni"
+    "Enabled": "on",
+    "Disabled": "off; USB only for EFI applications",
+    "Auto": "turns off when no USB device is present"
    },
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "USB3.0 Support",
-   "description": "Podpora USB 3.0 (xHCI) v BIOSu.",
+   "description": "USB 3.0 (xHCI) support in the BIOS.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "XHCI Hand-off",
-   "description": "BIOS preda radic xHCI OS i bez jeho zadosti (obezlicka pro OS bez podpory).",
+   "description": "The BIOS hands the xHCI controller to the OS even without being asked (workaround for OSes without support).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "EHCI Hand-off",
-   "description": "BIOS preda radic EHCI OS i bez jeho zadosti (obezlicka pro OS bez podpory).",
+   "description": "The BIOS hands the EHCI controller to the OS even without being asked (workaround for OSes without support).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "USB transfer time-out",
-   "description": "Limit pro prenosy control, bulk a interrupt.",
+   "description": "Limit for control, bulk and interrupt transfers.",
    "values": {},
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "Device reset time-out",
-   "description": "Limit prikazu Start Unit pro USB disky.",
+   "description": "Limit of the Start Unit command for USB disks.",
    "values": {},
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "Device power-up delay",
-   "description": "Jak dlouho cekat, nez se zarizeni ohlasi radici. Auto = 100 ms pro korenovy port, u hubu dle deskriptoru.",
+   "description": "How long to wait for a device to report to the controller. Auto = 100 ms for a root port, per descriptor for hubs.",
    "values": {
-    "Auto": "vychozi hodnoty",
-    "Manual": "cas zadany v sekundach"
+    "Auto": "default values",
+    "Manual": "time given in seconds"
    },
    "page": 35
   },
   {
    "menu": "USB Configuration",
    "prompt": "USB Mass Storage Driver Support",
-   "description": "Ovladac USB disku v BIOSu.",
+   "description": "USB disk driver in the BIOS.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "USB Configuration",
    "prompt": "USB Precondition",
-   "description": "Pripravi radic a porty USB predem pro rychlejsi vyctu zarizeni.",
+   "description": "Prepares the USB controller and ports in advance for faster device enumeration.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 46
   },
   {
    "menu": "USB Configuration",
    "prompt": "XHCI Mode",
-   "description": "Rezim radice USB 3.0 (xHCI) a smerovani portu mezi EHCI a xHCI.",
+   "description": "Mode of the USB 3.0 (xHCI) controller and routing of ports between EHCI and xHCI.",
    "values": {
-    "Smart Auto": "dle predchoziho stavu OS",
-    "Auto": "BIOS prepne porty na xHCI, kdyz o to OS pozada",
-    "Enabled": "vse pres xHCI od startu",
-    "Disabled": "jen EHCI, USB 3.0 nefunguje",
-    "Manual": "rucni smerovani pinu"
+    "Smart Auto": "per previous OS state",
+    "Auto": "the BIOS switches the ports to xHCI when the OS asks",
+    "Enabled": "everything via xHCI from power-on",
+    "Disabled": "EHCI only, USB 3.0 does not work",
+    "Manual": "manual pin routing"
    },
    "page": 46
   },
   {
    "menu": "USB Configuration",
    "prompt": "BTCG",
-   "description": "Hradlovani hlavnich hodin (trunk clock gating) radice USB kvuli uspore.",
+   "description": "Trunk clock gating of the USB controller to save power.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 46
   },
   {
    "menu": "USB Configuration",
    "prompt": "USB Ports Per-Port Disable Control",
-   "description": "Povoli vypinani jednotlivych portu USB 0-13 zvlast.",
+   "description": "Allows turning off individual USB ports 0-13 separately.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 46
   },
   {
    "menu": "Embeded Controller Configuration",
    "prompt": "EC iManager WatchDog IRQ",
-   "description": "Preruseni, ktere pouziva watchdog v radici EC (iManager).",
+   "description": "Interrupt used by the watchdog in the EC (iManager).",
    "values": {
-    "Disable": "bez preruseni"
+    "Disable": "no interrupt"
    },
    "page": 36
   },
   {
    "menu": "Embeded Controller Configuration",
    "prompt": "EC Power Saving Mode",
-   "description": "Spotreba desky ve vypnutem stavu.",
+   "description": "Board power draw in the off state.",
    "values": {
-    "Normal": "bezny rezim (napr. Wake on LAN)",
-    "Deep Sleep": "minimalni spotreba, nektera buzeni nefunguji"
+    "Normal": "normal mode (e.g. Wake on LAN)",
+    "Deep Sleep": "lowest power draw, some wake sources do not work"
    },
    "page": 36
   },
   {
    "menu": "Embeded Controller Configuration",
    "prompt": "Backlight Enable Polarity",
-   "description": "Zpusob rizeni podsviceni panelu.",
+   "description": "How the panel backlight is controlled.",
    "values": {
-    "PWM": "pulzni sirkova modulace",
-    "DC mode": "stejnosmerne napeti"
+    "PWM": "pulse-width modulation",
+    "DC mode": "DC voltage"
    },
    "page": 36
   },
   {
    "menu": "Embeded Controller Configuration",
    "prompt": "EC Watch Dog Function",
-   "description": "Watchdog v EC, ktery po uplynuti casu restartuje stroj, pokud ho OS neobnovi.",
+   "description": "Watchdog in the EC that restarts the machine when its time runs out unless the OS refreshes it.",
    "values": {
-    "Disable": "vypnuto"
+    "Disable": "off"
    },
    "page": 36
   },
   {
    "menu": "Serial Port 1 Configuration",
    "prompt": "Serial Port",
-   "description": "Zapne nebo vypne seriovy port COM1.",
+   "description": "Turns serial port COM1 on or off.",
    "values": {},
    "page": 37
   },
   {
    "menu": "Serial Port 1 Configuration",
    "prompt": "Change Settings",
-   "description": "IO adresa a preruseni portu COM1.",
+   "description": "IO address and interrupt of port COM1.",
    "values": {
-    "Auto": "BIOS vybere sam"
+    "Auto": "the BIOS chooses"
    },
    "page": 37
   },
   {
    "menu": "Serial Port 2 Configuration",
    "prompt": "Serial Port",
-   "description": "Zapne nebo vypne seriovy port COM2.",
+   "description": "Turns serial port COM2 on or off.",
    "values": {},
    "page": 37
   },
   {
    "menu": "Serial Port 2 Configuration",
    "prompt": "Change Settings",
-   "description": "IO adresa a preruseni portu COM2.",
+   "description": "IO address and interrupt of port COM2.",
    "values": {
-    "Auto": "BIOS vybere sam"
+    "Auto": "the BIOS chooses"
    },
    "page": 37
   },
   {
    "menu": "Serial Port 2 Configuration",
    "prompt": "Choose Serial Port Mode",
-   "description": "Elektricke rozhrani portu COM2.",
+   "description": "Electrical interface of port COM2.",
    "values": {
     "RS-232 Mode": "RS-232",
-    "RS-422 Mode": "RS-422 (ctyrdratove)",
-    "RS-485 Mode": "RS-485 (dvoudratove, polovicni duplex)"
+    "RS-422 Mode": "RS-422 (four-wire)",
+    "RS-485 Mode": "RS-485 (two-wire, half duplex)"
    },
    "page": null
   },
   {
    "menu": "Serial Port 2 Configuration",
    "prompt": "Auto Flow Control",
-   "description": "Automaticke prepinani smeru vysilace u RS-485 na COM2.",
+   "description": "Automatic switching of the transmitter direction for RS-485 on COM2.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "Serial Port 3 Configuration",
    "prompt": "Serial Port",
-   "description": "Zapne nebo vypne seriovy port COM3.",
+   "description": "Turns serial port COM3 on or off.",
    "values": {},
    "page": 37
   },
   {
    "menu": "Serial Port 3 Configuration",
    "prompt": "Change Settings",
-   "description": "IO adresa a preruseni portu COM3.",
+   "description": "IO address and interrupt of port COM3.",
    "values": {
-    "Auto": "BIOS vybere sam"
+    "Auto": "the BIOS chooses"
    },
    "page": 37
   },
   {
    "menu": "Serial Port 3 Configuration",
    "prompt": "Choose Serial Port Mode",
-   "description": "Elektricke rozhrani portu COM3.",
+   "description": "Electrical interface of port COM3.",
    "values": {
     "RS-232 Mode": "RS-232",
-    "RS-422 Mode": "RS-422 (ctyrdratove)",
-    "RS-485 Mode": "RS-485 (dvoudratove, polovicni duplex)"
+    "RS-422 Mode": "RS-422 (four-wire)",
+    "RS-485 Mode": "RS-485 (two-wire, half duplex)"
    },
    "page": null
   },
   {
    "menu": "Serial Port 3 Configuration",
    "prompt": "Auto Flow Control",
-   "description": "Automaticke prepinani smeru vysilace u RS-485 na COM3.",
+   "description": "Automatic switching of the transmitter direction for RS-485 on COM3.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "Serial Port Console Redirection",
    "prompt": "Console Redirection",
-   "description": "Presmerovani konzole BIOSu na seriovy port (terminal, Windows EMS).",
+   "description": "Redirects the BIOS console to a serial port (terminal, Windows EMS).",
    "values": {},
    "page": 38
   },
   {
    "menu": "COM0",
    "prompt": "Terminal Type",
-   "description": "Emulace terminalu pro presmerovanou konzoli.",
+   "description": "Terminal emulation for the redirected console.",
    "values": {},
    "page": null
   },
   {
    "menu": "COM0",
    "prompt": "Bits per second",
-   "description": "Rychlost serioveho portu konzole.",
+   "description": "Speed of the console serial port.",
    "values": {},
    "page": null
   },
   {
    "menu": "COM0",
    "prompt": "Flow Control",
-   "description": "Rizeni toku dat na seriove konzoli.",
+   "description": "Flow control on the serial console.",
    "values": {
-    "None": "zadne",
-    "Hardware RTS/CTS": "hardwarove"
+    "None": "none",
+    "Hardware RTS/CTS": "hardware"
    },
    "page": null
   },
   {
    "menu": "COM0",
    "prompt": "Redirection After BIOS POST",
-   "description": "Zda presmerovani bezi i po POST.",
+   "description": "Whether redirection keeps running after POST.",
    "values": {
-    "Always Enable": "stale",
-    "BootLoader": "jen do spusteni zavadece"
+    "Always Enable": "always",
+    "BootLoader": "only until the boot loader starts"
    },
    "page": null
   },
   {
    "menu": "System Agent (SA) Configuration",
    "prompt": "VT-d",
-   "description": "Intel VT-d (IOMMU) pro predavani zarizeni virtualnim strojum a DMA ochranu.",
+   "description": "Intel VT-d (IOMMU) for passing devices to virtual machines and DMA protection.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 40
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "Graphics Turbo IMON Current",
-   "description": "Proudovy limit pro turbo integrovane grafiky.",
+   "description": "Current limit for the integrated graphics turbo.",
    "values": {},
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "Primary Display",
-   "description": "Ktera grafika bude primarni.",
+   "description": "Which graphics will be primary.",
    "values": {
-    "Auto": "automaticky",
-    "IGFX": "integrovana",
-    "PEG": "karta v PEG slotu",
-    "PCIE": "karta v PCIe slotu"
+    "Auto": "automatic",
+    "IGFX": "integrated",
+    "PEG": "card in the PEG slot",
+    "PCIE": "card in a PCIe slot"
    },
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "Internal Graphics",
-   "description": "Integrovana grafika Intel HD.",
+   "description": "Integrated Intel HD graphics.",
    "values": {
-    "Auto": "dle pritomnosti jine karty",
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Auto": "depending on whether another card is present",
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "Aperture Size",
-   "description": "Velikost okna grafiky v adresnim prostoru.",
+   "description": "Size of the graphics window in the address space.",
    "values": {},
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "DVMT Pre-Allocated",
-   "description": "Kolik RAM si integrovana grafika vyhradi napevno pri startu.",
+   "description": "How much RAM the integrated graphics reserves permanently at boot.",
    "values": {},
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "DVMT Total Gfx Mem",
-   "description": "Kolik RAM muze grafika celkem pouzit dynamicky.",
+   "description": "How much RAM the graphics may use dynamically in total.",
    "values": {},
    "page": 41
   },
   {
    "menu": "Graphics Configuration",
    "prompt": "Panel Power Enable",
-   "description": "Napajeni displejoveho panelu (eDP/LVDS) rizene grafikou.",
+   "description": "Power of the display panel (eDP/LVDS) controlled by the graphics.",
    "values": {},
    "page": 41
   },
   {
    "menu": "LCD Control",
    "prompt": "Secondary IGFX Boot Display",
-   "description": "Druhy displej pouzity behem startu.",
+   "description": "Second display used during boot.",
    "values": {
-    "Disabled": "zadny",
+    "Disabled": "none",
     "CRT": "VGA",
     "LVDS": "LVDS panel",
-    "EFP2": "digitalni vystup (HDMI)"
+    "EFP2": "digital output (HDMI)"
    },
    "page": 42
   },
   {
    "menu": "LCD Control",
    "prompt": "LVDS",
-   "description": "Vystup LVDS (volitelny panel).",
+   "description": "LVDS output (optional panel).",
    "values": {
-    "No LVDS": "vypnuto",
-    "LVDS": "zapnuto"
+    "No LVDS": "off",
+    "LVDS": "on"
    },
    "page": 42
   },
   {
    "menu": "LCD Control",
    "prompt": "LCD Panel Type",
-   "description": "Rozliseni pripojeneho panelu LVDS. VBIOS Default = nastaveni z video BIOSu.",
+   "description": "Resolution of the attached LVDS panel. VBIOS Default = setting from the video BIOS.",
    "values": {},
    "page": 42
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "LAN1 Controller",
-   "description": "Sitovy radic LAN1 (Intel I218).",
+   "description": "Network controller LAN1 (Intel I218).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "LAN2 Controller",
-   "description": "Sitovy radic LAN2 (Intel I210).",
+   "description": "Network controller LAN2 (Intel I210).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "LAN1 PXE Rom",
-   "description": "Bootovaci PXE ROM pro LAN1 (sitovy start).",
+   "description": "PXE boot ROM for LAN1 (network boot).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "LAN2 PXE Rom",
-   "description": "Bootovaci PXE ROM pro LAN2 (sitovy start).",
+   "description": "PXE boot ROM for LAN2 (network boot).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "Wake on LAN",
-   "description": "Probuzeni pres LAN1 ze spanku.",
+   "description": "Wake from sleep via LAN1.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "PCIE Wake From S5",
-   "description": "Zarizeni PCIe smi probudit stroj z vypnuteho stavu S5.",
+   "description": "PCIe devices may wake the machine from the off state S5.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "USB Wake From S4 Support",
-   "description": "USB smi probudit stroj z hibernace S4.",
+   "description": "USB may wake the machine from hibernation S4.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "SLP_S4 Assertion Width",
-   "description": "Minimalni delka signalu SLP_S4 (doba odpojeni napajeni pri prechodu do S4/S5).",
+   "description": "Minimum length of the SLP_S4 signal (how long power is cut when entering S4/S5).",
    "values": {},
    "page": 44
   },
   {
    "menu": "PCH-IO Configuration",
    "prompt": "Restore AC Power Loss",
-   "description": "Co dela stroj po navratu napajeni.",
+   "description": "What the machine does when power comes back.",
    "values": {
-    "Power Off": "zustane vypnuty",
-    "Power On": "zapne se",
-    "Last State": "vrati se do stavu pred vypadkem"
+    "Power Off": "stays off",
+    "Power On": "powers on",
+    "Last State": "returns to the state before the outage"
    },
    "page": 44
   },
   {
    "menu": "PCI Express Configuration",
    "prompt": "PCI Express Clock Gating",
-   "description": "Vypinani hodin nepouzitych korenovych portu PCIe.",
+   "description": "Stops the clock of unused PCIe root ports.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Configuration",
    "prompt": "DMI Link ASPM Control",
-   "description": "Uspora energie linky DMI mezi CPU a PCH.",
+   "description": "Power saving of the DMI link between CPU and PCH.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Configuration",
    "prompt": "DMI Link Extended Synch Control",
-   "description": "Prodlouzena synchronizace linky DMI.",
+   "description": "Extended synchronization of the DMI link.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Configuration",
    "prompt": "PCIe-USB Glitch W/A",
-   "description": "Obezlicka pro vadna USB zarizeni pripojena za porty PCIe/PEG.",
+   "description": "Workaround for faulty USB devices attached behind PCIe/PEG ports.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Configuration",
    "prompt": "Subtractive Decode",
-   "description": "Subtraktivni dekodovani: port prijima i nezarazene adresy (pro mosty na starou PCI).",
+   "description": "Subtractive decoding: the port also accepts unclaimed addresses (for bridges to legacy PCI).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 1",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 1.",
+   "description": "Hot swapping of a card on PCIe root port 1.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 1",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 1.",
+   "description": "Link power saving on PCIe root port 1.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 1",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 1.",
+   "description": "Link speed of PCIe root port 1.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1144,43 +1144,43 @@
   {
    "menu": "PCI Express Root Port 1",
    "prompt": "PCI Express Root Port 1",
-   "description": "Zapne nebo vypne korenovy port PCIe 1.",
+   "description": "Turns PCIe root port 1 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 2",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 2.",
+   "description": "Hot swapping of a card on PCIe root port 2.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 2",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 2.",
+   "description": "Link power saving on PCIe root port 2.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 2",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 2.",
+   "description": "Link speed of PCIe root port 2.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1188,43 +1188,43 @@
   {
    "menu": "PCI Express Root Port 2",
    "prompt": "PCI Express Root Port 2",
-   "description": "Zapne nebo vypne korenovy port PCIe 2.",
+   "description": "Turns PCIe root port 2 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 3",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 3.",
+   "description": "Hot swapping of a card on PCIe root port 3.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 3",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 3.",
+   "description": "Link power saving on PCIe root port 3.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 3",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 3.",
+   "description": "Link speed of PCIe root port 3.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1232,43 +1232,43 @@
   {
    "menu": "PCI Express Root Port 3",
    "prompt": "PCI Express Root Port 3",
-   "description": "Zapne nebo vypne korenovy port PCIe 3.",
+   "description": "Turns PCIe root port 3 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 4",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 4.",
+   "description": "Hot swapping of a card on PCIe root port 4.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 4",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 4.",
+   "description": "Link power saving on PCIe root port 4.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 4",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 4.",
+   "description": "Link speed of PCIe root port 4.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1276,33 +1276,33 @@
   {
    "menu": "PCI Express Root Port 5",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 5.",
+   "description": "Hot swapping of a card on PCIe root port 5.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 5",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 5.",
+   "description": "Link power saving on PCIe root port 5.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 5",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 5.",
+   "description": "Link speed of PCIe root port 5.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1310,43 +1310,43 @@
   {
    "menu": "PCI Express Root Port 5",
    "prompt": "PCI Express Root Port 5",
-   "description": "Zapne nebo vypne korenovy port PCIe 5.",
+   "description": "Turns PCIe root port 5 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 6",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 6.",
+   "description": "Hot swapping of a card on PCIe root port 6.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 6",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 6.",
+   "description": "Link power saving on PCIe root port 6.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 6",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 6.",
+   "description": "Link speed of PCIe root port 6.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1354,43 +1354,43 @@
   {
    "menu": "PCI Express Root Port 6",
    "prompt": "PCI Express Root Port 6",
-   "description": "Zapne nebo vypne korenovy port PCIe 6.",
+   "description": "Turns PCIe root port 6 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 7",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 7.",
+   "description": "Hot swapping of a card on PCIe root port 7.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 7",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 7.",
+   "description": "Link power saving on PCIe root port 7.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 7",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 7.",
+   "description": "Link speed of PCIe root port 7.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1398,43 +1398,43 @@
   {
    "menu": "PCI Express Root Port 7",
    "prompt": "PCI Express Root Port 7",
-   "description": "Zapne nebo vypne korenovy port PCIe 7.",
+   "description": "Turns PCIe root port 7 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 8",
    "prompt": "Hot Plug",
-   "description": "Vymena karty za chodu na korenovem portu PCIe 8.",
+   "description": "Hot swapping of a card on PCIe root port 8.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 8",
    "prompt": "ASPM Support",
-   "description": "Uspora energie linky na korenovem portu PCIe 8.",
+   "description": "Link power saving on PCIe root port 8.",
    "values": {
-    "Disabled": "bez uspory",
-    "L0s": "jen L0s",
-    "L1": "jen L1",
-    "L0sL1": "L0s i L1",
-    "Auto": "dle zarizeni"
+    "Disabled": "no power saving",
+    "L0s": "L0s only",
+    "L1": "L1 only",
+    "L0sL1": "L0s and L1",
+    "Auto": "per device"
    },
    "page": 45
   },
   {
    "menu": "PCI Express Root Port 8",
    "prompt": "PCIe Speed",
-   "description": "Rychlost linky korenoveho portu PCIe 8.",
+   "description": "Link speed of PCIe root port 8.",
    "values": {
-    "Auto": "nejvyssi mozna",
-    "Gen1": "2,5 GT/s",
+    "Auto": "highest possible",
+    "Gen1": "2.5 GT/s",
     "Gen2": "5 GT/s"
    },
    "page": 45
@@ -1442,117 +1442,117 @@
   {
    "menu": "PCI Express Root Port 8",
    "prompt": "PCI Express Root Port 8",
-   "description": "Zapne nebo vypne korenovy port PCIe 8.",
+   "description": "Turns PCIe root port 8 on or off.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 45
   },
   {
    "menu": "PCH Azalia Configuration",
    "prompt": "Azalia PME",
-   "description": "Zvukovy radic HD Audio smi budit system (PME).",
+   "description": "The HD Audio controller may wake the system (PME).",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 47
   },
   {
    "menu": "PCH Azalia Configuration",
    "prompt": "Azalia Docking Support",
-   "description": "Podpora dokovaci stanice pro HD Audio.",
+   "description": "Docking station support for HD Audio.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 47
   },
   {
    "menu": "Boot",
    "prompt": "Setup Prompt Timeout",
-   "description": "Kolik sekund se ceka na klavesu pro vstup do setupu. 65535 = cekat donekonecna.",
+   "description": "How many seconds to wait for a key to enter setup. 65535 = wait forever.",
    "values": {},
    "page": 48
   },
   {
    "menu": "Boot",
    "prompt": "Bootup NumLock State",
-   "description": "Stav NumLocku po zapnuti.",
+   "description": "NumLock state after power-on.",
    "values": {
-    "On": "zapnuto",
-    "Off": "vypnuto"
+    "On": "on",
+    "Off": "off"
    },
    "page": 48
   },
   {
    "menu": "Boot",
    "prompt": "Quiet Boot",
-   "description": "Misto hlasek POST se zobrazi logo vyrobce.",
+   "description": "Shows the vendor logo instead of POST messages.",
    "values": {},
    "page": 48
   },
   {
    "menu": "Boot",
    "prompt": "Fast Boot",
-   "description": "Rychly start: inicializuji se jen zarizeni nutna pro spusteni vybrane volby.",
+   "description": "Fast boot: only the devices needed to start the selected option are initialized.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "Boot",
    "prompt": "UEFI Boot",
-   "description": "Povoli start z UEFI zavadecu.",
+   "description": "Allows booting from UEFI boot loaders.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": null
   },
   {
    "menu": "CSM parameters",
    "prompt": "Launch CSM",
-   "description": "Modul kompatibility CSM pro start starych (legacy) OS a ROM.",
+   "description": "CSM compatibility module for booting legacy OSes and ROMs.",
    "values": {
-    "Disabled": "vypnuto",
-    "Enabled": "zapnuto"
+    "Disabled": "off",
+    "Enabled": "on"
    },
    "page": 48
   },
   {
    "menu": "CSM parameters",
    "prompt": "Boot option filter",
-   "description": "Z jakych typu zarizeni lze startovat.",
+   "description": "Which device types can be booted from.",
    "values": {
-    "UEFI and Legacy": "oboji",
-    "Legacy only": "jen legacy",
-    "UEFI only": "jen UEFI"
+    "UEFI and Legacy": "both",
+    "Legacy only": "legacy only",
+    "UEFI only": "UEFI only"
    },
    "page": null
   },
   {
    "menu": "CSM parameters",
    "prompt": "Launch PXE OpROM policy",
-   "description": "Ktera ROM sitoveho startu se spusti.",
+   "description": "Which network boot ROM is run.",
    "values": {
-    "Do not launch": "zadna",
-    "UEFI only": "jen UEFI",
-    "Legacy only": "jen legacy"
+    "Do not launch": "none",
+    "UEFI only": "UEFI only",
+    "Legacy only": "legacy only"
    },
    "page": null
   },
   {
    "menu": "CSM parameters",
    "prompt": "Launch Storage OpROM policy",
-   "description": "Ktera ROM diskovych radicu se spusti.",
+   "description": "Which disk controller ROM is run.",
    "values": {
-    "Do not launch": "zadna",
-    "UEFI only": "jen UEFI",
-    "Legacy only": "jen legacy"
+    "Do not launch": "none",
+    "UEFI only": "UEFI only",
+    "Legacy only": "legacy only"
    },
    "page": null
   }

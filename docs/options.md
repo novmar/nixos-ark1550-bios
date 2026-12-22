@@ -2,7 +2,7 @@
 
 
 
-Whether to enable ark-bios a /etc/ark-bios/nastaveni (zaloha a nastaveni BIOSu ARK-1550)\.
+Whether to enable ark-bios and /etc/ark-bios/settings (backup and setting of the ARK-1550 BIOS)\.
 
 
 
@@ -29,7 +29,7 @@ true
 
 ## ark1550\.bios\.clearPassword
 
-Smazat heslo spravce i uzivatele (promenna AMITSESetup)\.
+Remove the administrator and user password (variable AMITSESetup)\.
 
 
 
@@ -50,7 +50,7 @@ false
 
 
 
-Vysledne zapisy pro biosset\.py (` Setup+0x19E=1 `, ` Password=clear `)\.
+Resulting writes for biosset\.py (` Setup+0x19E=1 `, ` Password=clear `)\.
 
 
 
@@ -71,8 +71,8 @@ list of string *(read only)*
 
 
 
-Volby setupu BIOSu\. Klic je slug promptu, pri kolizi doplneny o menu,
-pripadne o offset\. ` null ` = hodnotu v BIOSu nemenit\.
+BIOS setup options\. The key is the slug of the prompt, on collision extended
+by the menu, or by the offset\. ` null ` = leave the value in the BIOS unchanged\.
 
 
 
@@ -95,11 +95,11 @@ submodule
 
 **Enable ACPI Auto Configuration** (menu ACPI Settings), ` Setup+0x011 `, 1 B\.
 
-BIOS sam sestavi nastaveni ACPI; pri zapnuti se rucni volby ACPI ignoruji\. (manual str\. 27)
+The BIOS builds the ACPI setup itself; when on, the manual ACPI options are ignored\. (manual p\. 27)
 
-Napoveda BIOSu: Enables or Disables BIOS ACPI Auto Configuration\.
+BIOS help: Enables or Disables BIOS ACPI Auto Configuration\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -122,11 +122,11 @@ null
 
 **Enable Hibernation** (menu ACPI Settings), ` Setup+0x015 `, 1 B\.
 
-Zda OS smi pouzit hibernaci (S4)\. Nekterym OS nemusi fungovat\. (manual str\. 27)
+Whether the OS may use hibernation (S4)\. May not work with some OSes\. (manual p\. 27)
 
-Napoveda BIOSu: Enables or Disables System ability to Hibernate (OS/S4 Sleep State)\. This option may be not effective with some OS\.
+BIOS help: Enables or Disables System ability to Hibernate (OS/S4 Sleep State)\. This option may be not effective with some OS\.
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -149,11 +149,11 @@ null
 
 **Enable NB CRID** (menu System Agent (SA) Configuration), ` Setup+0x314 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable NB CRID WorkAround\.
+BIOS help: Enable or disable NB CRID WorkAround\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -179,11 +179,11 @@ null
 
 **Enable PEG** (menu NB PCIe Configuration), ` Setup+0x2C2 `, 1 B\.
 
-Napoveda BIOSu: To enable or disable the PEG\.
+BIOS help: To enable or disable the PEG\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Enabled" ` = 1
@@ -210,11 +210,11 @@ null
 
 **Enable USB 3\.0 pins** (menu USB Configuration), ` Setup+0x1CD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable xHCI SuperSpeed support\.
+BIOS help: Enable or disable xHCI SuperSpeed support\.
 
-Tovarni hodnota: ` "Disable all Pins" `\.
+Factory value: ` "Disable all Pins" `\.
 
-Hodnoty:
+Values:
 
  - ` "Select Per-Pin" ` = 0
  - ` "Disable all Pins" ` = 1
@@ -241,11 +241,11 @@ null
 
 **Package C state demotion** (menu CPU Configuration), ` Setup+0x05D `, 1 B\.
 
-Napoveda BIOSu: Enable Package C state demotion\.
+BIOS help: Enable Package C state demotion\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -271,13 +271,13 @@ null
 
 **Package C State limit** (menu CPU Configuration), ` Setup+0x06B `, 1 B\.
 
-Nejhlubsi povoleny usporny stav celeho pouzdra CPU\.
+Deepest allowed power-saving state of the whole CPU package\.
 
-Napoveda BIOSu: Package C State limit
+BIOS help: Package C State limit
 
-Tovarni hodnota: ` "AUTO" `\.
+Factory value: ` "AUTO" `\.
 
-Hodnoty:
+Values:
 
  - ` "C0/C1" ` = 0
  - ` "C2" ` = 1
@@ -285,7 +285,7 @@ Hodnoty:
  - ` "C6" ` = 3
  - ` "C7" ` = 4
  - ` "C7s" ` = 5
- - ` "AUTO" ` = 255: dle CPU
+ - ` "AUTO" ` = 255: per CPU
 
 
 
@@ -308,11 +308,11 @@ null
 
 **Package C state undemotion** (menu CPU Configuration), ` Setup+0x05E `, 1 B\.
 
-Napoveda BIOSu: Enable Package C state undemotion
+BIOS help: Enable Package C state undemotion
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -338,11 +338,11 @@ null
 
 **Package power limit lock** (menu CPU Configuration), ` Setup+0x03C `, 1 B\.
 
-Napoveda BIOSu: When enabled, PACKAGE_POWER_LIMIT MSR will be locked and a reset will be required to unlock the register\.
+BIOS help: When enabled, PACKAGE_POWER_LIMIT MSR will be locked and a reset will be required to unlock the register\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -368,9 +368,9 @@ null
 
 **1-Core Ratio Limit** (menu CPU Configuration), ` Setup+0x03D `, 1 B\.
 
-Napoveda BIOSu: This limit is for 1 core active\. 0 means using the factory-configured value\.
+BIOS help: This limit is for 1 core active\. 0 means using the factory-configured value\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -393,11 +393,11 @@ null
 
 **10Sec Power Button OVR** (menu Platform Misc Configuration), ` Setup+0x423 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable 10Sec Power Button Override feature\. When enabled, Power button must be pressed for 10 seconds to cause an unconditional S5 transition(Power Button Override)\.
+BIOS help: Enable/Disable 10Sec Power Button Override feature\. When enabled, Power button must be pressed for 10 seconds to cause an unconditional S5 transition(Power Button Override)\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -423,9 +423,9 @@ null
 
 **2-Core Ratio Limit** (menu CPU Configuration), ` Setup+0x03E `, 1 B\.
 
-Napoveda BIOSu: This limit is for 2 cores active\. 0 means using the factory-configured value\.
+BIOS help: This limit is for 2 cores active\. 0 means using the factory-configured value\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -448,9 +448,9 @@ null
 
 **3-Core Ratio Limit** (menu CPU Configuration), ` Setup+0x03F `, 1 B\.
 
-Napoveda BIOSu: This limit is for 3 cores active\.  0 means using the factory-configured value\.
+BIOS help: This limit is for 3 cores active\.  0 means using the factory-configured value\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -473,9 +473,9 @@ null
 
 **4-Core Ratio Limit** (menu CPU Configuration), ` Setup+0x040 `, 1 B\.
 
-Napoveda BIOSu: This limit is for 4 cores active\.  0 means using the factory-configured value\.
+BIOS help: This limit is for 4 cores active\.  0 means using the factory-configured value\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -498,11 +498,11 @@ null
 
 **AC Brick Capacity** (menu PCH-IO Configuration), ` Setup+0x23B `, 1 B\.
 
-Napoveda BIOSu: Specify the AC Brick capacity
+BIOS help: Specify the AC Brick capacity
 
-Tovarni hodnota: ` "90W AC Brick" `\.
+Factory value: ` "90W AC Brick" `\.
 
-Hodnoty:
+Values:
 
  - ` "90W AC Brick" ` = 1
  - ` "65W AC Brick" ` = 2
@@ -529,11 +529,11 @@ null
 
 **Acitve Policy** (menu Policy Configuration), ` Setup+0x463 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Active Policy\.
+BIOS help: Enable/Disable Active Policy\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -559,11 +559,11 @@ null
 
 **ACPI 5\.0 CPPC Platform SCI** (menu Platform Misc Configuration), ` Setup+0x42D `, 1 B\.
 
-Napoveda BIOSu: Enable ACPI 5\.0 platform generation of SCI on CPPC command completion\. When Enabled, Platform generates GPE/SCI\. When Disabled\. Platform does not generate GPE/SCI and OS polls for command completion\.
+BIOS help: Enable ACPI 5\.0 platform generation of SCI on CPPC command completion\. When Enabled, Platform generates GPE/SCI\. When Disabled\. Platform does not generate GPE/SCI and OS polls for command completion\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -589,11 +589,11 @@ null
 
 **ACPI 5\.0 CPPC Support** (menu Platform Misc Configuration), ` Setup+0x42C `, 1 B\.
 
-Napoveda BIOSu: Enable ACPI 5\.0 Collaborative Control (CPPC) support\. When Enabled, Platform exposes CPPC interfaces to Operating System\. When Disabled, Platform exposes legacy (non-CPPC) proessor interfaces to Operating System\.
+BIOS help: Enable ACPI 5\.0 Collaborative Control (CPPC) support\. When Enabled, Platform exposes CPPC interfaces to Operating System\. When Disabled, Platform exposes legacy (non-CPPC) proessor interfaces to Operating System\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -619,11 +619,11 @@ null
 
 **ACPI CTDP BIOS** (menu CPU Configuration), ` Setup+0x064 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ACPI CTDP BIOS supoort
+BIOS help: Enable/Disable ACPI CTDP BIOS supoort
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -649,11 +649,11 @@ null
 
 **ACPI Debug** (menu Platform Misc Configuration), ` Setup+0x3FF `, 1 B\.
 
-Napoveda BIOSu: Open a memory buffer for storing debug strings\.Use method ADBG to write strings to buffer\.
+BIOS help: Open a memory buffer for storing debug strings\.Use method ADBG to write strings to buffer\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -679,16 +679,16 @@ null
 
 **ACPI Low Power S0 Idle** (menu ACPI Settings), ` Setup+0x018 `, 1 B\.
 
-Hlasi OS podporu usporneho stavu S0 idle (connected standby)\. (manual str\. 27)
+Reports to the OS support for the low-power S0 idle state (connected standby)\. (manual p\. 27)
 
-Napoveda BIOSu: Enable or Disable ACPI Low Power S0 Idle Support\.
+BIOS help: Enable or Disable ACPI Low Power S0 Idle Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -711,18 +711,18 @@ null
 
 **ACPI Sleep State** (menu ACPI Settings), ` Setup+0x012 `, 2 B\.
 
-Jaky stav uspani BIOS nabidne OS pri pozadavku na suspend\. (manual str\. 27)
+Which sleep state the BIOS offers the OS when it asks for suspend\. (manual p\. 27)
 
-Napoveda BIOSu: Select ACPI sleep state the system will enter when the SUSPEND button is pressed\.
+BIOS help: Select ACPI sleep state the system will enter when the SUSPEND button is pressed\.
 
-Tovarni hodnota: ` "S3 only(Suspend to RAM)" `\.
+Factory value: ` "S3 only(Suspend to RAM)" `\.
 
-Hodnoty:
+Values:
 
- - ` "Suspend Disabled" ` = 0: uspani nepovoleno
- - ` "S1 only(CPU Stop Clock)" ` = 1: jen S1, zastavi se hodiny CPU
- - ` "S3 only(Suspend to RAM)" ` = 2: jen S3, uspani do RAM
- - ` "Both S1 and S3 available for OS to choose from" ` = 3: OS si vybere S1 nebo S3
+ - ` "Suspend Disabled" ` = 0: sleep not allowed
+ - ` "S1 only(CPU Stop Clock)" ` = 1: S1 only, CPU clock stops
+ - ` "S3 only(Suspend to RAM)" ` = 2: S3 only, suspend to RAM
+ - ` "Both S1 and S3 available for OS to choose from" ` = 3: the OS picks S1 or S3
 
 
 
@@ -745,11 +745,11 @@ null
 
 **ACPI T State** (menu CPU Configuration), ` Setup+0x057 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ACPI T state support
+BIOS help: Enable/Disable ACPI T state support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -775,9 +775,9 @@ null
 
 **Activate Energy Ch0Dimm0** (menu Dram Power Meter), ` Setup+0x37B `, 1 B\.
 
-Napoveda BIOSu: Activate Energy Contribution, range\[255;0]\.
+BIOS help: Activate Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 172 `\.
+Factory value: ` 172 `\.
 
 
 
@@ -800,9 +800,9 @@ null
 
 **Activate Energy Ch0Dimm1** (menu Dram Power Meter), ` Setup+0x37A `, 1 B\.
 
-Napoveda BIOSu: Activate Energy Contribution, range\[255;0]\.
+BIOS help: Activate Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 172 `\.
+Factory value: ` 172 `\.
 
 
 
@@ -825,9 +825,9 @@ null
 
 **Activate Energy Ch1Dimm0** (menu Dram Power Meter), ` Setup+0x385 `, 1 B\.
 
-Napoveda BIOSu: Activate Energy Contribution, range\[255;0]\.
+BIOS help: Activate Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 172 `\.
+Factory value: ` 172 `\.
 
 
 
@@ -850,9 +850,9 @@ null
 
 **Activate Energy Ch1Dimm1** (menu Dram Power Meter), ` Setup+0x384 `, 1 B\.
 
-Napoveda BIOSu: Activate Energy Contribution, range\[255;0]\.
+BIOS help: Activate Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 172 `\.
+Factory value: ` 172 `\.
 
 
 
@@ -875,11 +875,11 @@ null
 
 **Activate Remote Assistance Process** (menu AMT Configuration), ` Setup+0x3DB `, 1 B\.
 
-Spusti CIRA, tj\. pripojeni AMT ke vzdalene konzoli spravce\. (manual str\. 33)
+Starts CIRA, i\.e\. AMT connecting to the administrator’s remote console\. (manual p\. 33)
 
-Napoveda BIOSu: Trigger CIRA boot\.
+BIOS help: Trigger CIRA boot\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -902,9 +902,9 @@ null
 
 **Active Memory Threshold** (menu Intel® Rapid Start Technology), ` Setup+0x3BB `, 4 B\.
 
-Napoveda BIOSu: Try to support RST when partition size > Active Page Threshold size in MB\. When setting to zero, it will be in AUTO mode and check if partition size is enough at S3 entry\.
+BIOS help: Try to support RST when partition size > Active Page Threshold size in MB\. When setting to zero, it will be in AUTO mode and check if partition size is enough at S3 entry\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -927,11 +927,11 @@ null
 
 **Active Page Threshold Support** (menu Intel® Rapid Start Technology), ` Setup+0x3BA `, 1 B\.
 
-Napoveda BIOSu: Support RST with small partition\.
+BIOS help: Support RST with small partition\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -957,15 +957,15 @@ null
 
 **Active Processor Cores** (menu CPU Configuration), ` Setup+0x036 `, 1 B\.
 
-Pocet aktivnich jader CPU\. (manual str\. 30)
+Number of active CPU cores\. (manual p\. 30)
 
-Napoveda BIOSu: Number of cores to enable in each processor package\.
+BIOS help: Number of cores to enable in each processor package\.
 
-Tovarni hodnota: ` "All" `\.
+Factory value: ` "All" `\.
 
-Hodnoty:
+Values:
 
- - ` "All" ` = 0: vsechna jadra
+ - ` "All" ` = 0: all cores
  - ` "1" ` = 1
  - ` "2" ` = 2
  - ` "3" ` = 3
@@ -991,11 +991,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x430 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1034,11 +1034,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x435 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1077,11 +1077,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x43A `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "63 C" `\.
+Factory value: ` "63 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1120,11 +1120,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x43F `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "63 C" `\.
+Factory value: ` "63 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1163,11 +1163,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x444 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "63 C" `\.
+Factory value: ` "63 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1206,11 +1206,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x449 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "63 C" `\.
+Factory value: ` "63 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1249,11 +1249,11 @@ null
 
 **Active Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x44E `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Active Thermal Trip Point\.
 
-Tovarni hodnota: ` "63 C" `\.
+Factory value: ` "63 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1292,11 +1292,11 @@ null
 
 **Active Trip Point 0** (menu Platform Thermal Configuration), ` Setup+0x221 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Trip Point 0 - the point in which the OS will turn the processor fan on Active Trip Point 0 Fan Speed\.
+BIOS help: This value controls the temperature of the ACPI Active Trip Point 0 - the point in which the OS will turn the processor fan on Active Trip Point 0 Fan Speed\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1335,9 +1335,9 @@ null
 
 **Active Trip Point 0 Fan Speed** (menu Platform Thermal Configuration), ` Setup+0x222 `, 1 B\.
 
-Napoveda BIOSu: Active Trip Point 0 Fan Speed in percentage\. Value must be betwen 0 (Fan off) - 100 (Max fan speed)\. This is the speed at which fan will run when Active Trip Point 0 is crossed\.
+BIOS help: Active Trip Point 0 Fan Speed in percentage\. Value must be betwen 0 (Fan off) - 100 (Max fan speed)\. This is the speed at which fan will run when Active Trip Point 0 is crossed\.
 
-Tovarni hodnota: ` 100 `\.
+Factory value: ` 100 `\.
 
 
 
@@ -1360,11 +1360,11 @@ null
 
 **Active Trip Point 1** (menu Platform Thermal Configuration), ` Setup+0x220 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Active Trip Point 1 - the point in which the OS will turn the processor fan on Active Trip Point 1 Fan Speed\.
+BIOS help: This value controls the temperature of the ACPI Active Trip Point 1 - the point in which the OS will turn the processor fan on Active Trip Point 1 Fan Speed\.
 
-Tovarni hodnota: ` "55 C" `\.
+Factory value: ` "55 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -1403,9 +1403,9 @@ null
 
 **Active Trip Point 1 Fan Speed** (menu Platform Thermal Configuration), ` Setup+0x223 `, 1 B\.
 
-Napoveda BIOSu: Active Trip Point 1 Fan Speed in percentage\. Value must be betwen 0 (Fan off) - 100 (Max fan speed)\. This value must be less than Active Trip Point 0 Fan speed\. This is the speed at which fan will run when Active Trip 1 is crossed\.
+BIOS help: Active Trip Point 1 Fan Speed in percentage\. Value must be betwen 0 (Fan off) - 100 (Max fan speed)\. This value must be less than Active Trip Point 0 Fan speed\. This is the speed at which fan will run when Active Trip 1 is crossed\.
 
-Tovarni hodnota: ` 75 `\.
+Factory value: ` 75 `\.
 
 
 
@@ -1428,9 +1428,9 @@ null
 
 **Adapter Input current** (menu PCH-IO Configuration), ` Setup+0x240 `, 2 B\.
 
-Napoveda BIOSu: Max adapter input current in milli Amps\.
+BIOS help: Max adapter input current in milli Amps\.
 
-Tovarni hodnota: ` 4740 `\.
+Factory value: ` 4740 `\.
 
 
 
@@ -1453,16 +1453,16 @@ null
 
 **Adjacent Cache Line Prefetch** (menu CPU Configuration), ` Setup+0x046 `, 1 B\.
 
-K pozadovanemu radku cache se prednacte i sousedni\. (manual str\. 30)
+Along with the requested cache line, the neighbouring one is prefetched too\. (manual p\. 30)
 
-Napoveda BIOSu: Enable the Mid Level Cache (L2) prefetching of adjacent cache lines\.
+BIOS help: Enable the Mid Level Cache (L2) prefetching of adjacent cache lines\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -1485,9 +1485,9 @@ null
 
 **ADSP Delay** (menu Platform Misc Configuration), ` Setup+0x409 `, 2 B\.
 
-Napoveda BIOSu: Delay after applying power to ADSP device\.
+BIOS help: Delay after applying power to ADSP device\.
 
-Tovarni hodnota: ` 200 `\.
+Factory value: ` 200 `\.
 
 
 
@@ -1510,16 +1510,16 @@ null
 
 **Aggressive LPM Support** (menu SATA Configuration), ` Setup+0x1D9 `, 1 B\.
 
-Radic SATA smi uvadet linky do usporneho stavu (ALPM)\. (manual str\. 31)
+The SATA controller may put links into a power-saving state (ALPM)\. (manual p\. 31)
 
-Napoveda BIOSu: Enable PCH to aggressively enter link power state\.
+BIOS help: Enable PCH to aggressively enter link power state\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -1540,13 +1540,13 @@ null
 
 
 
-**Alert Enable Lock** (menu bez titulku), ` Setup+0x22E `, 1 B\.
+**Alert Enable Lock** (menu without title), ` Setup+0x22E `, 1 B\.
 
-Napoveda BIOSu: Lock all Alert Enable settings
+BIOS help: Lock all Alert Enable settings
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1572,11 +1572,11 @@ null
 
 **Allow PERST\# GPIO Usage** (menu NB PCIe Configuration), ` Setup+0x30D `, 1 B\.
 
-Napoveda BIOSu: Enable or disable GPIO-based resets to PEG endpoint(s) during margin search, if needed
+BIOS help: Enable or disable GPIO-based resets to PEG endpoint(s) during margin search, if needed
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1602,11 +1602,11 @@ null
 
 **Alps Touchpad** (menu LPSS Configuration), ` Setup+0x256 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Alps Touchpad
+BIOS help: Enables/Disables the Alps Touchpad
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1632,11 +1632,11 @@ null
 
 **Alternate ID** (menu SATA Configuration), ` Setup+0x21E `, 1 B\.
 
-Napoveda BIOSu: Report alternate Device ID
+BIOS help: Report alternate Device ID
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1662,11 +1662,11 @@ null
 
 **Always re-search Gen3 Eq Preset** (menu NB PCIe Configuration), ` Setup+0x2C8 `, 1 B\.
 
-Napoveda BIOSu: Always re-search Gen3 Preset, even it has been done once\.
+BIOS help: Always re-search Gen3 Preset, even it has been done once\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1692,11 +1692,11 @@ null
 
 **Ambient Device** (menu DPTF Configuration), ` Setup+0x43E `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Ambient Thermal Device\.
+BIOS help: Enable/Disable Ambient Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -1722,11 +1722,11 @@ null
 
 **Amt Wait Timer** (menu AMT Configuration), ` Setup+0x3D9 `, 2 B\.
 
-Doba cekani pred dotazem na bootovaci volby AMT (ASF_GET_BOOT_OPTIONS)\. (manual str\. 33)
+Wait time before asking AMT for boot options (ASF_GET_BOOT_OPTIONS)\. (manual p\. 33)
 
-Napoveda BIOSu: Set timer to wait before sending ASF_GET_BOOT_OPTIONS\.
+BIOS help: Set timer to wait before sending ASF_GET_BOOT_OPTIONS\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -1749,13 +1749,13 @@ null
 
 **Aperture Size** (menu Graphics Configuration), ` Setup+0x2B8 `, 1 B\.
 
-Velikost okna grafiky v adresnim prostoru\. (manual str\. 41)
+Size of the graphics window in the address space\. (manual p\. 41)
 
-Napoveda BIOSu: Select the Aperture Size
+BIOS help: Select the Aperture Size
 
-Tovarni hodnota: ` "256MB" `\.
+Factory value: ` "256MB" `\.
 
-Hodnoty:
+Values:
 
  - ` "128MB" ` = 1
  - ` "256MB" ` = 2
@@ -1782,16 +1782,16 @@ null
 
 **ASF** (menu AMT Configuration), ` Setup+0x3E0 `, 1 B\.
 
-Podpora standardu ASF pro hlaseni udalosti vzdalene sprave\. (manual str\. 33)
+Support for the ASF standard for reporting events to remote management\. (manual p\. 33)
 
-Napoveda BIOSu: Enable/Disable Alert Specification Format\.
+BIOS help: Enable/Disable Alert Specification Format\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -1814,11 +1814,11 @@ null
 
 **ASPM L0s** (menu NB PCIe Configuration), ` Setup+0x2BC `, 1 B\.
 
-Napoveda BIOSu: Enable PCIe ASPM L0s\.
+BIOS help: Enable PCIe ASPM L0s\.
 
-Tovarni hodnota: ` "Both Root and Endpoint Ports" `\.
+Factory value: ` "Both Root and Endpoint Ports" `\.
 
-Hodnoty:
+Values:
 
  - ` "Root Port Only" ` = 1
  - ` "Endpoint Port Only" ` = 2
@@ -1845,11 +1845,11 @@ null
 
 **ASPM L0s** (menu NB PCIe Configuration), ` Setup+0x2BD `, 1 B\.
 
-Napoveda BIOSu: Enable PCIe ASPM L0s\.
+BIOS help: Enable PCIe ASPM L0s\.
 
-Tovarni hodnota: ` "Both Root and Endpoint Ports" `\.
+Factory value: ` "Both Root and Endpoint Ports" `\.
 
-Hodnoty:
+Values:
 
  - ` "Root Port Only" ` = 1
  - ` "Endpoint Port Only" ` = 2
@@ -1876,11 +1876,11 @@ null
 
 **ASPM L0s** (menu NB PCIe Configuration), ` Setup+0x2BE `, 1 B\.
 
-Napoveda BIOSu: Enable PCIe ASPM L0s\.
+BIOS help: Enable PCIe ASPM L0s\.
 
-Tovarni hodnota: ` "Both Root and Endpoint Ports" `\.
+Factory value: ` "Both Root and Endpoint Ports" `\.
 
-Hodnoty:
+Values:
 
  - ` "Root Port Only" ` = 1
  - ` "Endpoint Port Only" ` = 2
@@ -1907,19 +1907,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 1), ` Setup+0x0A4 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 1\. (manual str\. 45)
+Link power saving on PCIe root port 1\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -1942,19 +1942,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 2), ` Setup+0x0A5 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 2\. (manual str\. 45)
+Link power saving on PCIe root port 2\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -1977,19 +1977,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 3), ` Setup+0x0A6 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 3\. (manual str\. 45)
+Link power saving on PCIe root port 3\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2012,19 +2012,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 4), ` Setup+0x0A7 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 4\. (manual str\. 45)
+Link power saving on PCIe root port 4\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2047,19 +2047,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 5), ` Setup+0x0A8 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 5\. (manual str\. 45)
+Link power saving on PCIe root port 5\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2082,19 +2082,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 6), ` Setup+0x0A9 `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 6\. (manual str\. 45)
+Link power saving on PCIe root port 6\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2117,19 +2117,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 7), ` Setup+0x0AA `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 7\. (manual str\. 45)
+Link power saving on PCIe root port 7\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2152,19 +2152,19 @@ null
 
 **ASPM Support** (menu PCI Express Root Port 8), ` Setup+0x0AB `, 1 B\.
 
-Uspora energie linky na korenovem portu PCIe 8\. (manual str\. 45)
+Link power saving on PCIe root port 8\. (manual p\. 45)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "L0s" ` = 1: jen L0s
- - ` "L1" ` = 2: jen L1
- - ` "L0sL1" ` = 3: L0s i L1
- - ` "Auto" ` = 4: dle zarizeni
+ - ` "Disabled" ` = 0: no power saving
+ - ` "L0s" ` = 1: L0s only
+ - ` "L1" ` = 2: L1 only
+ - ` "L0sL1" ` = 3: L0s and L1
+ - ` "Auto" ` = 4: per device
 
 
 
@@ -2187,17 +2187,17 @@ null
 
 **ASPM Support** (menu PCI Express Settings), ` Setup+0x00A `, 1 B\.
 
-Uspora energie linky PCIe (Active State Power Management) pro zarizeni za porty\. (manual str\. 26)
+Power saving of the PCIe link (Active State Power Management) for devices behind the ports\. (manual p\. 26)
 
-Napoveda BIOSu: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
+BIOS help: Set the ASPM Level: Force L0s - Force all links to L0s State : AUTO - BIOS auto configure : DISABLE - Disables ASPM
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: bez uspory
- - ` "Force L0s" ` = 1: vynutit stav L0s
- - ` "Auto" ` = 55: dle schopnosti linky
+ - ` "Disabled" ` = 0: no power saving
+ - ` "Force L0s" ` = 1: force the L0s state
+ - ` "Auto" ` = 55: per link capabilities
 
 
 
@@ -2220,11 +2220,11 @@ null
 
 **Atmel TouchPanel** (menu LPSS Configuration), ` Setup+0x250 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Atmel TouchPanel
+BIOS help: Enables/Disables the Atmel TouchPanel
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2248,11 +2248,11 @@ null
 
 
 
-**Audio Delay** (menu bez titulku), ` Setup+0x407 `, 2 B\.
+**Audio Delay** (menu without title), ` Setup+0x407 `, 2 B\.
 
-Napoveda BIOSu: Delay after applying power to HD Audio(Realtek) codec device\.
+BIOS help: Delay after applying power to HD Audio(Realtek) codec device\.
 
-Tovarni hodnota: ` 200 `\.
+Factory value: ` 200 `\.
 
 
 
@@ -2275,11 +2275,11 @@ null
 
 **Audio DSP** (menu Audio DSP Configuration), ` Setup+0x29A `, 1 B\.
 
-Napoveda BIOSu: Control of the Audio DSP device\.
+BIOS help: Control of the Audio DSP device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2305,11 +2305,11 @@ null
 
 **Audio DSP Codec Select** (menu Audio DSP Configuration), ` Setup+0x29C `, 1 B\.
 
-Napoveda BIOSu: Select codec configuration\.
+BIOS help: Select codec configuration\.
 
-Tovarni hodnota: ` "Realtek" `\.
+Factory value: ` "Realtek" `\.
 
-Hodnoty:
+Values:
 
  - ` "Realtek" ` = 0
  - ` "Cirrus" ` = 1
@@ -2336,11 +2336,11 @@ null
 
 **Audio DSP D3 Power Gating** (menu Audio DSP Configuration), ` Setup+0x29B `, 1 B\.
 
-Napoveda BIOSu: Audio DSP D3 Power Gating in D3\.
+BIOS help: Audio DSP D3 Power Gating in D3\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2366,11 +2366,11 @@ null
 
 **Audio DSP Mode** (menu Audio DSP Configuration), ` Setup+0x29E `, 1 B\.
 
-Napoveda BIOSu: Audio DSP device will be exposed as ACPI or PCI device\.
+BIOS help: Audio DSP device will be exposed as ACPI or PCI device\.
 
-Tovarni hodnota: ` "ACPI Mode" `\.
+Factory value: ` "ACPI Mode" `\.
 
-Hodnoty:
+Values:
 
  - ` "PCI Mode" ` = 0
  - ` "ACPI Mode" ` = 1
@@ -2396,16 +2396,16 @@ null
 
 **Auto Flow Control** (menu Serial Port 2 Configuration), ` Setup+0x3F5 `, 1 B\.
 
-Automaticke prepinani smeru vysilace u RS-485 na COM2\.
+Automatic switching of the transmitter direction for RS-485 on COM2\.
 
-Napoveda BIOSu: Enable or Disable Auto Flow control
+BIOS help: Enable or Disable Auto Flow control
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -2428,16 +2428,16 @@ null
 
 **Auto Flow Control** (menu Serial Port 3 Configuration), ` Setup+0x3F6 `, 1 B\.
 
-Automaticke prepinani smeru vysilace u RS-485 na COM3\.
+Automatic switching of the transmitter direction for RS-485 on COM3\.
 
-Napoveda BIOSu: Enable or Disable Auto Flow control
+BIOS help: Enable or Disable Auto Flow control
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -2460,9 +2460,9 @@ null
 
 **Automatic Thermal Reporting** (menu Platform Thermal Configuration), ` Setup+0x21F `, 1 B\.
 
-Napoveda BIOSu: Configure _CRT, _PSV and _AC0 automatically based on values recommended in BWG’s Thermal Reporting for Thermal Management settings\. Set to Disabled for manual configuration\.
+BIOS help: Configure _CRT, _PSV and _AC0 automatically based on values recommended in BWG’s Thermal Reporting for Thermal Management settings\. Set to Disabled for manual configuration\.
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -2485,16 +2485,16 @@ null
 
 **Azalia Docking Support** (menu PCH Azalia Configuration), ` Setup+0x08A `, 1 B\.
 
-Podpora dokovaci stanice pro HD Audio\. (manual str\. 47)
+Docking station support for HD Audio\. (manual p\. 47)
 
-Napoveda BIOSu: Enable or disable Azalia Docking Support of Audio Controller\.
+BIOS help: Enable or disable Azalia Docking Support of Audio Controller\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -2517,16 +2517,16 @@ null
 
 **Azalia PME** (menu PCH Azalia Configuration), ` Setup+0x08B `, 1 B\.
 
-Zvukovy radic HD Audio smi budit system (PME)\. (manual str\. 47)
+The HD Audio controller may wake the system (PME)\. (manual p\. 47)
 
-Napoveda BIOSu: Enable or disable Power Management capability of Audio Controller\.
+BIOS help: Enable or disable Power Management capability of Audio Controller\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -2549,11 +2549,11 @@ null
 
 **Backlight Control** (menu LCD Control), ` Setup+0x2AD `, 1 B\.
 
-Napoveda BIOSu: Back Light Control Setting
+BIOS help: Back Light Control Setting
 
-Tovarni hodnota: ` "PWM Normal" `\.
+Factory value: ` "PWM Normal" `\.
 
-Hodnoty:
+Values:
 
  - ` "PWM Inverted" ` = 0
  - ` "GMBus Inverted" ` = 1
@@ -2581,16 +2581,16 @@ null
 
 **Backlight Enable Polarity** (menu Embeded Controller Configuration), ` Setup+0x3F3 `, 1 B\.
 
-Zpusob rizeni podsviceni panelu\. (manual str\. 36)
+How the panel backlight is controlled\. (manual p\. 36)
 
-Napoveda BIOSu: Switch Backlight Enable Polarity for PWM or DC mode
+BIOS help: Switch Backlight Enable Polarity for PWM or DC mode
 
-Tovarni hodnota: ` "DC mode" `\.
+Factory value: ` "DC mode" `\.
 
-Hodnoty:
+Values:
 
- - ` "PWM" ` = 0: pulzni sirkova modulace
- - ` "DC mode" ` = 1: stejnosmerne napeti
+ - ` "PWM" ` = 0: pulse-width modulation
+ - ` "DC mode" ` = 1: DC voltage
 
 
 
@@ -2613,11 +2613,11 @@ null
 
 **BDAT ACPI Table Support** (menu System Agent (SA) Configuration), ` Setup+0x315 `, 1 B\.
 
-Napoveda BIOSu: Enables support for the BDAT ACPI table\.
+BIOS help: Enables support for the BDAT ACPI table\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2643,11 +2643,11 @@ null
 
 **BIA** (menu LCD Control), ` Setup+0x2AE `, 1 B\.
 
-Napoveda BIOSu: >>Auto: GMCH Use VBT Default;             >>Level n: Enabled with Selected Aggressiveness Level\.
+BIOS help: >>Auto: GMCH Use VBT Default;             >>Level n: Enabled with Selected Aggressiveness Level\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Level 1" ` = 1
@@ -2678,11 +2678,11 @@ null
 
 **BIOS Interface Lock** (menu BIOS Security Configuration), ` Setup+0x093 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable BIOS Interface lockdown\.
+BIOS help: Enable or disable BIOS Interface lockdown\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2708,11 +2708,11 @@ null
 
 **BIOS Lock** (menu BIOS Security Configuration), ` Setup+0x091 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable BIOS lock enable (BLE) bit\.
+BIOS help: Enable or disable BIOS lock enable (BLE) bit\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2738,11 +2738,11 @@ null
 
 **BIOS Timer** (menu AMT Configuration), ` Setup+0x3E4 `, 2 B\.
 
-Limit watchdogu AMT pro beh BIOSu\. (manual str\. 34)
+AMT watchdog limit for the BIOS run\. (manual p\. 34)
 
-Napoveda BIOSu: Set BIOS watchdog timer\.
+BIOS help: Set BIOS watchdog timer\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -2765,11 +2765,11 @@ null
 
 **BIST Enable** (menu AMI Graphic Output Protocol Policy), ` Setup+0x49E `, 1 B\.
 
-Napoveda BIOSu: Starts or stops the BIST on the integrated display panel\.
+BIOS help: Starts or stops the BIST on the integrated display panel\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2793,15 +2793,15 @@ null
 
 
 
-**Bits per second** (menu bez titulku), ` Setup+0x46F `, 1 B\.
+**Bits per second** (menu without title), ` Setup+0x46F `, 1 B\.
 
-Rychlost serioveho portu konzole\.
+Speed of the console serial port\.
 
-Napoveda BIOSu: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
+BIOS help: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
 
-Tovarni hodnota: ` "115200" `\.
+Factory value: ` "115200" `\.
 
-Hodnoty:
+Values:
 
  - ` "9600" ` = 3
  - ` "19200" ` = 4
@@ -2830,13 +2830,13 @@ null
 
 **Bits per second** (menu COM0), ` Setup+0x46E `, 1 B\.
 
-Rychlost serioveho portu konzole\.
+Speed of the console serial port\.
 
-Napoveda BIOSu: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
+BIOS help: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
 
-Tovarni hodnota: ` "115200" `\.
+Factory value: ` "115200" `\.
 
-Hodnoty:
+Values:
 
  - ` "9600" ` = 3
  - ` "19200" ` = 4
@@ -2865,13 +2865,13 @@ null
 
 **Bits per second** (menu Console Redirection Settings), ` Setup+0x48D `, 1 B\.
 
-Rychlost serioveho portu konzole\.
+Speed of the console serial port\.
 
-Napoveda BIOSu: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
+BIOS help: Selects serial port transmission speed\. The speed must be matched on the other side\. Long or noisy lines may require lower speeds\.
 
-Tovarni hodnota: ` "115200" `\.
+Factory value: ` "115200" `\.
 
-Hodnoty:
+Values:
 
  - ` "9600" ` = 3
  - ` "19200" ` = 4
@@ -2899,11 +2899,11 @@ null
 
 **Bluetooth Support** (menu Audio DSP Configuration), ` Setup+0x29D `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Bluetooth Support
+BIOS help: Enables/Disables the Bluetooth Support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -2929,11 +2929,11 @@ null
 
 **Board Capability** (menu PCH-IO Configuration), ` Setup+0x084 `, 1 B\.
 
-Napoveda BIOSu: Board Capability - SUS_PWR_DN_ACK -> Send Disabled to PCH, DeepSx -> Show DeepSx Policies
+BIOS help: Board Capability - SUS_PWR_DN_ACK -> Send Disabled to PCH, DeepSx -> Show DeepSx Policies
 
-Tovarni hodnota: ` "SUS_PWR_DN_ACK" `\.
+Factory value: ` "SUS_PWR_DN_ACK" `\.
 
-Hodnoty:
+Values:
 
  - ` "SUS_PWR_DN_ACK" ` = 0
  - ` "DeepSx" ` = 1
@@ -2959,11 +2959,11 @@ null
 
 **Boot Option \#%d** (menu Boot), ` BootOrder+0x000 `, 2 B\.
 
-Napoveda BIOSu: Sets the system boot order
+BIOS help: Sets the system boot order
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
-Hodnoty:
+Values:
 
  - ` 0 ` () = 0
  - ` 1 ` () = 1
@@ -2989,11 +2989,11 @@ null
 
 **Boot Option \#%d** (menu Boot), ` LegacyDevOrder+0x000 `, 2 B\.
 
-Napoveda BIOSu: Sets the system boot order
+BIOS help: Sets the system boot order
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
-Hodnoty:
+Values:
 
  - ` 0 ` () = 0
  - ` 1 ` () = 1
@@ -3019,17 +3019,17 @@ null
 
 **Boot option filter** (menu CSM parameters), ` Setup+0x469 `, 1 B\.
 
-Z jakych typu zarizeni lze startovat\.
+Which device types can be booted from\.
 
-Napoveda BIOSu: This option controls what devices system can boot to
+BIOS help: This option controls what devices system can boot to
 
-Tovarni hodnota: ` "Legacy only" `\.
+Factory value: ` "Legacy only" `\.
 
-Hodnoty:
+Values:
 
- - ` "UEFI and Legacy" ` = 0: oboji
- - ` "Legacy only" ` = 1: jen legacy
- - ` "UEFI only" ` = 2: jen UEFI
+ - ` "UEFI and Legacy" ` = 0: both
+ - ` "Legacy only" ` = 1: legacy only
+ - ` "UEFI only" ` = 2: UEFI only
 
 
 
@@ -3052,11 +3052,11 @@ null
 
 **Boot performance mode** (menu CPU Configuration), ` Setup+0x048 `, 1 B\.
 
-Napoveda BIOSu: Select the performance state that the BIOS will set before OS handoff\.
+BIOS help: Select the performance state that the BIOS will set before OS handoff\.
 
-Tovarni hodnota: ` "Turbo Performance" `\.
+Factory value: ` "Turbo Performance" `\.
 
-Hodnoty:
+Values:
 
  - ` "Max Non-Turbo Performance" ` = 0
  - ` "Max Battery" ` = 1
@@ -3083,16 +3083,16 @@ null
 
 **Bootup NumLock State** (menu Boot), ` Setup+0x000 `, 1 B\.
 
-Stav NumLocku po zapnuti\. (manual str\. 48)
+NumLock state after power-on\. (manual p\. 48)
 
-Napoveda BIOSu: Select the keyboard NumLock state
+BIOS help: Select the keyboard NumLock state
 
-Tovarni hodnota: ` "Off" `\.
+Factory value: ` "Off" `\.
 
-Hodnoty:
+Values:
 
- - ` "Off" ` = 0: vypnuto
- - ` "On" ` = 1: zapnuto
+ - ` "Off" ` = 0: off
+ - ` "On" ` = 1: on
 
 
 
@@ -3115,9 +3115,9 @@ null
 
 **Brightnesst Setting** (menu AMI Graphic Output Protocol Policy), ` Setup+0x49A `, 4 B\.
 
-Napoveda BIOSu: Set Gop Brightnesst value
+BIOS help: Set Gop Brightnesst value
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -3140,16 +3140,16 @@ null
 
 **BTCG** (menu USB Configuration), ` Setup+0x1BD `, 1 B\.
 
-Hradlovani hlavnich hodin (trunk clock gating) radice USB kvuli uspore\. (manual str\. 46)
+Trunk clock gating of the USB controller to save power\. (manual p\. 46)
 
-Napoveda BIOSu: Enabling/disabling trunk clock gating\.
+BIOS help: Enabling/disabling trunk clock gating\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -3172,11 +3172,11 @@ null
 
 **C state Pre-Wake** (menu CPU Configuration), ` Setup+0x061 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable C state Pre-Wake feature
+BIOS help: Enable or disable C state Pre-Wake feature
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3202,11 +3202,11 @@ null
 
 **C1 state auto demotion** (menu CPU Configuration), ` Setup+0x059 `, 1 B\.
 
-Napoveda BIOSu: Processor will conditionally demote C3/C6/C7 requests to C1 based on uncore auto-demote information
+BIOS help: Processor will conditionally demote C3/C6/C7 requests to C1 based on uncore auto-demote information
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3232,11 +3232,11 @@ null
 
 **C1 state auto undemotion** (menu CPU Configuration), ` Setup+0x05B `, 1 B\.
 
-Napoveda BIOSu: Un-demotion from Demoted C1\.
+BIOS help: Un-demotion from Demoted C1\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3262,11 +3262,11 @@ null
 
 **C3 state auto demotion** (menu CPU Configuration), ` Setup+0x05C `, 1 B\.
 
-Napoveda BIOSu: Processor will conditionally demote C6/C7 requests to C3 based on uncore auto-demote information
+BIOS help: Processor will conditionally demote C6/C7 requests to C3 based on uncore auto-demote information
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3292,11 +3292,11 @@ null
 
 **C3 state auto undemotion** (menu CPU Configuration), ` Setup+0x05A `, 1 B\.
 
-Napoveda BIOSu: Un-demotion from Demoted C1\.
+BIOS help: Un-demotion from Demoted C1\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3322,11 +3322,11 @@ null
 
 **C6 Latency** (menu CPU Configuration), ` Setup+0x05F `, 1 B\.
 
-Napoveda BIOSu: Configure Short/Long latency for C6
+BIOS help: Configure Short/Long latency for C6
 
-Tovarni hodnota: ` "Short" `\.
+Factory value: ` "Short" `\.
 
-Hodnoty:
+Values:
 
  - ` "Short" ` = 0
  - ` "Long" ` = 1
@@ -3352,11 +3352,11 @@ null
 
 **C7 Latency** (menu CPU Configuration), ` Setup+0x060 `, 1 B\.
 
-Napoveda BIOSu: Configure Short/Long latency for C7
+BIOS help: Configure Short/Long latency for C7
 
-Tovarni hodnota: ` "Long" `\.
+Factory value: ` "Long" `\.
 
-Hodnoty:
+Values:
 
  - ` "Short" ` = 0
  - ` "Long" ` = 1
@@ -3380,11 +3380,11 @@ null
 
 **CER** (menu PCI Express Root Port 1), ` Setup+0x0C4 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3410,11 +3410,11 @@ null
 
 **CER** (menu PCI Express Root Port 2), ` Setup+0x0C5 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3440,11 +3440,11 @@ null
 
 **CER** (menu PCI Express Root Port 3), ` Setup+0x0C6 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3470,11 +3470,11 @@ null
 
 **CER** (menu PCI Express Root Port 4), ` Setup+0x0C7 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3500,11 +3500,11 @@ null
 
 **CER** (menu PCI Express Root Port 5), ` Setup+0x0C8 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3530,11 +3530,11 @@ null
 
 **CER** (menu PCI Express Root Port 6), ` Setup+0x0C9 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3560,11 +3560,11 @@ null
 
 **CER** (menu PCI Express Root Port 7), ` Setup+0x0CA `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3590,11 +3590,11 @@ null
 
 **CER** (menu PCI Express Root Port 8), ` Setup+0x0CB `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Correctable Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Correctable Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3620,11 +3620,11 @@ null
 
 **CFG lock** (menu CPU Configuration), ` Setup+0x06A `, 1 B\.
 
-Napoveda BIOSu: Configure MSR 0xE2\[15], CFG lock bit\.
+BIOS help: Configure MSR 0xE2\[15], CFG lock bit\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3650,11 +3650,11 @@ null
 
 **Ch Hash Interleaved Bit** (menu Memory Configuration), ` Setup+0x34E `, 1 B\.
 
-Napoveda BIOSu: Select the BIT to be used for Channel Interleaved mode\. NOTE: BIT7 will interlave the channels at a 2 cacheline granularity, BIT8 at 4 and BIT9 at 8\.
+BIOS help: Select the BIT to be used for Channel Interleaved mode\. NOTE: BIT7 will interlave the channels at a 2 cacheline granularity, BIT8 at 4 and BIT9 at 8\.
 
-Tovarni hodnota: ` "BIT07" `\.
+Factory value: ` "BIT07" `\.
 
-Hodnoty:
+Values:
 
  - ` "BIT06" ` = 0
  - ` "BIT07" ` = 1
@@ -3682,9 +3682,9 @@ null
 
 **Ch Hash Mask** (menu Memory Configuration), ` Setup+0x34C `, 2 B\.
 
-Napoveda BIOSu: Set the BIT(s) to be included in the XOR function\. NOTE: BIT mask corresponds to BITS\[19:6]
+BIOS help: Set the BIT(s) to be included in the XOR function\. NOTE: BIT mask corresponds to BITS\[19:6]
 
-Tovarni hodnota: ` 12494 `\.
+Factory value: ` 12494 `\.
 
 
 
@@ -3707,11 +3707,11 @@ null
 
 **Ch Hash Support** (menu Memory Configuration), ` Setup+0x34B `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Channel Hash Support\. NOTE: ONLY if Memory interleaved Mode\.
+BIOS help: Enable or disable Channel Hash Support\. NOTE: ONLY if Memory interleaved Mode\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3737,15 +3737,15 @@ null
 
 **Change Settings** (menu Serial Port 1 Configuration), ` PNP0501_0_NV+0x001 `, 1 B\.
 
-IO adresa a preruseni portu COM1\. (manual str\. 37)
+IO address and interrupt of port COM1\. (manual p\. 37)
 
-Napoveda BIOSu: Select an optimal setting for Super IO device\.
+BIOS help: Select an optimal setting for Super IO device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: BIOS vybere sam
+ - ` "Auto" ` = 0: the BIOS chooses
  - ` "IO=3F8h; IRQ=4;" ` = 1
  - ` "IO=3F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 2
  - ` "IO=2F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 3
@@ -3773,15 +3773,15 @@ null
 
 **Change Settings** (menu Serial Port 1 Configuration), ` PNP0501_1_NV+0x001 `, 1 B\.
 
-IO adresa a preruseni portu COM1\. (manual str\. 37)
+IO address and interrupt of port COM1\. (manual p\. 37)
 
-Napoveda BIOSu: Select an optimal setting for Super IO device\.
+BIOS help: Select an optimal setting for Super IO device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: BIOS vybere sam
+ - ` "Auto" ` = 0: the BIOS chooses
  - ` "IO=2F8h; IRQ=3;" ` = 1
  - ` "IO=3F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 2
  - ` "IO=2F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 3
@@ -3809,15 +3809,15 @@ null
 
 **Change Settings** (menu Serial Port 2 Configuration), ` PNP0501_2_NV+0x001 `, 1 B\.
 
-IO adresa a preruseni portu COM2\. (manual str\. 37)
+IO address and interrupt of port COM2\. (manual p\. 37)
 
-Napoveda BIOSu: Select an optimal setting for Super IO device\.
+BIOS help: Select an optimal setting for Super IO device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: BIOS vybere sam
+ - ` "Auto" ` = 0: the BIOS chooses
  - ` "IO=3E8h; IRQ=7;" ` = 1
  - ` "IO=3F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 2
  - ` "IO=2F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 3
@@ -3847,15 +3847,15 @@ null
 
 **Change Settings** (menu Serial Port 3 Configuration), ` PNP0501_3_NV+0x001 `, 1 B\.
 
-IO adresa a preruseni portu COM3\. (manual str\. 37)
+IO address and interrupt of port COM3\. (manual p\. 37)
 
-Napoveda BIOSu: Select an optimal setting for Super IO device\.
+BIOS help: Select an optimal setting for Super IO device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: BIOS vybere sam
+ - ` "Auto" ` = 0: the BIOS chooses
  - ` "IO=2E8h; IRQ=7;" ` = 1
  - ` "IO=3F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 2
  - ` "IO=2F8h; IRQ=3,4,5,6,7,10,11,12;" ` = 3
@@ -3885,11 +3885,11 @@ null
 
 **Channel A DIMM Control** (menu Memory Configuration), ` Setup+0x32C `, 1 B\.
 
-Napoveda BIOSu: Enable or disable dimms on channel A\.
+BIOS help: Enable or disable dimms on channel A\.
 
-Tovarni hodnota: ` "Disable DIMM1" `\.
+Factory value: ` "Disable DIMM1" `\.
 
-Hodnoty:
+Values:
 
  - ` "Enable Both DIMMS" ` = 0
  - ` "Disable DIMM0" ` = 1
@@ -3917,11 +3917,11 @@ null
 
 **Channel B DIMM Control** (menu Memory Configuration), ` Setup+0x32D `, 1 B\.
 
-Napoveda BIOSu: Enable or disable dimms on Channel B\.
+BIOS help: Enable or disable dimms on Channel B\.
 
-Tovarni hodnota: ` "Disable Both DIMMS" `\.
+Factory value: ` "Disable Both DIMMS" `\.
 
-Hodnoty:
+Values:
 
  - ` "Enable Both DIMMS" ` = 0
  - ` "Disable DIMM0" ` = 1
@@ -3949,11 +3949,11 @@ null
 
 **CHAP Device (B0:D7:F0)** (menu System Agent (SA) Configuration), ` Setup+0x310 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable SA CHAP Device\.
+BIOS help: Enable or disable SA CHAP Device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -3979,17 +3979,17 @@ null
 
 **Choose Serial Port Mode** (menu Serial Port 2 Configuration), ` Setup+0x3F7 `, 1 B\.
 
-Elektricke rozhrani portu COM2\.
+Electrical interface of port COM2\.
 
-Napoveda BIOSu: Change the Serial Port Mode\.
+BIOS help: Change the Serial Port Mode\.
 
-Tovarni hodnota: ` "RS-232 Mode" `\.
+Factory value: ` "RS-232 Mode" `\.
 
-Hodnoty:
+Values:
 
  - ` "RS-232 Mode" ` = 0: RS-232
- - ` "RS-422 Mode" ` = 1: RS-422 (ctyrdratove)
- - ` "RS-485 Mode" ` = 2: RS-485 (dvoudratove, polovicni duplex)
+ - ` "RS-422 Mode" ` = 1: RS-422 (four-wire)
+ - ` "RS-485 Mode" ` = 2: RS-485 (two-wire, half duplex)
 
 
 
@@ -4012,17 +4012,17 @@ null
 
 **Choose Serial Port Mode** (menu Serial Port 3 Configuration), ` Setup+0x3F8 `, 1 B\.
 
-Elektricke rozhrani portu COM3\.
+Electrical interface of port COM3\.
 
-Napoveda BIOSu: Change the Serial Port Mode\.
+BIOS help: Change the Serial Port Mode\.
 
-Tovarni hodnota: ` "RS-232 Mode" `\.
+Factory value: ` "RS-232 Mode" `\.
 
-Hodnoty:
+Values:
 
  - ` "RS-232 Mode" ` = 0: RS-232
- - ` "RS-422 Mode" ` = 1: RS-422 (ctyrdratove)
- - ` "RS-485 Mode" ` = 2: RS-485 (dvoudratove, polovicni duplex)
+ - ` "RS-422 Mode" ` = 1: RS-422 (four-wire)
+ - ` "RS-485 Mode" ` = 2: RS-485 (two-wire, half duplex)
 
 
 
@@ -4045,11 +4045,11 @@ null
 
 **CLKRUN\# Logic** (menu PCH-IO Configuration), ` Setup+0x08C `, 1 B\.
 
-Napoveda BIOSu: Enable the CLKRUN\# logic to stop the PCI clocks\.
+BIOS help: Enable the CLKRUN\# logic to stop the PCI clocks\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4075,11 +4075,11 @@ null
 
 **Closed Loop Therm Manage** (menu Memory Thermal Reporting), ` Setup+0x350 `, 1 B\.
 
-Napoveda BIOSu: Enable: CLTM pcode algorithm will be used\. Note: CLTM will preceed OLTM\.
+BIOS help: Enable: CLTM pcode algorithm will be used\. Note: CLTM will preceed OLTM\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4105,11 +4105,11 @@ null
 
 **CLPM** (menu DPTF Configuration), ` Setup+0x45D `, 1 B\.
 
-Napoveda BIOSu: Current Low Power Mode Setting\.
+BIOS help: Current Low Power Mode Setting\.
 
-Tovarni hodnota: ` "Disable LPM" `\.
+Factory value: ` "Disable LPM" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disable LPM" ` = 0
  - ` "Enable LPM" ` = 1
@@ -4137,11 +4137,11 @@ null
 
 **CLPO Enable** (menu DPTF Configuration), ` Setup+0x456 `, 1 B\.
 
-Napoveda BIOSu: Instructs the policy to use Active Cores if they are available\.
+BIOS help: Instructs the policy to use Active Cores if they are available\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4167,11 +4167,11 @@ null
 
 **CLPO Performance Control** (menu DPTF Configuration), ` Setup+0x45A `, 1 B\.
 
-Napoveda BIOSu: Instructs the policy whether to use Core offlining or SMT offlining if Active core control is enabled to be used in P1 or when performance control is applied\.
+BIOS help: Instructs the policy whether to use Core offlining or SMT offlining if Active core control is enabled to be used in P1 or when performance control is applied\.
 
-Tovarni hodnota: ` "Core Off lining" `\.
+Factory value: ` "Core Off lining" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "SMT Off lining" ` = 1
@@ -4198,11 +4198,11 @@ null
 
 **CLPO Power Control** (menu DPTF Configuration), ` Setup+0x459 `, 1 B\.
 
-Napoveda BIOSu: Instructs the policy whether to use Core offlining or SMT offlining if Active core control is enabled to be used in P0 or when power control is applied\.
+BIOS help: Instructs the policy whether to use Core offlining or SMT offlining if Active core control is enabled to be used in P0 or when power control is applied\.
 
-Tovarni hodnota: ` "SMT Off lining" `\.
+Factory value: ` "SMT Off lining" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "SMT Off lining" ` = 1
@@ -4229,9 +4229,9 @@ null
 
 **CLPO Start PState** (menu DPTF Configuration), ` Setup+0x457 `, 1 B\.
 
-Napoveda BIOSu: Instructs the policy when to initiate Active Core control if enabled\. Note: 16=LFM\.
+BIOS help: Instructs the policy when to initiate Active Core control if enabled\. Note: 16=LFM\.
 
-Tovarni hodnota: ` 16 `\.
+Factory value: ` 16 `\.
 
 
 
@@ -4254,9 +4254,9 @@ null
 
 **CLPO Step size** (menu DPTF Configuration), ` Setup+0x458 `, 1 B\.
 
-Napoveda BIOSu: Instructs the policy to take away logical processores in the specified percentage steps\.
+BIOS help: Instructs the policy to take away logical processores in the specified percentage steps\.
 
-Tovarni hodnota: ` 50 `\.
+Factory value: ` 50 `\.
 
 
 
@@ -4279,11 +4279,11 @@ null
 
 **Config TDP** (menu DPTF Configuration), ` Setup+0x45B `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Config TDP\.
+BIOS help: Enable/Disable Config TDP\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4309,11 +4309,11 @@ null
 
 **Config TDP LOCK** (menu CPU Configuration), ` Setup+0x056 `, 1 B\.
 
-Napoveda BIOSu: Lock the Config TDP Control register
+BIOS help: Lock the Config TDP Control register
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4339,11 +4339,11 @@ null
 
 **Configurable TDP Level** (menu CPU Configuration), ` Setup+0x055 `, 1 B\.
 
-Napoveda BIOSu: Allow reconfiguration of TDP levels base on current power and thermal delivery capabilities of the system\.
+BIOS help: Allow reconfiguration of TDP levels base on current power and thermal delivery capabilities of the system\.
 
-Tovarni hodnota: ` "TDP NOMINAL" `\.
+Factory value: ` "TDP NOMINAL" `\.
 
-Hodnoty:
+Values:
 
  - ` "TDP NOMINAL" ` = 0
  - ` "TDP DOWN" ` = 1
@@ -4371,11 +4371,11 @@ null
 
 **Console Redirection** (menu Serial Port Console Redirection), ` Setup+0x47A `, 1 B\.
 
-Presmerovani konzole BIOSu na seriovy port (terminal, Windows EMS)\. (manual str\. 38)
+Redirects the BIOS console to a serial port (terminal, Windows EMS)\. (manual p\. 38)
 
-Napoveda BIOSu: Console Redirection Enable or Disable\.
+BIOS help: Console Redirection Enable or Disable\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -4398,11 +4398,11 @@ null
 
 **Console Redirection** (menu Serial Port Console Redirection), ` Setup+0x47B `, 1 B\.
 
-Presmerovani konzole BIOSu na seriovy port (terminal, Windows EMS)\. (manual str\. 38)
+Redirects the BIOS console to a serial port (terminal, Windows EMS)\. (manual p\. 38)
 
-Napoveda BIOSu: Console Redirection Enable or Disable\.
+BIOS help: Console Redirection Enable or Disable\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -4425,11 +4425,11 @@ null
 
 **Console Redirection** (menu Serial Port Console Redirection), ` Setup+0x48A `, 1 B\.
 
-Presmerovani konzole BIOSu na seriovy port (terminal, Windows EMS)\. (manual str\. 38)
+Redirects the BIOS console to a serial port (terminal, Windows EMS)\. (manual p\. 38)
 
-Napoveda BIOSu: Console Redirection Enable or Disable\.
+BIOS help: Console Redirection Enable or Disable\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -4452,11 +4452,11 @@ null
 
 **Cooling Mode Policy** (menu Policy Configuration), ` Setup+0x466 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Cooling Mode Policy\.
+BIOS help: Enable/Disable Cooling Mode Policy\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4482,16 +4482,16 @@ null
 
 **CPU AES** (menu CPU Configuration), ` Setup+0x047 `, 1 B\.
 
-Instrukce AES-NI pro hardwarove sifrovani\.
+AES-NI instructions for hardware encryption\.
 
-Napoveda BIOSu: Enable/Disable CPU Advanced Encryption Standard instructions
+BIOS help: Enable/Disable CPU Advanced Encryption Standard instructions
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -4514,16 +4514,16 @@ null
 
 **CPU C states** (menu CPU Configuration), ` Setup+0x051 `, 1 B\.
 
-Zapne usporne stavy CPU C3 a hlubsi\.
+Enables CPU power-saving states C3 and deeper\.
 
-Napoveda BIOSu: Enable or disable CPU C states
+BIOS help: Enable or disable CPU C states
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -4546,11 +4546,11 @@ null
 
 **CPU C10 report** (menu CPU Configuration), ` Setup+0x067 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C10 report to OS
+BIOS help: Enable/Disable CPU C10 report to OS
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4576,11 +4576,11 @@ null
 
 **CPU C3 Report** (menu CPU Configuration), ` Setup+0x052 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C3 report to OS
+BIOS help: Enable/Disable CPU C3 report to OS
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4606,11 +4606,11 @@ null
 
 **CPU C6 report** (menu CPU Configuration), ` Setup+0x053 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C6 report to OS
+BIOS help: Enable/Disable CPU C6 report to OS
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4636,11 +4636,11 @@ null
 
 **CPU C7 report** (menu CPU Configuration), ` Setup+0x054 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C7 report to OS
+BIOS help: Enable/Disable CPU C7 report to OS
 
-Tovarni hodnota: ` "CPU C7s" `\.
+Factory value: ` "CPU C7s" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "CPU C7" ` = 1
@@ -4667,11 +4667,11 @@ null
 
 **CPU C8 report** (menu CPU Configuration), ` Setup+0x065 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C8 report to OS
+BIOS help: Enable/Disable CPU C8 report to OS
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4697,11 +4697,11 @@ null
 
 **CPU C9 report** (menu CPU Configuration), ` Setup+0x066 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable CPU C9 report to OS
+BIOS help: Enable/Disable CPU C9 report to OS
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4725,11 +4725,11 @@ null
 
 
 
-**CPU Energy Read** (menu bez titulku), ` Setup+0x22A `, 1 B\.
+**CPU Energy Read** (menu without title), ` Setup+0x22A `, 1 B\.
 
-Napoveda BIOSu: CPU Energy Read Enable
+BIOS help: CPU Energy Read Enable
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -4752,9 +4752,9 @@ null
 
 **Cpu Power Limit1** (menu CPU Configuration), ` Setup+0x04B `, 1 B\.
 
-Napoveda BIOSu: Cpu Power Limit1 value
+BIOS help: Cpu Power Limit1 value
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4777,9 +4777,9 @@ null
 
 **Cpu Power Limit1 Time** (menu CPU Configuration), ` Setup+0x04D `, 1 B\.
 
-Napoveda BIOSu: Time window which the Power Limit1 is maintained\.
+BIOS help: Time window which the Power Limit1 is maintained\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4802,9 +4802,9 @@ null
 
 **Cpu Power Limit2** (menu CPU Configuration), ` Setup+0x04C `, 1 B\.
 
-Napoveda BIOSu: Cpu Power Limit2 value
+BIOS help: Cpu Power Limit2 value
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4827,9 +4827,9 @@ null
 
 **Cpu Power Limit3** (menu CPU Configuration), ` Setup+0x07A `, 1 B\.
 
-Napoveda BIOSu: Cpu Power Limit3 value
+BIOS help: Cpu Power Limit3 value
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4852,9 +4852,9 @@ null
 
 **Cpu Power Limit3 Duty Cycle** (menu CPU Configuration), ` Setup+0x07C `, 1 B\.
 
-Napoveda BIOSu: Specify the duty cycle in percentage that the CPU is required to maintain over the configured Power Limit3 time windows\.
+BIOS help: Specify the duty cycle in percentage that the CPU is required to maintain over the configured Power Limit3 time windows\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4877,9 +4877,9 @@ null
 
 **Cpu Power Limit3 Time** (menu CPU Configuration), ` Setup+0x07B `, 1 B\.
 
-Napoveda BIOSu: Time window which the Power Limit3 is maintained\.
+BIOS help: Time window which the Power Limit3 is maintained\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -4902,11 +4902,11 @@ null
 
 **CPU SA Audio Device (B0:D3:F0)** (menu System Agent (SA) Configuration), ` Setup+0x312 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable CPU SA Audio Device\.
+BIOS help: Enable or disable CPU SA Audio Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -4930,11 +4930,11 @@ null
 
 
 
-**CPU Temp Read** (menu bez titulku), ` Setup+0x229 `, 1 B\.
+**CPU Temp Read** (menu without title), ` Setup+0x229 `, 1 B\.
 
-Napoveda BIOSu: CPU Temperature Read Enable
+BIOS help: CPU Temperature Read Enable
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -4955,11 +4955,11 @@ null
 
 
 
-**Critical battery wake threshold** (menu bez titulku), ` Setup+0x3B9 `, 1 B\.
+**Critical battery wake threshold** (menu without title), ` Setup+0x3B9 `, 1 B\.
 
-Napoveda BIOSu: Wake by critical battery event when battery capacity reached the threshold \[0 - 100]\.
+BIOS help: Wake by critical battery event when battery capacity reached the threshold \[0 - 100]\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -4982,11 +4982,11 @@ null
 
 **Critical Policy** (menu Policy Configuration), ` Setup+0x465 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Critical Policy\.
+BIOS help: Enable/Disable Critical Policy\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5012,11 +5012,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x432 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5055,11 +5055,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x437 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5098,11 +5098,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x43C `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5141,11 +5141,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x441 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5184,11 +5184,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x446 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5227,11 +5227,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x44B `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5270,11 +5270,11 @@ null
 
 **Critical Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x450 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Critical Thermal Trip Point\.
 
-Tovarni hodnota: ` "103 C" `\.
+Factory value: ` "103 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -5313,11 +5313,11 @@ null
 
 **CS PL1 Limit** (menu Platform Misc Configuration), ` Setup+0x429 `, 1 B\.
 
-Napoveda BIOSu: Limit PL1 (Power Limit 1) while in Connected Standby
+BIOS help: Limit PL1 (Power Limit 1) while in Connected Standby
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5343,9 +5343,9 @@ null
 
 **CS PL1 Value** (menu Platform Misc Configuration), ` Setup+0x42A `, 2 B\.
 
-Napoveda BIOSu: PL1 value is in milliwatts with 125 step value
+BIOS help: PL1 value is in milliwatts with 125 step value
 
-Tovarni hodnota: ` 4500 `\.
+Factory value: ` 4500 `\.
 
 
 
@@ -5368,11 +5368,11 @@ null
 
 **CTO** (menu PCI Express Root Port 1), ` Setup+0x0CC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5398,11 +5398,11 @@ null
 
 **CTO** (menu PCI Express Root Port 2), ` Setup+0x0CD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5428,11 +5428,11 @@ null
 
 **CTO** (menu PCI Express Root Port 3), ` Setup+0x0CE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5458,11 +5458,11 @@ null
 
 **CTO** (menu PCI Express Root Port 4), ` Setup+0x0CF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5488,11 +5488,11 @@ null
 
 **CTO** (menu PCI Express Root Port 5), ` Setup+0x0D0 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5518,11 +5518,11 @@ null
 
 **CTO** (menu PCI Express Root Port 6), ` Setup+0x0D1 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5548,11 +5548,11 @@ null
 
 **CTO** (menu PCI Express Root Port 7), ` Setup+0x0D2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5578,11 +5578,11 @@ null
 
 **CTO** (menu PCI Express Root Port 8), ` Setup+0x0D3 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Completion Timer TO\.
+BIOS help: Enable or disable PCI Express Completion Timer TO\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5608,11 +5608,11 @@ null
 
 **Cypress Touchpad** (menu LPSS Configuration), ` Setup+0x257 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Cypress Touchpad
+BIOS help: Enables/Disables the Cypress Touchpad
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5638,9 +5638,9 @@ null
 
 **D0 delay** (menu LPSS Configuration), ` Setup+0x270 `, 2 B\.
 
-Napoveda BIOSu: D0 delay
+BIOS help: D0 delay
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5663,9 +5663,9 @@ null
 
 **D0 delay** (menu LPSS Configuration), ` Setup+0x288 `, 2 B\.
 
-Napoveda BIOSu: D0 delay
+BIOS help: D0 delay
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5686,13 +5686,13 @@ null
 
 
 
-**Data Bits** (menu bez titulku), ` Setup+0x471 `, 1 B\.
+**Data Bits** (menu without title), ` Setup+0x471 `, 1 B\.
 
-Napoveda BIOSu: Data Bits
+BIOS help: Data Bits
 
-Tovarni hodnota: ` "8" `\.
+Factory value: ` "8" `\.
 
-Hodnoty:
+Values:
 
  - ` "7" ` = 7
  - ` "8" ` = 8
@@ -5718,11 +5718,11 @@ null
 
 **Data Bits** (menu COM0), ` Setup+0x470 `, 1 B\.
 
-Napoveda BIOSu: Data Bits
+BIOS help: Data Bits
 
-Tovarni hodnota: ` "8" `\.
+Factory value: ` "8" `\.
 
-Hodnoty:
+Values:
 
  - ` "7" ` = 7
  - ` "8" ` = 8
@@ -5748,9 +5748,9 @@ null
 
 **DDR Power Limit1** (menu CPU Configuration), ` Setup+0x04E `, 1 B\.
 
-Napoveda BIOSu: DDR Power Limit1 value
+BIOS help: DDR Power Limit1 value
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5773,9 +5773,9 @@ null
 
 **DDR Power Limit1 Time** (menu CPU Configuration), ` Setup+0x050 `, 1 B\.
 
-Napoveda BIOSu: Time window which the DDR Power Limit1 is maintained\.
+BIOS help: Time window which the DDR Power Limit1 is maintained\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5798,9 +5798,9 @@ null
 
 **DDR Power Limit2** (menu CPU Configuration), ` Setup+0x04F `, 1 B\.
 
-Napoveda BIOSu: DDR Power Limit2 value
+BIOS help: DDR Power Limit2 value
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5823,11 +5823,11 @@ null
 
 **DDR PowerDown and idle counter** (menu Memory Power and Thermal Throttling), ` Setup+0x33E `, 1 B\.
 
-Napoveda BIOSu: BIOS: BIOS is in countrol of DDR CKE mode and idle timer value\. PCODE: pcode will manage the modes\.
+BIOS help: BIOS: BIOS is in countrol of DDR CKE mode and idle timer value\. PCODE: pcode will manage the modes\.
 
-Tovarni hodnota: ` "BIOS" `\.
+Factory value: ` "BIOS" `\.
 
-Hodnoty:
+Values:
 
  - ` "PCODE" ` = 0
  - ` "BIOS" ` = 128
@@ -5853,11 +5853,11 @@ null
 
 **DDR PowerDown and idle counter For LPDDR** (menu Memory Power and Thermal Throttling), ` Setup+0x391 `, 1 B\.
 
-Napoveda BIOSu: For LPDDR Only: BIOS: BIOS is in control of DDR CKE mode and idle timer value\. PCODE: pcode will manage the modes\.
+BIOS help: For LPDDR Only: BIOS: BIOS is in control of DDR CKE mode and idle timer value\. PCODE: pcode will manage the modes\.
 
-Tovarni hodnota: ` "PCODE" `\.
+Factory value: ` "PCODE" `\.
 
-Hodnoty:
+Values:
 
  - ` "PCODE" ` = 0
  - ` "BIOS" ` = 1
@@ -5883,9 +5883,9 @@ null
 
 **DDR Reset Wait Time** (menu Memory Configuration), ` Setup+0x333 `, 4 B\.
 
-Napoveda BIOSu: The value of ns to wait for switch DDR voltage, minimum 20ns\.
+BIOS help: The value of ns to wait for switch DDR voltage, minimum 20ns\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -5906,13 +5906,13 @@ null
 
 
 
-**DDR Selection** (menu bez titulku), ` Setup+0x332 `, 1 B\.
+**DDR Selection** (menu without title), ` Setup+0x332 `, 1 B\.
 
-Napoveda BIOSu: DDR3 or DDR3L Selection\.
+BIOS help: DDR3 or DDR3L Selection\.
 
-Tovarni hodnota: ` "DDR3" `\.
+Factory value: ` "DDR3" `\.
 
-Hodnoty:
+Values:
 
  - ` "DDR3" ` = 0
  - ` "DDR3L" ` = 1
@@ -5939,11 +5939,11 @@ null
 
 **Debug Interface** (menu CPU Configuration), ` Setup+0x068 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Cpu debug feature\.
+BIOS help: Enable/Disable Cpu debug feature\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5969,11 +5969,11 @@ null
 
 **Debug Interface Lock** (menu CPU Configuration), ` Setup+0x069 `, 1 B\.
 
-Napoveda BIOSu: Lock Cpu debug feature setting\.
+BIOS help: Lock Cpu debug feature setting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -5999,11 +5999,11 @@ null
 
 **DeepSx Power Policies** (menu PCH-IO Configuration), ` Setup+0x085 `, 1 B\.
 
-Napoveda BIOSu: Configure the DeepSx Mode configuration\.
+BIOS help: Configure the DeepSx Mode configuration\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled in S5/Battery" ` = 1
@@ -6031,11 +6031,11 @@ null
 
 **DeepSx Power Policies** (menu PCH-IO Configuration), ` Setup+0x086 `, 1 B\.
 
-Napoveda BIOSu: Configure the DeepSx Mode configuration\.
+BIOS help: Configure the DeepSx Mode configuration\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled in S5" ` = 2
@@ -6062,11 +6062,11 @@ null
 
 **Delay Time** (menu Info Report Configuration), ` Setup+0x3E7 `, 1 B\.
 
-Napoveda BIOSu: Post Report Wait Time: 0 ~ 10 Seconds
+BIOS help: Post Report Wait Time: 0 ~ 10 Seconds
 
-Tovarni hodnota: ` "0" `\.
+Factory value: ` "0" `\.
 
-Hodnoty:
+Values:
 
  - ` "0" ` = 0
  - ` "1" ` = 1
@@ -6102,11 +6102,11 @@ null
 
 **Delay Time** (menu Info Report Configuration), ` Setup+0x3EB `, 1 B\.
 
-Napoveda BIOSu: Summary Screen Wait Time: 0 ~ 10 Seconds
+BIOS help: Summary Screen Wait Time: 0 ~ 10 Seconds
 
-Tovarni hodnota: ` "5" `\.
+Factory value: ` "5" `\.
 
-Hodnoty:
+Values:
 
  - ` "0" ` = 0
  - ` "1" ` = 1
@@ -6142,11 +6142,11 @@ null
 
 **Detect Non-Compliance Device** (menu NB PCIe Configuration), ` Setup+0x321 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device in PEG
+BIOS help: Detect Non-Compliance PCI Express Device in PEG
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6172,11 +6172,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 1), ` Setup+0x114 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6202,11 +6202,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 2), ` Setup+0x115 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6232,11 +6232,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 3), ` Setup+0x116 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6262,11 +6262,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 4), ` Setup+0x117 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6292,11 +6292,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 5), ` Setup+0x118 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6322,11 +6322,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 6), ` Setup+0x119 `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6352,11 +6352,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 7), ` Setup+0x11A `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6382,11 +6382,11 @@ null
 
 **Detect Non-Compliance Device** (menu PCI Express Root Port 8), ` Setup+0x11B `, 1 B\.
 
-Napoveda BIOSu: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
+BIOS help: Detect Non-Compliance PCI Express Device\. If enable, it will take more time at POST time\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6412,16 +6412,16 @@ null
 
 **Device power-up delay** (menu USB Configuration), ` UsbSupport+0x01C `, 1 B\.
 
-Jak dlouho cekat, nez se zarizeni ohlasi radici\. Auto = 100 ms pro korenovy port, u hubu dle deskriptoru\. (manual str\. 35)
+How long to wait for a device to report to the controller\. Auto = 100 ms for a root port, per descriptor for hubs\. (manual p\. 35)
 
-Napoveda BIOSu: Maximum time the device will take before it properly reports itself to the Host Controller\. ‘Auto’ uses default value: for a Root port it is 100 ms, for a Hub port the delay is taken from Hub descriptor\.
+BIOS help: Maximum time the device will take before it properly reports itself to the Host Controller\. ‘Auto’ uses default value: for a Root port it is 100 ms, for a Hub port the delay is taken from Hub descriptor\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: vychozi hodnoty
- - ` "Manual" ` = 1: cas zadany v sekundach
+ - ` "Auto" ` = 0: default values
+ - ` "Manual" ` = 1: time given in seconds
 
 
 
@@ -6442,9 +6442,9 @@ null
 
 **Device power-up delay in seconds** (menu USB Configuration), ` UsbSupport+0x01D `, 1 B\.
 
-Napoveda BIOSu: Delay range is 1…40 seconds, in one second increments
+BIOS help: Delay range is 1…40 seconds, in one second increments
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -6467,13 +6467,13 @@ null
 
 **Device reset time-out** (menu USB Configuration), ` UsbSupport+0x008 `, 1 B\.
 
-Limit prikazu Start Unit pro USB disky\. (manual str\. 35)
+Limit of the Start Unit command for USB disks\. (manual p\. 35)
 
-Napoveda BIOSu: USB mass storage device Start Unit command time-out\.
+BIOS help: USB mass storage device Start Unit command time-out\.
 
-Tovarni hodnota: ` "20 sec" `\.
+Factory value: ` "20 sec" `\.
 
-Hodnoty:
+Values:
 
  - ` "10 sec" ` = 0
  - ` "20 sec" ` = 1
@@ -6501,11 +6501,11 @@ null
 
 **Device Sleep** (menu SATA Configuration), ` Setup+0x1FF `, 1 B\.
 
-Napoveda BIOSu: mSata for RTD3
+BIOS help: mSata for RTD3
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6531,11 +6531,11 @@ null
 
 **Device Sleep** (menu SATA Configuration), ` Setup+0x200 `, 1 B\.
 
-Napoveda BIOSu: mSata for RTD3
+BIOS help: mSata for RTD3
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6561,11 +6561,11 @@ null
 
 **Device Sleep** (menu SATA Configuration), ` Setup+0x201 `, 1 B\.
 
-Napoveda BIOSu: mSata for RTD3
+BIOS help: mSata for RTD3
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6591,11 +6591,11 @@ null
 
 **Device Sleep** (menu SATA Configuration), ` Setup+0x202 `, 1 B\.
 
-Napoveda BIOSu: mSata for RTD3
+BIOS help: mSata for RTD3
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6619,13 +6619,13 @@ null
 
 
 
-**DIMM Alert** (menu bez titulku), ` Setup+0x230 `, 1 B\.
+**DIMM Alert** (menu without title), ` Setup+0x230 `, 1 B\.
 
-Napoveda BIOSu: DIMM Alert pin enable
+BIOS help: DIMM Alert pin enable
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6651,11 +6651,11 @@ null
 
 **DIMM Exit Mode** (menu Memory Configuration), ` Setup+0x33B `, 1 B\.
 
-Napoveda BIOSu: DIMM Exit Mode Control
+BIOS help: DIMM Exit Mode Control
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Slow Exit" ` = 0
  - ` "Fast Exit" ` = 1
@@ -6682,11 +6682,11 @@ null
 
 **DIMM profile** (menu Memory Configuration), ` Setup+0x337 `, 1 B\.
 
-Napoveda BIOSu: Select DIMM timing profile that should be used\.
+BIOS help: Select DIMM timing profile that should be used\.
 
-Tovarni hodnota: ` "Default DIMM profile" `\.
+Factory value: ` "Default DIMM profile" `\.
 
-Hodnoty:
+Values:
 
  - ` "Default DIMM profile" ` = 0
  - ` "Custom Profile" ` = 1
@@ -6714,9 +6714,9 @@ null
 
 **DIMM1 TS READ** (menu Platform Thermal Configuration), ` Setup+0x234 `, 1 B\.
 
-Napoveda BIOSu: DIMM1 Thermal Sensor Read Enable
+BIOS help: DIMM1 Thermal Sensor Read Enable
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -6739,9 +6739,9 @@ null
 
 **DIMM2 TS READ** (menu Platform Thermal Configuration), ` Setup+0x235 `, 1 B\.
 
-Napoveda BIOSu: DIMM2 Thermal Sensor Read Enable
+BIOS help: DIMM2 Thermal Sensor Read Enable
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -6764,9 +6764,9 @@ null
 
 **DIMM3 TS READ** (menu Platform Thermal Configuration), ` Setup+0x236 `, 1 B\.
 
-Napoveda BIOSu: DIMM3 Thermal Sensor Read Enable
+BIOS help: DIMM3 Thermal Sensor Read Enable
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -6789,9 +6789,9 @@ null
 
 **DIMM4 TS READ** (menu Platform Thermal Configuration), ` Setup+0x237 `, 1 B\.
 
-Napoveda BIOSu: DIMM4 Thermal Sensor Read Enable
+BIOS help: DIMM4 Thermal Sensor Read Enable
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -6814,16 +6814,16 @@ null
 
 **Disable ME** (menu AMT Configuration), ` Setup+0x3DF `, 1 B\.
 
-Docasne vypne Intel ME (soft disable)\. (manual str\. 33)
+Temporarily turns Intel ME off (soft disable)\. (manual p\. 33)
 
-Napoveda BIOSu: Set ME to Soft Temporary Disabled\.
+BIOS help: Set ME to Soft Temporary Disabled\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: ME bezi
- - ` "Enabled" ` = 1: ME docasne vypnuto
+ - ` "Disabled" ` = 0: ME running
+ - ` "Enabled" ` = 1: ME temporarily off
 
 
 
@@ -6846,11 +6846,11 @@ null
 
 **Display Logic** (menu PCH-IO Configuration), ` Setup+0x08E `, 1 B\.
 
-Napoveda BIOSu: Enable or disable the PCH Display logic\.
+BIOS help: Enable or disable the PCH Display logic\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6876,11 +6876,11 @@ null
 
 **Display participant** (menu DPTF Configuration), ` Setup+0x460 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable the Display participant\.
+BIOS help: Enable/Disable the Display participant\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6906,11 +6906,11 @@ null
 
 **DLL Weak Lock Support** (menu Memory Configuration), ` Setup+0x341 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Dll Weak lock support\.
+BIOS help: Enable or disable Dll Weak lock support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6936,11 +6936,11 @@ null
 
 **DMA Controller** (menu LPSS Configuration), ` Setup+0x242 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Auto (depends on OS)" `\.
+Factory value: ` "Auto (depends on OS)" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -6967,11 +6967,11 @@ null
 
 **DMI De-emphasis Control** (menu DMI Configuration), ` Setup+0x31A `, 1 B\.
 
-Napoveda BIOSu: Configure the De-emphasis control on DMI
+BIOS help: Configure the De-emphasis control on DMI
 
-Tovarni hodnota: ` "-6 dB" `\.
+Factory value: ` "-6 dB" `\.
 
-Hodnoty:
+Values:
 
  - ` "-6 dB" ` = 0
  - ` "-3.5 dB" ` = 1
@@ -6997,11 +6997,11 @@ null
 
 **DMI Extended Synch Control** (menu DMI Configuration), ` Setup+0x31D `, 1 B\.
 
-Napoveda BIOSu: Enable DMI Extended Synchronization\.
+BIOS help: Enable DMI Extended Synchronization\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7027,11 +7027,11 @@ null
 
 **DMI Gen 2** (menu DMI Configuration), ` Setup+0x319 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable DMI Gen 2/nAuto means Disabled for IVB A0 MB/DT and IVB B0 MB, Enabled for other CPUs\.
+BIOS help: Enable or disable DMI Gen 2/nAuto means Disabled for IVB A0 MB/DT and IVB B0 MB, Enabled for other CPUs\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7058,11 +7058,11 @@ null
 
 **DMI IOT** (menu DMI Configuration), ` Setup+0x31B `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable DMI IOT
+BIOS help: Enable/Disable DMI IOT
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7088,15 +7088,15 @@ null
 
 **DMI Link ASPM Control** (menu DMI Configuration), ` Setup+0x31C `, 1 B\.
 
-Uspora energie linky DMI mezi CPU a PCH\. (manual str\. 45)
+Power saving of the DMI link between CPU and PCH\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable the control of Active State Power Management on SA side of the DMI Link\.
+BIOS help: Enable or disable the control of Active State Power Management on SA side of the DMI Link\.
 
-Tovarni hodnota: ` "L0sL1" `\.
+Factory value: ` "L0sL1" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
+ - ` "Disabled" ` = 0: off
  - ` "L0s" ` = 1
  - ` "L1" ` = 2
  - ` "L0sL1" ` = 3
@@ -7122,16 +7122,16 @@ null
 
 **DMI Link ASPM Control** (menu PCI Express Configuration), ` Setup+0x095 `, 1 B\.
 
-Uspora energie linky DMI mezi CPU a PCH\. (manual str\. 45)
+Power saving of the DMI link between CPU and PCH\. (manual p\. 45)
 
-Napoveda BIOSu: The control of Active State Power Management on both NB side and SB side of the DMI Link\.
+BIOS help: The control of Active State Power Management on both NB side and SB side of the DMI Link\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -7154,16 +7154,16 @@ null
 
 **DMI Link Extended Synch Control** (menu PCI Express Configuration), ` Setup+0x096 `, 1 B\.
 
-Prodlouzena synchronizace linky DMI\. (manual str\. 45)
+Extended synchronization of the DMI link\. (manual p\. 45)
 
-Napoveda BIOSu: The control of Extended Synch on SB side of the DMI Link\.
+BIOS help: The control of Extended Synch on SB side of the DMI Link\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -7184,13 +7184,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x040 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x040 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7216,13 +7216,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x041 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x041 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7248,13 +7248,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x042 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x042 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7280,13 +7280,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x043 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x043 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7312,13 +7312,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x044 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x044 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7344,13 +7344,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x045 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x045 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7376,13 +7376,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x046 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x046 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7408,13 +7408,13 @@ null
 
 
 
-**DMI/PEG Ratio** (menu bez titulku), ` IccAdvancedSetupDataVar+0x047 `, 1 B\.
+**DMI/PEG Ratio** (menu without title), ` IccAdvancedSetupDataVar+0x047 `, 1 B\.
 
-Napoveda BIOSu: DMI/PEG Ratio Help
+BIOS help: DMI/PEG Ratio Help
 
-Tovarni hodnota: ` "5:5" `\.
+Factory value: ` "5:5" `\.
 
-Hodnoty:
+Values:
 
  - ` "5:5" ` = 0
  - ` "5:4" ` = 1
@@ -7442,11 +7442,11 @@ null
 
 **DMI Vc1 Control** (menu DMI Configuration), ` Setup+0x316 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable DMI Vc1
+BIOS help: Enable or disable DMI Vc1
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7472,11 +7472,11 @@ null
 
 **DMI Vcm Control** (menu DMI Configuration), ` Setup+0x318 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable DMI Vcm
+BIOS help: Enable or disable DMI Vcm
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7502,11 +7502,11 @@ null
 
 **DMI Vcp Control** (menu DMI Configuration), ` Setup+0x317 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable DMI Vcp
+BIOS help: Enable or disable DMI Vcp
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7532,11 +7532,11 @@ null
 
 **DPTF** (menu DPTF Configuration), ` Setup+0x42E `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Intel Dynamic Platform Thermal Framework
+BIOS help: Enable/Disable Intel Dynamic Platform Thermal Framework
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7562,11 +7562,11 @@ null
 
 **Driver Option \#%d** (menu Boot), ` DriverOrder+0x000 `, 2 B\.
 
-Napoveda BIOSu: Sets the system driver order
+BIOS help: Sets the system driver order
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
-Hodnoty:
+Values:
 
  - ` 0 ` () = 0
  - ` 1 ` () = 1
@@ -7592,13 +7592,13 @@ null
 
 **DVMT Pre-Allocated** (menu Graphics Configuration), ` Setup+0x30E `, 1 B\.
 
-Kolik RAM si integrovana grafika vyhradi napevno pri startu\. (manual str\. 41)
+How much RAM the integrated graphics reserves permanently at boot\. (manual p\. 41)
 
-Napoveda BIOSu: Select DVMT 5\.0 Pre-Allocated (Fixed) Graphics Memory size used by the Internal Graphics Device\.
+BIOS help: Select DVMT 5\.0 Pre-Allocated (Fixed) Graphics Memory size used by the Internal Graphics Device\.
 
-Tovarni hodnota: ` "32M" `\.
+Factory value: ` "32M" `\.
 
-Hodnoty:
+Values:
 
  - ` "32M" ` = 1
  - ` "64M" ` = 2
@@ -7639,13 +7639,13 @@ null
 
 **DVMT Total Gfx Mem** (menu Graphics Configuration), ` Setup+0x30F `, 1 B\.
 
-Kolik RAM muze grafika celkem pouzit dynamicky\. (manual str\. 41)
+How much RAM the graphics may use dynamically in total\. (manual p\. 41)
 
-Napoveda BIOSu: Select DVMT5\.0 Total Graphic Memory size used by the Internal Graphics Device\.
+BIOS help: Select DVMT5\.0 Total Graphic Memory size used by the Internal Graphics Device\.
 
-Tovarni hodnota: ` "256M" `\.
+Factory value: ` "256M" `\.
 
-Hodnoty:
+Values:
 
  - ` "128M" ` = 1
  - ` "256M" ` = 2
@@ -7672,9 +7672,9 @@ null
 
 **EC Algorithm Selection** (menu PCH-IO Configuration), ` Setup+0x23E `, 1 B\.
 
-Napoveda BIOSu: Count 1 to 10 for Algorithm Selection
+BIOS help: Count 1 to 10 for Algorithm Selection
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -7697,11 +7697,11 @@ null
 
 **EC CS Debug Light** (menu Platform Misc Configuration), ` Setup+0x427 `, 1 B\.
 
-Napoveda BIOSu: When EC enters Low Power S0 Idle State, the CAPS LOCK light will be turned on
+BIOS help: When EC enters Low Power S0 Idle State, the CAPS LOCK light will be turned on
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7727,9 +7727,9 @@ null
 
 **EC Guard Band Value** (menu PCH-IO Configuration), ` Setup+0x23D `, 1 B\.
 
-Napoveda BIOSu: Count 1 to 20 for a range of 1 watt to 20 watts
+BIOS help: Count 1 to 20 for a range of 1 watt to 20 watts
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -7752,15 +7752,15 @@ null
 
 **EC iManager WatchDog IRQ** (menu Embeded Controller Configuration), ` Setup+0x3EF `, 1 B\.
 
-Preruseni, ktere pouziva watchdog v radici EC (iManager)\. (manual str\. 36)
+Interrupt used by the watchdog in the EC (iManager)\. (manual p\. 36)
 
-Napoveda BIOSu: Select Irq Number eBrain WatchDog
+BIOS help: Select Irq Number eBrain WatchDog
 
-Tovarni hodnota: ` "IRQ5" `\.
+Factory value: ` "IRQ5" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disable" ` = 0: bez preruseni
+ - ` "Disable" ` = 0: no interrupt
  - ` "IRQ5" ` = 5
  - ` "IRQ7" ` = 7
 
@@ -7785,11 +7785,11 @@ null
 
 **EC Notification** (menu Platform Misc Configuration), ` Setup+0x426 `, 1 B\.
 
-Napoveda BIOSu: Sends EC notification of Low Power S0 Idle State
+BIOS help: Sends EC notification of Low Power S0 Idle State
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7815,9 +7815,9 @@ null
 
 **EC Polling Period** (menu PCH-IO Configuration), ` Setup+0x23C `, 1 B\.
 
-Napoveda BIOSu: Count 1 to 255 for a range of 10ms to 2\.55 seconds (1 count = 10ms)
+BIOS help: Count 1 to 255 for a range of 10ms to 2\.55 seconds (1 count = 10ms)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -7840,16 +7840,16 @@ null
 
 **EC Power Saving Mode** (menu Embeded Controller Configuration), ` Setup+0x3F0 `, 1 B\.
 
-Spotreba desky ve vypnutem stavu\. (manual str\. 36)
+Board power draw in the off state\. (manual p\. 36)
 
-Napoveda BIOSu: Select EC Power Saving Mode
+BIOS help: Select EC Power Saving Mode
 
-Tovarni hodnota: ` "Normal" `\.
+Factory value: ` "Normal" `\.
 
-Hodnoty:
+Values:
 
- - ` "Normal" ` = 0: bezny rezim (napr\. Wake on LAN)
- - ` "Deep Sleep" ` = 1: minimalni spotreba, nektera buzeni nefunguji
+ - ` "Normal" ` = 0: normal mode (e\.g\. Wake on LAN)
+ - ` "Deep Sleep" ` = 1: lowest power draw, some wake sources do not work
 
 
 
@@ -7872,11 +7872,11 @@ null
 
 **EC Turbo Control Mode** (menu PCH-IO Configuration), ` Setup+0x23A `, 1 B\.
 
-Napoveda BIOSu: Enable or disable EC Turbo Control mode
+BIOS help: Enable or disable EC Turbo Control mode
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7902,15 +7902,15 @@ null
 
 **EC Watch Dog Function** (menu Embeded Controller Configuration), ` Setup+0x3F4 `, 1 B\.
 
-Watchdog v EC, ktery po uplynuti casu restartuje stroj, pokud ho OS neobnovi\. (manual str\. 36)
+Watchdog in the EC that restarts the machine when its time runs out unless the OS refreshes it\. (manual p\. 36)
 
-Napoveda BIOSu: Select Watch Dog timer you needs\.
+BIOS help: Select Watch Dog timer you needs\.
 
-Tovarni hodnota: ` "Disable" `\.
+Factory value: ` "Disable" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disable" ` = 0: vypnuto
+ - ` "Disable" ` = 0: off
  - ` "30 Seconds" ` = 3
  - ` "60 Seconds" ` = 6
  - ` "90 Seconds" ` = 9
@@ -7941,11 +7941,11 @@ null
 
 **ECC Support** (menu Memory Configuration), ` Setup+0x328 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable DDR Ecc Support
+BIOS help: Enable or disable DDR Ecc Support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -7971,11 +7971,11 @@ null
 
 **EETI Touch Panel** (menu LPSS Configuration), ` Setup+0x255 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the EETI Touch Panel
+BIOS help: Enables/Disables the EETI Touch Panel
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8001,16 +8001,16 @@ null
 
 **EHCI Hand-off** (menu USB Configuration), ` UsbSupport+0x002 `, 1 B\.
 
-BIOS preda radic EHCI OS i bez jeho zadosti (obezlicka pro OS bez podpory)\. (manual str\. 35)
+The BIOS hands the EHCI controller to the OS even without being asked (workaround for OSes without support)\. (manual p\. 35)
 
-Napoveda BIOSu: This is a workaround for OSes without EHCI hand-off support\. The EHCI ownership change should be claimed by EHCI driver\.
+BIOS help: This is a workaround for OSes without EHCI hand-off support\. The EHCI ownership change should be claimed by EHCI driver\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8033,16 +8033,16 @@ null
 
 **EIST** (menu CPU Configuration), ` Setup+0x049 `, 1 B\.
 
-Enhanced Intel SpeedStep: OS meni frekvenci a napeti CPU podle zateze\.
+Enhanced Intel SpeedStep: the OS changes CPU frequency and voltage with the load\.
 
-Napoveda BIOSu: Enable/Disable Intel SpeedStep
+BIOS help: Enable/Disable Intel SpeedStep
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8065,11 +8065,11 @@ null
 
 **Elantech TouchPad** (menu LPSS Configuration), ` Setup+0x252 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Elantech TouchPad
+BIOS help: Enables/Disables the Elantech TouchPad
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8095,11 +8095,11 @@ null
 
 **Elantech TouchPanel** (menu LPSS Configuration), ` Setup+0x251 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Elantech TouchPanel
+BIOS help: Enables/Disables the Elantech TouchPanel
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8125,11 +8125,11 @@ null
 
 **Energy Performance** (menu CPU Configuration), ` Setup+0x06C `, 1 B\.
 
-Napoveda BIOSu: Optimize between performance and power savings\.
+BIOS help: Optimize between performance and power savings\.
 
-Tovarni hodnota: ` "Performance" `\.
+Factory value: ` "Performance" `\.
 
-Hodnoty:
+Values:
 
  - ` "Performance" ` = 0
  - ` "Balanced Performance" ` = 7
@@ -8157,9 +8157,9 @@ null
 
 **Energy Scale Fact** (menu Dram Power Meter), ` Setup+0x358 `, 1 B\.
 
-Napoveda BIOSu: Range \[7;0]= \[7\.3;931\.3]] in pJ\.
+BIOS help: Range \[7;0]= \[7\.3;931\.3]] in pJ\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -8182,11 +8182,11 @@ null
 
 **Enh Interleave Support** (menu Memory Configuration), ` Setup+0x33F `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Enhanced Interleave support\.
+BIOS help: Enable or disable Enhanced Interleave support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8212,11 +8212,11 @@ null
 
 **Enhanced C1 state** (menu CPU Configuration), ` Setup+0x058 `, 1 B\.
 
-Napoveda BIOSu: Enhanced C1 state
+BIOS help: Enhanced C1 state
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8242,11 +8242,11 @@ null
 
 **Enter Intel® AT Suspend Mode** (menu Intel® Anti-Theft Technology Configuration), ` Setup+0x3CF `, 1 B\.
 
-Napoveda BIOSu: Request that platform enter Intel® AT Suspend Mode
+BIOS help: Request that platform enter Intel® AT Suspend Mode
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8272,9 +8272,9 @@ null
 
 **Entry After** (menu Intel® Rapid Start Technology), ` Setup+0x3B6 `, 2 B\.
 
-Napoveda BIOSu: Enable RTC wake timer at S3 entry\. Value range from 0(Immediately) to 120 minutes\.
+BIOS help: Enable RTC wake timer at S3 entry\. Value range from 0(Immediately) to 120 minutes\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -8295,13 +8295,13 @@ null
 
 
 
-**Entry on S3 Critical Battery Wake** (menu bez titulku), ` Setup+0x3B8 `, 1 B\.
+**Entry on S3 Critical Battery Wake** (menu without title), ` Setup+0x3B8 `, 1 B\.
 
-Napoveda BIOSu: RapidStart invocation upon critical battery wake\.
+BIOS help: RapidStart invocation upon critical battery wake\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8327,11 +8327,11 @@ null
 
 **Entry on S3 RTC Wake** (menu Intel® Rapid Start Technology), ` Setup+0x3B5 `, 1 B\.
 
-Napoveda BIOSu: RapidStart invocation upon S3 RTC wake\.
+BIOS help: RapidStart invocation upon S3 RTC wake\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8357,9 +8357,9 @@ null
 
 **Error Target** (menu NB PCIe Configuration), ` Setup+0x2D0 `, 2 B\.
 
-Napoveda BIOSu: The margin search error target value \[1…65535]\.
+BIOS help: The margin search error target value \[1…65535]\.
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -8382,16 +8382,16 @@ null
 
 **Execute Disable Bit** (menu CPU Configuration), ` Setup+0x034 `, 1 B\.
 
-Ochrana stranek proti spusteni kodu (NX/XD)\. (manual str\. 30)
+Page protection against code execution (NX/XD)\. (manual p\. 30)
 
-Napoveda BIOSu: XD can prevent certain classes of malicious buffer overflow attacks when combined with a supporting OS (Windows Server 2003 SP1, Windows XP SP2, SuSE Linux 9\.2, RedHat Enterprise 3 Update 3\.)
+BIOS help: XD can prevent certain classes of malicious buffer overflow attacks when combined with a supporting OS (Windows Server 2003 SP1, Windows XP SP2, SuSE Linux 9\.2, RedHat Enterprise 3 Update 3\.)
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8414,11 +8414,11 @@ null
 
 **Exhaust Fan Device** (menu DPTF Configuration), ` Setup+0x448 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Exhaust Fan Thermal Device\.
+BIOS help: Enable/Disable Exhaust Fan Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8444,16 +8444,16 @@ null
 
 **Extended Synch** (menu PCI Express Settings), ` Setup+0x00B `, 1 B\.
 
-Prodlouzena synchronizace linky (delsi trenovaci sekvence, pro mereni)\. (manual str\. 26)
+Extended link synchronization (longer training sequence, for measurements)\. (manual p\. 26)
 
-Napoveda BIOSu: If ENABLED allows generation of Extended Synchronization patterns\.
+BIOS help: If ENABLED allows generation of Extended Synchronization patterns\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8476,16 +8476,16 @@ null
 
 **Extended Tag** (menu PCI Express Settings), ` Setup+0x006 `, 1 B\.
 
-Povoli 8bitove znacky transakci, tj\. vic soubeznych pozadavku\. (manual str\. 26)
+Allows 8-bit transaction tags, i\.e\. more outstanding requests at once\. (manual p\. 26)
 
-Napoveda BIOSu: If ENABLED allows Device to use 8-bit Tag field as a requester\.
+BIOS help: If ENABLED allows Device to use 8-bit Tag field as a requester\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8508,11 +8508,11 @@ null
 
 **Extern Therm Status** (menu Memory Thermal Reporting), ` Setup+0x34F `, 1 B\.
 
-Napoveda BIOSu: Enable: The value from EXTTS is used, Disabled: Pcode ignores the EXTTS\.
+BIOS help: Enable: The value from EXTTS is used, Disabled: Pcode ignores the EXTTS\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8538,16 +8538,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1E7 `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8570,16 +8570,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1E8 `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8602,16 +8602,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1E9 `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8634,16 +8634,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1EA `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8666,16 +8666,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1EB `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8698,16 +8698,16 @@ null
 
 **External SATA** (menu SATA Configuration), ` Setup+0x1EC `, 1 B\.
 
-Oznaci port jako externi eSATA\. (manual str\. 31)
+Marks the port as external eSATA\. (manual p\. 31)
 
-Napoveda BIOSu: External SATA Support\.
+BIOS help: External SATA Support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -8730,9 +8730,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 1), ` Setup+0x15C `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8755,9 +8755,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 2), ` Setup+0x15D `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8780,9 +8780,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 3), ` Setup+0x15E `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8805,9 +8805,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 4), ` Setup+0x15F `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8830,9 +8830,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 5), ` Setup+0x160 `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8855,9 +8855,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 6), ` Setup+0x161 `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8880,9 +8880,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 7), ` Setup+0x162 `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -8905,9 +8905,9 @@ null
 
 **Extra Bus Reserved** (menu PCI Express Root Port 8), ` Setup+0x163 `, 1 B\.
 
-Napoveda BIOSu: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
+BIOS help: Extra Bus Reserved (0-7) for bridges behind this Root Bridge\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -8930,11 +8930,11 @@ null
 
 **EXTTS\# via TS-on-Board** (menu Memory Thermal Configuration), ` Setup+0x348 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable routing TS-on-Board’s ALERT\# and THERM\# to EXTTS\# pins on the PCH\.
+BIOS help: Enable or disable routing TS-on-Board’s ALERT\# and THERM\# to EXTTS\# pins on the PCH\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8960,11 +8960,11 @@ null
 
 **EXTTS\# via TS-on-DIMM** (menu Memory Thermal Configuration), ` Setup+0x349 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable routing TS-on-DIMM’s ALERT\# to EXTTS\# pin on the PCH\.
+BIOS help: Enable or disable routing TS-on-DIMM’s ALERT\# to EXTTS\# pin on the PCH\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -8990,11 +8990,11 @@ null
 
 **FAN1 Device** (menu DPTF Configuration), ` Setup+0x45E `, 1 B\.
 
-Napoveda BIOSu: Enable the Fan1 device\.
+BIOS help: Enable the Fan1 device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9020,11 +9020,11 @@ null
 
 **FAN2 Device** (menu DPTF Configuration), ` Setup+0x45F `, 1 B\.
 
-Napoveda BIOSu: Enable the Fan2 device\.
+BIOS help: Enable the Fan2 device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9050,16 +9050,16 @@ null
 
 **Fast Boot** (menu Boot), ` Setup+0x019 `, 1 B\.
 
-Rychly start: inicializuji se jen zarizeni nutna pro spusteni vybrane volby\.
+Fast boot: only the devices needed to start the selected option are initialized\.
 
-Napoveda BIOSu: Enables or disables boot with initialization of a minimal set of devices required to launch active boot option\. Has no effect for BBS boot options\.
+BIOS help: Enables or disables boot with initialization of a minimal set of devices required to launch active boot option\. Has no effect for BBS boot options\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -9080,13 +9080,13 @@ null
 
 
 
-**Fast Boot Test Mode** (menu bez titulku), ` Setup+0x01F `, 1 B\.
+**Fast Boot Test Mode** (menu without title), ` Setup+0x01F `, 1 B\.
 
-Napoveda BIOSu: Attempt to boot with \\EFI\\Dp\\BootX64\.efi when fastboot enabled\.
+BIOS help: Attempt to boot with \\EFI\\Dp\\BootX64\.efi when fastboot enabled\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9112,9 +9112,9 @@ null
 
 **FastSpeed SCL High** (menu LPSS Configuration), ` Setup+0x260 `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL High
+BIOS help: FastSpeed SCL High
 
-Tovarni hodnota: ` 72 `\.
+Factory value: ` 72 `\.
 
 
 
@@ -9137,9 +9137,9 @@ null
 
 **FastSpeed SCL High** (menu LPSS Configuration), ` Setup+0x278 `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL High
+BIOS help: FastSpeed SCL High
 
-Tovarni hodnota: ` 72 `\.
+Factory value: ` 72 `\.
 
 
 
@@ -9162,9 +9162,9 @@ null
 
 **FastSpeed SCL Hold** (menu LPSS Configuration), ` Setup+0x264 `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL Hold
+BIOS help: FastSpeed SCL Hold
 
-Tovarni hodnota: ` 9 `\.
+Factory value: ` 9 `\.
 
 
 
@@ -9187,9 +9187,9 @@ null
 
 **FastSpeed SCL Hold** (menu LPSS Configuration), ` Setup+0x27C `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL Hold
+BIOS help: FastSpeed SCL Hold
 
-Tovarni hodnota: ` 9 `\.
+Factory value: ` 9 `\.
 
 
 
@@ -9212,9 +9212,9 @@ null
 
 **FastSpeed SCL Low** (menu LPSS Configuration), ` Setup+0x262 `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL Low
+BIOS help: FastSpeed SCL Low
 
-Tovarni hodnota: ` 160 `\.
+Factory value: ` 160 `\.
 
 
 
@@ -9237,9 +9237,9 @@ null
 
 **FastSpeed SCL Low** (menu LPSS Configuration), ` Setup+0x27A `, 2 B\.
 
-Napoveda BIOSu: FastSpeed SCL Low
+BIOS help: FastSpeed SCL Low
 
-Tovarni hodnota: ` 160 `\.
+Factory value: ` 160 `\.
 
 
 
@@ -9260,9 +9260,9 @@ null
 
 **FastSpeedPlus SCL High** (menu LPSS Configuration), ` Setup+0x266 `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL High
+BIOS help: FastSpeedPlus SCL High
 
-Tovarni hodnota: ` 29 `\.
+Factory value: ` 29 `\.
 
 
 
@@ -9285,9 +9285,9 @@ null
 
 **FastSpeedPlus SCL High** (menu LPSS Configuration), ` Setup+0x27E `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL High
+BIOS help: FastSpeedPlus SCL High
 
-Tovarni hodnota: ` 29 `\.
+Factory value: ` 29 `\.
 
 
 
@@ -9310,9 +9310,9 @@ null
 
 **FastSpeedPlus SCL Hold** (menu LPSS Configuration), ` Setup+0x26A `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL Hold
+BIOS help: FastSpeedPlus SCL Hold
 
-Tovarni hodnota: ` 5 `\.
+Factory value: ` 5 `\.
 
 
 
@@ -9335,9 +9335,9 @@ null
 
 **FastSpeedPlus SCL Hold** (menu LPSS Configuration), ` Setup+0x282 `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL Hold
+BIOS help: FastSpeedPlus SCL Hold
 
-Tovarni hodnota: ` 5 `\.
+Factory value: ` 5 `\.
 
 
 
@@ -9360,9 +9360,9 @@ null
 
 **FastSpeedPlus SCL Low** (menu LPSS Configuration), ` Setup+0x268 `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL Low
+BIOS help: FastSpeedPlus SCL Low
 
-Tovarni hodnota: ` 50 `\.
+Factory value: ` 50 `\.
 
 
 
@@ -9385,9 +9385,9 @@ null
 
 **FastSpeedPlus SCL Low** (menu LPSS Configuration), ` Setup+0x280 `, 2 B\.
 
-Napoveda BIOSu: FastSpeedPlus SCL Low
+BIOS help: FastSpeedPlus SCL Low
 
-Tovarni hodnota: ` 50 `\.
+Factory value: ` 50 `\.
 
 
 
@@ -9410,11 +9410,11 @@ null
 
 **Favor Timing Magin** (menu NB PCIe Configuration), ` Setup+0x2CF `, 1 B\.
 
-Napoveda BIOSu: If enabled, preset search should pick Timing Margin in case of a tie with Voltage Margin\.
+BIOS help: If enabled, preset search should pick Timing Margin in case of a tie with Voltage Margin\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9440,11 +9440,11 @@ null
 
 **FER** (menu PCI Express Root Port 1), ` Setup+0x0B4 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9470,11 +9470,11 @@ null
 
 **FER** (menu PCI Express Root Port 2), ` Setup+0x0B5 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9500,11 +9500,11 @@ null
 
 **FER** (menu PCI Express Root Port 3), ` Setup+0x0B6 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9530,11 +9530,11 @@ null
 
 **FER** (menu PCI Express Root Port 4), ` Setup+0x0B7 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9560,11 +9560,11 @@ null
 
 **FER** (menu PCI Express Root Port 5), ` Setup+0x0B8 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9590,11 +9590,11 @@ null
 
 **FER** (menu PCI Express Root Port 6), ` Setup+0x0B9 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9620,11 +9620,11 @@ null
 
 **FER** (menu PCI Express Root Port 7), ` Setup+0x0BA `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9650,11 +9650,11 @@ null
 
 **FER** (menu PCI Express Root Port 8), ` Setup+0x0BB `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9678,18 +9678,18 @@ null
 
 
 
-**Flow Control** (menu bez titulku), ` Setup+0x477 `, 1 B\.
+**Flow Control** (menu without title), ` Setup+0x477 `, 1 B\.
 
-Rizeni toku dat na seriove konzoli\.
+Flow control on the serial console\.
 
-Napoveda BIOSu: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
+BIOS help: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
- - ` "None" ` = 0: zadne
- - ` "Hardware RTS/CTS" ` = 1: hardwarove
+ - ` "None" ` = 0: none
+ - ` "Hardware RTS/CTS" ` = 1: hardware
 
 
 
@@ -9712,16 +9712,16 @@ null
 
 **Flow Control** (menu COM0), ` Setup+0x476 `, 1 B\.
 
-Rizeni toku dat na seriove konzoli\.
+Flow control on the serial console\.
 
-Napoveda BIOSu: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
+BIOS help: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
- - ` "None" ` = 0: zadne
- - ` "Hardware RTS/CTS" ` = 1: hardwarove
+ - ` "None" ` = 0: none
+ - ` "Hardware RTS/CTS" ` = 1: hardware
 
 
 
@@ -9744,16 +9744,16 @@ null
 
 **Flow Control** (menu Console Redirection Settings), ` Setup+0x48E `, 1 B\.
 
-Rizeni toku dat na seriove konzoli\.
+Flow control on the serial console\.
 
-Napoveda BIOSu: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
+BIOS help: Flow control can prevent data loss from buffer overflow\. When sending data, if the receiving buffers are full, a ‘stop’ signal can be sent to stop the data flow\. Once the buffers are empty, a ‘start’ signal can be sent to re-start the flow\. Hardware flow control uses two wires to send start/stop signals\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
- - ` "None" ` = 0: zadne
- - ` "Hardware RTS/CTS" ` = 1: hardwarove
+ - ` "None" ` = 0: none
+ - ` "Hardware RTS/CTS" ` = 1: hardware
  - ` "Software Xon/Xoff" ` = 2
 
 
@@ -9775,13 +9775,13 @@ null
 
 
 
-**Force Cold Reset** (menu bez titulku), ` Setup+0x32A `, 1 B\.
+**Force Cold Reset** (menu without title), ` Setup+0x32A `, 1 B\.
 
-Napoveda BIOSu: Force cold reset or choose MRC cold reset mode, when cold boot is required during MRC execution\. Note: If ME 5\.0MB is present, Force cold reset is required!
+BIOS help: Force cold reset or choose MRC cold reset mode, when cold boot is required during MRC execution\. Note: If ME 5\.0MB is present, Force cold reset is required!
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9807,11 +9807,11 @@ null
 
 **fTPM Switch Selection** (menu PCH-FW Configuration), ` Setup+0x3CA `, 1 B\.
 
-Napoveda BIOSu: Selects the desired fTPM solution to be used\.
+BIOS help: Selects the desired fTPM solution to be used\.
 
-Tovarni hodnota: ` "GPDMA Work-Around" `\.
+Factory value: ` "GPDMA Work-Around" `\.
 
-Hodnoty:
+Values:
 
  - ` "GPDMA Work-Around" ` = 0
  - ` "MSFT QFE Solution" ` = 1
@@ -9837,11 +9837,11 @@ null
 
 **GateA20 Active** (menu CSM16 Parameters), ` Setup+0x3B3 `, 1 B\.
 
-Napoveda BIOSu: UPON REQUEST - GA20 can be disabled using BIOS services\. ALWAYS - do not allow disabling GA20; this option is useful when any RT code is executed above 1MB\.
+BIOS help: UPON REQUEST - GA20 can be disabled using BIOS services\. ALWAYS - do not allow disabling GA20; this option is useful when any RT code is executed above 1MB\.
 
-Tovarni hodnota: ` "Upon Request" `\.
+Factory value: ` "Upon Request" `\.
 
-Hodnoty:
+Values:
 
  - ` "Upon Request" ` = 0
  - ` "Always" ` = 1
@@ -9867,11 +9867,11 @@ null
 
 **GDXC Support** (menu Memory Configuration), ` Setup+0x3AE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable GDXC
+BIOS help: Enable or disable GDXC
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -9897,9 +9897,9 @@ null
 
 **Gen3 End point Hint Lane 0** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F4 `, 1 B\.
 
-Napoveda BIOSu: Lane 0 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 0 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -9922,9 +9922,9 @@ null
 
 **Gen3 End point Hint Lane 1** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F5 `, 1 B\.
 
-Napoveda BIOSu: Lane 1 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 1 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -9947,9 +9947,9 @@ null
 
 **Gen3 End point Hint Lane 10** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FE `, 1 B\.
 
-Napoveda BIOSu: Lane 10 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 10 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -9972,9 +9972,9 @@ null
 
 **Gen3 End point Hint Lane 11** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FF `, 1 B\.
 
-Napoveda BIOSu: Lane 11 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 11 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -9997,9 +9997,9 @@ null
 
 **Gen3 End point Hint Lane 12** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x300 `, 1 B\.
 
-Napoveda BIOSu: Lane 12 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 12 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10022,9 +10022,9 @@ null
 
 **Gen3 End point Hint Lane 13** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x301 `, 1 B\.
 
-Napoveda BIOSu: Lane 13 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 13 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10047,9 +10047,9 @@ null
 
 **Gen3 End point Hint Lane 14** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x302 `, 1 B\.
 
-Napoveda BIOSu: Lane 14 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 14 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10072,9 +10072,9 @@ null
 
 **Gen3 End point Hint Lane 15** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x303 `, 1 B\.
 
-Napoveda BIOSu: Lane 15 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 15 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10097,9 +10097,9 @@ null
 
 **Gen3 End point Hint Lane 2** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F6 `, 1 B\.
 
-Napoveda BIOSu: Lane 2 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 2 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10122,9 +10122,9 @@ null
 
 **Gen3 End point Hint Lane 3** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F7 `, 1 B\.
 
-Napoveda BIOSu: Lane 3 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 3 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10147,9 +10147,9 @@ null
 
 **Gen3 End point Hint Lane 4** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F8 `, 1 B\.
 
-Napoveda BIOSu: Lane 4 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 4 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10172,9 +10172,9 @@ null
 
 **Gen3 End point Hint Lane 5** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2F9 `, 1 B\.
 
-Napoveda BIOSu: Lane 5 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 5 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10197,9 +10197,9 @@ null
 
 **Gen3 End point Hint Lane 6** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FA `, 1 B\.
 
-Napoveda BIOSu: Lane 6 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 6 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10222,9 +10222,9 @@ null
 
 **Gen3 End point Hint Lane 7** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FB `, 1 B\.
 
-Napoveda BIOSu: Lane 7 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 7 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10247,9 +10247,9 @@ null
 
 **Gen3 End point Hint Lane 8** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FC `, 1 B\.
 
-Napoveda BIOSu: Lane 8 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 8 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10272,9 +10272,9 @@ null
 
 **Gen3 End point Hint Lane 9** (menu PEG Gen3 Endpoint Hint Value each Lane), ` Setup+0x2FD `, 1 B\.
 
-Napoveda BIOSu: Lane 9 End point Hint value for Gen3 Equalization\.
+BIOS help: Lane 9 End point Hint value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -10297,9 +10297,9 @@ null
 
 **Gen3 End point Preset Lane 0** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E4 `, 1 B\.
 
-Napoveda BIOSu: Lane 0 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 0 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10322,9 +10322,9 @@ null
 
 **Gen3 End point Preset Lane 1** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E5 `, 1 B\.
 
-Napoveda BIOSu: Lane 1 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 1 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10347,9 +10347,9 @@ null
 
 **Gen3 End point Preset Lane 10** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2EE `, 1 B\.
 
-Napoveda BIOSu: Lane 10 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 10 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10372,9 +10372,9 @@ null
 
 **Gen3 End point Preset Lane 11** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2EF `, 1 B\.
 
-Napoveda BIOSu: Lane 11 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 11 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10397,9 +10397,9 @@ null
 
 **Gen3 End point Preset Lane 12** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2F0 `, 1 B\.
 
-Napoveda BIOSu: Lane 12 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 12 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10422,9 +10422,9 @@ null
 
 **Gen3 End point Preset Lane 13** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2F1 `, 1 B\.
 
-Napoveda BIOSu: Lane 13 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 13 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10447,9 +10447,9 @@ null
 
 **Gen3 End point Preset Lane 14** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2F2 `, 1 B\.
 
-Napoveda BIOSu: Lane 14 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 14 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10472,9 +10472,9 @@ null
 
 **Gen3 End point Preset Lane 15** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2F3 `, 1 B\.
 
-Napoveda BIOSu: Lane 15 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 15 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10497,9 +10497,9 @@ null
 
 **Gen3 End point Preset Lane 2** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E6 `, 1 B\.
 
-Napoveda BIOSu: Lane 2 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 2 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10522,9 +10522,9 @@ null
 
 **Gen3 End point Preset Lane 3** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E7 `, 1 B\.
 
-Napoveda BIOSu: Lane 3 Endpoint preset value for Gen3 Equalization\.
+BIOS help: Lane 3 Endpoint preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10547,9 +10547,9 @@ null
 
 **Gen3 End point Preset Lane 4** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E8 `, 1 B\.
 
-Napoveda BIOSu: Lane 4 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 4 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10572,9 +10572,9 @@ null
 
 **Gen3 End point Preset Lane 5** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2E9 `, 1 B\.
 
-Napoveda BIOSu: Lane 5 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 5 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10597,9 +10597,9 @@ null
 
 **Gen3 End point Preset Lane 6** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2EA `, 1 B\.
 
-Napoveda BIOSu: Lane 6 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 6 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10622,9 +10622,9 @@ null
 
 **Gen3 End point Preset Lane 7** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2EB `, 1 B\.
 
-Napoveda BIOSu: Lane 7 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 7 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10647,9 +10647,9 @@ null
 
 **Gen3 End point Preset Lane 8** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2EC `, 1 B\.
 
-Napoveda BIOSu: Lane 8 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 8 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10672,9 +10672,9 @@ null
 
 **Gen3 End point Preset Lane 9** (menu PEG Gen3 Endpoint Preset Value each Lane), ` Setup+0x2ED `, 1 B\.
 
-Napoveda BIOSu: Lane 9 End point preset value for Gen3 Equalization\.
+BIOS help: Lane 9 End point preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 7 `\.
+Factory value: ` 7 `\.
 
 
 
@@ -10697,11 +10697,11 @@ null
 
 **Gen3 Eq Phase 2** (menu NB PCIe Configuration), ` Setup+0x2C6 `, 1 B\.
 
-Napoveda BIOSu: Perform PEG Gen3 Equalization Phase 2
+BIOS help: Perform PEG Gen3 Equalization Phase 2
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -10728,11 +10728,11 @@ null
 
 **Gen3 Eq Preset Search** (menu NB PCIe Configuration), ` Setup+0x2C7 `, 1 B\.
 
-Napoveda BIOSu: Perform PEG Gen3 Preset Search algorithm, on IVB C0 and Later\.
+BIOS help: Perform PEG Gen3 Preset Search algorithm, on IVB C0 and Later\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -10758,9 +10758,9 @@ null
 
 **Gen3 Root Port Preset Lane 0** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D4 `, 1 B\.
 
-Napoveda BIOSu: Lane 0 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 0 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10783,9 +10783,9 @@ null
 
 **Gen3 Root Port Preset Lane 1** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D5 `, 1 B\.
 
-Napoveda BIOSu: Lane 1 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 1 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10808,9 +10808,9 @@ null
 
 **Gen3 Root Port Preset Lane 10** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DE `, 1 B\.
 
-Napoveda BIOSu: Lane 10 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 10 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10833,9 +10833,9 @@ null
 
 **Gen3 Root Port Preset Lane 11** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DF `, 1 B\.
 
-Napoveda BIOSu: Lane 11 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 11 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10858,9 +10858,9 @@ null
 
 **Gen3 Root Port Preset Lane 12** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2E0 `, 1 B\.
 
-Napoveda BIOSu: Lane 12 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 12 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10883,9 +10883,9 @@ null
 
 **Gen3 Root Port Preset Lane 13** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2E1 `, 1 B\.
 
-Napoveda BIOSu: Lane 13 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 13 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10908,9 +10908,9 @@ null
 
 **Gen3 Root Port Preset Lane 14** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2E2 `, 1 B\.
 
-Napoveda BIOSu: Lane 14 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 14 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10933,9 +10933,9 @@ null
 
 **Gen3 Root Port Preset Lane 15** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2E3 `, 1 B\.
 
-Napoveda BIOSu: Lane 15 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 15 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10958,9 +10958,9 @@ null
 
 **Gen3 Root Port Preset Lane 2** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D6 `, 1 B\.
 
-Napoveda BIOSu: Lane 2 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 2 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -10983,9 +10983,9 @@ null
 
 **Gen3 Root Port Preset Lane 3** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D7 `, 1 B\.
 
-Napoveda BIOSu: Lane 3 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 3 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11008,9 +11008,9 @@ null
 
 **Gen3 Root Port Preset Lane 4** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D8 `, 1 B\.
 
-Napoveda BIOSu: Lane 4 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 4 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11033,9 +11033,9 @@ null
 
 **Gen3 Root Port Preset Lane 5** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2D9 `, 1 B\.
 
-Napoveda BIOSu: Lane 5 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 5 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11058,9 +11058,9 @@ null
 
 **Gen3 Root Port Preset Lane 6** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DA `, 1 B\.
 
-Napoveda BIOSu: Lane 6 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 6 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11083,9 +11083,9 @@ null
 
 **Gen3 Root Port Preset Lane 7** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DB `, 1 B\.
 
-Napoveda BIOSu: Lane 7 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 7 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11108,9 +11108,9 @@ null
 
 **Gen3 Root Port Preset Lane 8** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DC `, 1 B\.
 
-Napoveda BIOSu: Lane 8 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 8 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11133,9 +11133,9 @@ null
 
 **Gen3 Root Port Preset Lane 9** (menu PEG Gen3 Root Port Preset Value for each Lane), ` Setup+0x2DD `, 1 B\.
 
-Napoveda BIOSu: Lane 9 Root port preset value for Gen3 Equalization\.
+BIOS help: Lane 9 Root port preset value for Gen3 Equalization\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -11158,11 +11158,11 @@ null
 
 **Gfx Low Power Mode** (menu Graphics Configuration), ` Setup+0x2B3 `, 1 B\.
 
-Napoveda BIOSu: This option is applicable for SFF only\.
+BIOS help: This option is applicable for SFF only\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11188,11 +11188,11 @@ null
 
 **GP27 Wake From DeepSx** (menu PCH-IO Configuration), ` Setup+0x087 `, 1 B\.
 
-Napoveda BIOSu: Wake from DeepSx by the assertion of GP27 pin\.
+BIOS help: Wake from DeepSx by the assertion of GP27 pin\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11218,11 +11218,11 @@ null
 
 **GPIO Lock** (menu BIOS Security Configuration), ` Setup+0x092 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable GPIO lockdown\.
+BIOS help: Enable or disable GPIO lockdown\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11248,11 +11248,11 @@ null
 
 **Graphics Turbo IMON Current** (menu Graphics Configuration), ` Setup+0x324 `, 1 B\.
 
-Proudovy limit pro turbo integrovane grafiky\. (manual str\. 41)
+Current limit for the integrated graphics turbo\. (manual p\. 41)
 
-Napoveda BIOSu: Graphics turbo IMON current values supported (14-31)
+BIOS help: Graphics turbo IMON current values supported (14-31)
 
-Tovarni hodnota: ` 31 `\.
+Factory value: ` 31 `\.
 
 
 
@@ -11275,9 +11275,9 @@ null
 
 **GT OverClocking Frequency** (menu GT - Power Management Control), ` Setup+0x2AB `, 1 B\.
 
-Napoveda BIOSu: Overclocked RP0 Frequency (MLC Clk) in multiples of 50 MHz
+BIOS help: Overclocked RP0 Frequency (MLC Clk) in multiples of 50 MHz
 
-Tovarni hodnota: ` 22 `\.
+Factory value: ` 22 `\.
 
 
 
@@ -11300,11 +11300,11 @@ null
 
 **GT OverClocking Support** (menu GT - Power Management Control), ` Setup+0x2AA `, 1 B\.
 
-Napoveda BIOSu: Enable or disable GT OverClocking Support
+BIOS help: Enable or disable GT OverClocking Support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11330,9 +11330,9 @@ null
 
 **GT OverClocking Voltage** (menu GT - Power Management Control), ` Setup+0x2AC `, 1 B\.
 
-Napoveda BIOSu: Extra voltage needed above the original RP0 voltage - The unit is 1/256 volt
+BIOS help: Extra voltage needed above the original RP0 voltage - The unit is 1/256 volt
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -11353,13 +11353,13 @@ null
 
 
 
-**GTT Size** (menu bez titulku), ` Setup+0x2B7 `, 1 B\.
+**GTT Size** (menu without title), ` Setup+0x2B7 `, 1 B\.
 
-Napoveda BIOSu: Select the GTT Size
+BIOS help: Select the GTT Size
 
-Tovarni hodnota: ` "2MB" `\.
+Factory value: ` "2MB" `\.
 
-Hodnoty:
+Values:
 
  - ` "1MB" ` = 1
  - ` "2MB" ` = 2
@@ -11385,16 +11385,16 @@ null
 
 **Hardware Prefetcher** (menu CPU Configuration), ` Setup+0x045 `, 1 B\.
 
-Procesor sam prednacita data z pameti do cache\. (manual str\. 30)
+The processor prefetches data from memory into the cache on its own\. (manual p\. 30)
 
-Napoveda BIOSu: Enable the Mid Level Cache (L2) streamer prefetcher\.
+BIOS help: Enable the Mid Level Cache (L2) streamer prefetcher\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11417,11 +11417,11 @@ null
 
 **HDD Unlock** (menu Software Feature Mask Configuration), ` Setup+0x219 `, 1 B\.
 
-Napoveda BIOSu: If enabled, indicates that the HDD password unlock in the OS is enabled\.
+BIOS help: If enabled, indicates that the HDD password unlock in the OS is enabled\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11445,13 +11445,13 @@ null
 
 
 
-**High Precision Timer** (menu bez titulku), ` Setup+0x19C `, 1 B\.
+**High Precision Timer** (menu without title), ` Setup+0x19C `, 1 B\.
 
-Napoveda BIOSu: Enable or Disable the High Precision Event Timer\.
+BIOS help: Enable or Disable the High Precision Event Timer\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -11477,9 +11477,9 @@ null
 
 **Hot Budget Ch0 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x372 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -11502,9 +11502,9 @@ null
 
 **Hot Budget Ch0 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x373 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -11527,9 +11527,9 @@ null
 
 **Hot Budget Ch1 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x374 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -11552,9 +11552,9 @@ null
 
 **Hot Budget Ch1 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x375 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -11577,16 +11577,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E1 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11609,16 +11609,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E2 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11641,16 +11641,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E3 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11673,16 +11673,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E4 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11705,16 +11705,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E5 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11737,16 +11737,16 @@ null
 
 **Hot Plug** (menu SATA Configuration), ` Setup+0x1E6 `, 1 B\.
 
-Port hlasi OS podporu vymeny disku za chodu (pro vymenny disk v saknu)\. (manual str\. 31)
+The port tells the OS it supports swapping disks while running (for a removable disk in a bay)\. (manual p\. 31)
 
-Napoveda BIOSu: Designates this port as Hot Pluggable\.
+BIOS help: Designates this port as Hot Pluggable\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11769,16 +11769,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 1), ` Setup+0x104 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 1\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 1\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11801,16 +11801,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 2), ` Setup+0x105 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 2\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 2\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11833,16 +11833,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 3), ` Setup+0x106 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 3\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 3\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11865,16 +11865,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 4), ` Setup+0x107 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 4\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 4\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11897,16 +11897,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 5), ` Setup+0x108 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 5\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 5\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11929,16 +11929,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 6), ` Setup+0x109 `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 6\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 6\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11961,16 +11961,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 7), ` Setup+0x10A `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 7\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 7\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -11991,16 +11991,16 @@ null
 
 **Hot Plug** (menu PCI Express Root Port 8), ` Setup+0x10B `, 1 B\.
 
-Vymena karty za chodu na korenovem portu PCIe 8\. (manual str\. 45)
+Hot swapping of a card on PCIe root port 8\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Hot Plug\.
+BIOS help: Enable or disable PCI Express Hot Plug\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -12023,11 +12023,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x433 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12066,11 +12066,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x438 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12109,11 +12109,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x43D `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12152,11 +12152,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x442 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12195,11 +12195,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x447 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12238,11 +12238,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x44C `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12281,11 +12281,11 @@ null
 
 **Hot Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x451 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Hot Thermal Trip Point\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -12324,9 +12324,9 @@ null
 
 **Hot Threshold Ch0 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x36A `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -12349,9 +12349,9 @@ null
 
 **Hot Threshold Ch0 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x36B `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -12374,9 +12374,9 @@ null
 
 **Hot Threshold Ch1 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x36C `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -12399,9 +12399,9 @@ null
 
 **Hot Threshold Ch1 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x36D `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -12424,11 +12424,11 @@ null
 
 **Hybrid Hard Disk Support** (menu Intel® Rapid Start Technology), ` Setup+0x3C0 `, 1 B\.
 
-Napoveda BIOSu: Hybrid Hard Disk Support
+BIOS help: Hybrid Hard Disk Support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12454,11 +12454,11 @@ null
 
 **Hybrid Power Boost** (menu PCH-IO Configuration), ` Setup+0x23F `, 1 B\.
 
-Napoveda BIOSu: Option to turn off the system charger hybrid mode on Slim River\.
+BIOS help: Option to turn off the system charger hybrid mode on Slim River\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12484,16 +12484,16 @@ null
 
 **Hyper-threading** (menu CPU Configuration), ` Setup+0x035 `, 1 B\.
 
-Intel Hyper-Threading: dve vlakna na jadro\. (manual str\. 30)
+Intel Hyper-Threading: two threads per core\. (manual p\. 30)
 
-Napoveda BIOSu: Enabled for Windows XP and Linux (OS optimized for Hyper-Threading Technology) and Disabled for other OS (OS not optimized for Hyper-Threading Technology)\. When Disabled only one thread per enabled core is enabled\.
+BIOS help: Enabled for Windows XP and Linux (OS optimized for Hyper-Threading Technology) and Disabled for other OS (OS not optimized for Hyper-Threading Technology)\. When Disabled only one thread per enabled core is enabled\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -12516,11 +12516,11 @@ null
 
 **I2C0 Controller** (menu LPSS Configuration), ` Setup+0x243 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12546,9 +12546,9 @@ null
 
 **I2C0 Controller** (menu Platform Misc Configuration), ` Setup+0x40B `, 2 B\.
 
-Napoveda BIOSu: Delay in _PS0 I2C0 Controller after VR Ramp delay has elapsed\.
+BIOS help: Delay in _PS0 I2C0 Controller after VR Ramp delay has elapsed\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -12571,11 +12571,11 @@ null
 
 **I2C0 Sensor Hub** (menu Platform Misc Configuration), ` Setup+0x41A `, 1 B\.
 
-Napoveda BIOSu: Enable RTD3 support for I2C0 Sensor Hub
+BIOS help: Enable RTD3 support for I2C0 Sensor Hub
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12601,11 +12601,11 @@ null
 
 **I2C1 Controller** (menu LPSS Configuration), ` Setup+0x244 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12631,9 +12631,9 @@ null
 
 **I2C1 Controller** (menu Platform Misc Configuration), ` Setup+0x40F `, 2 B\.
 
-Napoveda BIOSu: Delay in _PS0 I2C1 Controller after VR Ramp delay has elapsed\.
+BIOS help: Delay in _PS0 I2C1 Controller after VR Ramp delay has elapsed\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -12656,11 +12656,11 @@ null
 
 **ICC Locks After EOP** (menu Enabled), ` Setup+0x495 `, 1 B\.
 
-Napoveda BIOSu: Lock ICC register After EOP\.
+BIOS help: Lock ICC register After EOP\.
 
-Tovarni hodnota: ` "All UnLocked" `\.
+Factory value: ` "All UnLocked" `\.
 
-Hodnoty:
+Values:
 
  - ` "Default" ` = 3
  - ` "All Locked" ` = 4
@@ -12687,9 +12687,9 @@ null
 
 **ICC Profile** (menu Enabled), ` Setup+0x497 `, 1 B\.
 
-Napoveda BIOSu: Choose clock profile
+BIOS help: Choose clock profile
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -12712,9 +12712,9 @@ null
 
 **Idle Energy Ch0Dimm0** (menu Dram Power Meter), ` Setup+0x377 `, 1 B\.
 
-Napoveda BIOSu: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
+BIOS help: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -12737,9 +12737,9 @@ null
 
 **Idle Energy Ch0Dimm1** (menu Dram Power Meter), ` Setup+0x376 `, 1 B\.
 
-Napoveda BIOSu: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
+BIOS help: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -12762,9 +12762,9 @@ null
 
 **Idle Energy Ch1Dimm0** (menu Dram Power Meter), ` Setup+0x381 `, 1 B\.
 
-Napoveda BIOSu: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
+BIOS help: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -12787,9 +12787,9 @@ null
 
 **Idle Energy Ch1Dimm1** (menu Dram Power Meter), ` Setup+0x380 `, 1 B\.
 
-Napoveda BIOSu: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
+BIOS help: Idle Energy Consumed for 1 clk w/dimm idle/cke on, range\[63;0]\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -12810,13 +12810,13 @@ null
 
 
 
-**IGfx Fource Disable Support** (menu bez titulku), ` Setup+0x2A7 `, 1 B\.
+**IGfx Fource Disable Support** (menu without title), ` Setup+0x2A7 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable IGfx Fource Disable Support\.
+BIOS help: Enable/Disable IGfx Fource Disable Support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12840,13 +12840,13 @@ null
 
 
 
-**iGPU Digital Port B Mode** (menu bez titulku), ` Setup+0x325 `, 1 B\.
+**iGPU Digital Port B Mode** (menu without title), ` Setup+0x325 `, 1 B\.
 
-Napoveda BIOSu: Select mode for iGPU Digital Port B\.
+BIOS help: Select mode for iGPU Digital Port B\.
 
-Tovarni hodnota: ` "Port is fully muxed with dGPU" `\.
+Factory value: ` "Port is fully muxed with dGPU" `\.
 
-Hodnoty:
+Values:
 
  - ` "Port is fully muxed with dGPU" ` = 0
  - ` "Port is not muxed with dGPU" ` = 1
@@ -12871,13 +12871,13 @@ null
 
 
 
-**iGPU Digital Port C Mode** (menu bez titulku), ` Setup+0x326 `, 1 B\.
+**iGPU Digital Port C Mode** (menu without title), ` Setup+0x326 `, 1 B\.
 
-Napoveda BIOSu: Select mode for iGPU Digital Port C\.
+BIOS help: Select mode for iGPU Digital Port C\.
 
-Tovarni hodnota: ` "Port is fully muxed with dGPU" `\.
+Factory value: ` "Port is fully muxed with dGPU" `\.
 
-Hodnoty:
+Values:
 
  - ` "Port is fully muxed with dGPU" ` = 0
  - ` "Port is not muxed with dGPU" ` = 1
@@ -12902,13 +12902,13 @@ null
 
 
 
-**iGPU Digital Port D Mode** (menu bez titulku), ` Setup+0x327 `, 1 B\.
+**iGPU Digital Port D Mode** (menu without title), ` Setup+0x327 `, 1 B\.
 
-Napoveda BIOSu: Select mode for iGPU Digital Port D\.
+BIOS help: Select mode for iGPU Digital Port D\.
 
-Tovarni hodnota: ` "Port is fully muxed with dGPU" `\.
+Factory value: ` "Port is fully muxed with dGPU" `\.
 
-Hodnoty:
+Values:
 
  - ` "Port is fully muxed with dGPU" ` = 0
  - ` "Port is not muxed with dGPU" ` = 1
@@ -12933,13 +12933,13 @@ null
 
 
 
-**iGPU Port Configuration** (menu bez titulku), ` Setup+0x322 `, 1 B\.
+**iGPU Port Configuration** (menu without title), ` Setup+0x322 `, 1 B\.
 
-Napoveda BIOSu: Select to enable or disable iGPU ports
+BIOS help: Select to enable or disable iGPU ports
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12965,11 +12965,11 @@ null
 
 **Info Error Message** (menu Info Report Configuration), ` Setup+0x3E8 `, 1 B\.
 
-Napoveda BIOSu: Info Error Message Support Enabled/Disabled
+BIOS help: Info Error Message Support Enabled/Disabled
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -12995,11 +12995,11 @@ null
 
 **INT19 Trap Response** (menu CSM16 Parameters), ` Setup+0x3B1 `, 1 B\.
 
-Napoveda BIOSu: BIOS reaction on INT19 trapping by Option ROM: IMMEDIATE - execute the trap right away; POSTPONED - execute the trap during legacy boot\.
+BIOS help: BIOS reaction on INT19 trapping by Option ROM: IMMEDIATE - execute the trap right away; POSTPONED - execute the trap during legacy boot\.
 
-Tovarni hodnota: ` "Immediate" `\.
+Factory value: ` "Immediate" `\.
 
-Hodnoty:
+Values:
 
  - ` "Postponed" ` = 0
  - ` "Immediate" ` = 1
@@ -13025,11 +13025,11 @@ null
 
 **Intel BlueTooth** (menu LPSS Configuration), ` Setup+0x258 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Intel BlueTooth
+BIOS help: Enables/Disables the Intel BlueTooth
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13055,11 +13055,11 @@ null
 
 **Intel BlueTooth** (menu LPSS Configuration), ` Setup+0x259 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Intel BlueTooth
+BIOS help: Enables/Disables the Intel BlueTooth
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13085,11 +13085,11 @@ null
 
 **Intel® Anti-Theft Technology** (menu Intel® Anti-Theft Technology Configuration), ` Setup+0x3CE `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Intel® AT in BIOS for testing only\.
+BIOS help: Enable/Disable Intel® AT in BIOS for testing only\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13115,16 +13115,16 @@ null
 
 **Intel® Rapid Start Technology** (menu Intel® Rapid Start Technology), ` Setup+0x3B4 `, 1 B\.
 
-Intel Rapid Start: z uspani S3 po case presune obsah RAM na SSD oddil a vypne se\. Vyzaduje specialni oddil\. (manual str\. 32)
+Intel Rapid Start: after a while in S3 moves the RAM content to an SSD partition and powers off\. Needs a special partition\. (manual p\. 32)
 
-Napoveda BIOSu: Enable or disable Intel® Rapid Start Technology\.
+BIOS help: Enable or disable Intel® Rapid Start Technology\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -13147,11 +13147,11 @@ null
 
 **Intel Rapid Recovery Technology** (menu Software Feature Mask Configuration), ` Setup+0x217 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Intel Rapid Recovery Technology\.
+BIOS help: Enable or disable Intel Rapid Recovery Technology\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13177,11 +13177,11 @@ null
 
 **Intel TXT(LT) Support** (menu CPU Configuration), ` Setup+0x062 `, 1 B\.
 
-Napoveda BIOSu: Enables or Disables Intel® TXT(LT) support\.
+BIOS help: Enables or Disables Intel® TXT(LT) support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13207,16 +13207,16 @@ null
 
 **Intel Virtualization Technology** (menu CPU Configuration), ` Setup+0x039 `, 1 B\.
 
-Hardwarova virtualizace Intel VT-x (nutna pro KVM apod\.)\. (manual str\. 30)
+Intel VT-x hardware virtualization (needed for KVM and the like)\. (manual p\. 30)
 
-Napoveda BIOSu: When enabled, a VMM can utilize the additional hardware capabilities provided by Vanderpool Technology
+BIOS help: When enabled, a VMM can utilize the additional hardware capabilities provided by Vanderpool Technology
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -13239,17 +13239,17 @@ null
 
 **Internal Graphics** (menu Graphics Configuration), ` Setup+0x323 `, 1 B\.
 
-Integrovana grafika Intel HD\. (manual str\. 41)
+Integrated Intel HD graphics\. (manual p\. 41)
 
-Napoveda BIOSu: Keep IGD enabled based on the setup options\.
+BIOS help: Keep IGD enabled based on the setup options\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
- - ` "Auto" ` = 2: dle pritomnosti jine karty
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
+ - ` "Auto" ` = 2: depending on whether another card is present
 
 
 
@@ -13272,11 +13272,11 @@ null
 
 **IO Voltage Select** (menu LPSS Configuration), ` Setup+0x24C `, 1 B\.
 
-Napoveda BIOSu: Select 1\.8v or 3\.3v for the controller\.
+BIOS help: Select 1\.8v or 3\.3v for the controller\.
 
-Tovarni hodnota: ` "1.8V" `\.
+Factory value: ` "1.8V" `\.
 
-Hodnoty:
+Values:
 
  - ` "3.3V" ` = 0
  - ` "1.8V" ` = 1
@@ -13302,11 +13302,11 @@ null
 
 **IO Voltage Select** (menu LPSS Configuration), ` Setup+0x24D `, 1 B\.
 
-Napoveda BIOSu: Select 1\.8v or 3\.3v for the controller\.
+BIOS help: Select 1\.8v or 3\.3v for the controller\.
 
-Tovarni hodnota: ` "3.3V" `\.
+Factory value: ` "3.3V" `\.
 
-Hodnoty:
+Values:
 
  - ` "3.3V" ` = 0
  - ` "1.8V" ` = 1
@@ -13332,9 +13332,9 @@ null
 
 **IOUT OFFSET** (menu CPU Configuration), ` Setup+0x06E `, 2 B\.
 
-Napoveda BIOSu: VR IOUT OFFSET configuration, range 0 ~ 625
+BIOS help: VR IOUT OFFSET configuration, range 0 ~ 625
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -13357,9 +13357,9 @@ null
 
 **IOUT OFFSET Sign** (menu CPU Configuration), ` Setup+0x072 `, 1 B\.
 
-Napoveda BIOSu: 0 positive offset\. 1 negative offset\.
+BIOS help: 0 positive offset\. 1 negative offset\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -13382,9 +13382,9 @@ null
 
 **IOUT SLOPE** (menu CPU Configuration), ` Setup+0x070 `, 2 B\.
 
-Napoveda BIOSu: VR IOUT SLOPE configuration, range 0 ~ 1023
+BIOS help: VR IOUT SLOPE configuration, range 0 ~ 1023
 
-Tovarni hodnota: ` 512 `\.
+Factory value: ` 512 `\.
 
 
 
@@ -13407,11 +13407,11 @@ null
 
 **IRRT Only on eSATA** (menu Software Feature Mask Configuration), ` Setup+0x21B `, 1 B\.
 
-Napoveda BIOSu: If enabled, then only IRRT volumes can span internal and eSATA drives\. If disabled, then any RAID volume can span internal and eSATA drives\.
+BIOS help: If enabled, then only IRRT volumes can span internal and eSATA drives\. If disabled, then any RAID volume can span internal and eSATA drives\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13437,11 +13437,11 @@ null
 
 **ISCT Notification Control** (menu Intel® Smart Connect Technology), ` Setup+0x3FA `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ISCT Notification Control
+BIOS help: Enable/Disable ISCT Notification Control
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13467,11 +13467,11 @@ null
 
 **ISCT RF Kill Switch Type** (menu Intel® Smart Connect Technology), ` Setup+0x3FD `, 1 B\.
 
-Napoveda BIOSu: Software/Hardware ISCT RF Kill Switch Type
+BIOS help: Software/Hardware ISCT RF Kill Switch Type
 
-Tovarni hodnota: ` "Software" `\.
+Factory value: ` "Software" `\.
 
-Hodnoty:
+Values:
 
  - ` "Software" ` = 0
  - ` "Hardware" ` = 1
@@ -13497,11 +13497,11 @@ null
 
 **ISCT Support** (menu Intel® Smart Connect Technology), ` Setup+0x3F9 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ISCT Support
+BIOS help: Enable/Disable ISCT Support
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13527,11 +13527,11 @@ null
 
 **ISCT Timer Selection** (menu Intel® Smart Connect Technology), ` Setup+0x3FE `, 1 B\.
 
-Napoveda BIOSu: EC Timer/RTC Timer ISCT Timer Selection
+BIOS help: EC Timer/RTC Timer ISCT Timer Selection
 
-Tovarni hodnota: ` "EC Timer" `\.
+Factory value: ` "EC Timer" `\.
 
-Hodnoty:
+Values:
 
  - ` "EC Timer" ` = 0
  - ` "RTC Timer" ` = 1
@@ -13557,11 +13557,11 @@ null
 
 **ISCT WLAN Power Control** (menu Intel® Smart Connect Technology), ` Setup+0x3FB `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ISCT WLAN Power Control
+BIOS help: Enable/Disable ISCT WLAN Power Control
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13587,11 +13587,11 @@ null
 
 **ISCT WWAN Power Control** (menu Intel® Smart Connect Technology), ` Setup+0x3FC `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable ISCT WWAN Power Control
+BIOS help: Enable/Disable ISCT WWAN Power Control
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13617,11 +13617,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 1), ` Setup+0x0F4 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13649,11 +13649,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 2), ` Setup+0x0F5 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13681,11 +13681,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 3), ` Setup+0x0F6 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13713,11 +13713,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 4), ` Setup+0x0F7 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13745,11 +13745,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 5), ` Setup+0x0F8 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13777,11 +13777,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 6), ` Setup+0x0F9 `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13809,11 +13809,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 7), ` Setup+0x0FA `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13841,11 +13841,11 @@ null
 
 **L1 Substates** (menu PCI Express Root Port 8), ` Setup+0x0FB `, 1 B\.
 
-Napoveda BIOSu: PCI Express L1 Substates settings\.
+BIOS help: PCI Express L1 Substates settings\.
 
-Tovarni hodnota: ` "L1.1 & L1.2" `\.
+Factory value: ` "L1.1 & L1.2" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "L1.1" ` = 1
@@ -13873,11 +13873,11 @@ null
 
 **LakeTiny Feature** (menu CPU Configuration), ` Setup+0x06D `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable LakeTiny for C state configuration
+BIOS help: Enable/Disable LakeTiny for C state configuration
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -13903,16 +13903,16 @@ null
 
 **LAN1 Controller** (menu PCH-IO Configuration), ` Setup+0x07E `, 1 B\.
 
-Sitovy radic LAN1 (Intel I218)\. (manual str\. 44)
+Network controller LAN1 (Intel I218)\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable LAN1\.
+BIOS help: Enable or disable LAN1\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -13935,16 +13935,16 @@ null
 
 **LAN1 PXE Rom** (menu PCH-IO Configuration), ` Setup+0x07F `, 1 B\.
 
-Bootovaci PXE ROM pro LAN1 (sitovy start)\. (manual str\. 44)
+PXE boot ROM for LAN1 (network boot)\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable LAN1 PXE Rom\.
+BIOS help: Enable or disable LAN1 PXE Rom\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -13967,16 +13967,16 @@ null
 
 **LAN2 Controller** (menu PCH-IO Configuration), ` Setup+0x09F `, 1 B\.
 
-Sitovy radic LAN2 (Intel I210)\. (manual str\. 44)
+Network controller LAN2 (Intel I210)\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -13999,16 +13999,16 @@ null
 
 **LAN2 PXE Rom** (menu PCH-IO Configuration), ` Setup+0x083 `, 1 B\.
 
-Bootovaci PXE ROM pro LAN2 (sitovy start)\. (manual str\. 44)
+PXE boot ROM for LAN2 (network boot)\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable LAN2 PXE Rom\.
+BIOS help: Enable or disable LAN2 PXE Rom\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -14031,16 +14031,16 @@ null
 
 **Launch CSM** (menu CSM parameters), ` Setup+0x468 `, 1 B\.
 
-Modul kompatibility CSM pro start starych (legacy) OS a ROM\. (manual str\. 48)
+CSM compatibility module for booting legacy OSes and ROMs\. (manual p\. 48)
 
-Napoveda BIOSu: This option controls if CSM will be launched
+BIOS help: This option controls if CSM will be launched
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -14063,17 +14063,17 @@ null
 
 **Launch PXE OpROM policy** (menu CSM parameters), ` Setup+0x46A `, 1 B\.
 
-Ktera ROM sitoveho startu se spusti\.
+Which network boot ROM is run\.
 
-Napoveda BIOSu: Controls the execution of UEFI and Legacy PXE OpROM
+BIOS help: Controls the execution of UEFI and Legacy PXE OpROM
 
-Tovarni hodnota: ` "Legacy only" `\.
+Factory value: ` "Legacy only" `\.
 
-Hodnoty:
+Values:
 
- - ` "Do not launch" ` = 0: zadna
- - ` "UEFI only" ` = 1: jen UEFI
- - ` "Legacy only" ` = 2: jen legacy
+ - ` "Do not launch" ` = 0: none
+ - ` "UEFI only" ` = 1: UEFI only
+ - ` "Legacy only" ` = 2: legacy only
 
 
 
@@ -14096,17 +14096,17 @@ null
 
 **Launch Storage OpROM policy** (menu CSM parameters), ` Setup+0x46B `, 1 B\.
 
-Ktera ROM diskovych radicu se spusti\.
+Which disk controller ROM is run\.
 
-Napoveda BIOSu: Controls the execution of UEFI and Legacy Storage OpROM
+BIOS help: Controls the execution of UEFI and Legacy Storage OpROM
 
-Tovarni hodnota: ` "Legacy only" `\.
+Factory value: ` "Legacy only" `\.
 
-Hodnoty:
+Values:
 
- - ` "Do not launch" ` = 0: zadna
- - ` "UEFI only" ` = 1: jen UEFI
- - ` "Legacy only" ` = 2: jen legacy
+ - ` "Do not launch" ` = 0: none
+ - ` "UEFI only" ` = 1: UEFI only
+ - ` "Legacy only" ` = 2: legacy only
 
 
 
@@ -14129,11 +14129,11 @@ null
 
 **Launch Video OpROM policy** (menu CSM parameters), ` Setup+0x46C `, 1 B\.
 
-Napoveda BIOSu: Controls the execution of UEFI and Legacy Video OpROM
+BIOS help: Controls the execution of UEFI and Legacy Video OpROM
 
-Tovarni hodnota: ` "Legacy only" `\.
+Factory value: ` "Legacy only" `\.
 
-Hodnoty:
+Values:
 
  - ` "Do not launch" ` = 0
  - ` "UEFI only" ` = 1
@@ -14160,13 +14160,13 @@ null
 
 **LCD Panel Type** (menu LCD Control), ` Setup+0x2A4 `, 1 B\.
 
-Rozliseni pripojeneho panelu LVDS\. VBIOS Default = nastaveni z video BIOSu\. (manual str\. 42)
+Resolution of the attached LVDS panel\. VBIOS Default = setting from the video BIOS\. (manual p\. 42)
 
-Napoveda BIOSu: Select LCD panel used by Internal Graphics Device by selecting the appropriate setup item\.
+BIOS help: Select LCD panel used by Internal Graphics Device by selecting the appropriate setup item\.
 
-Tovarni hodnota: ` "VBIOS Default" `\.
+Factory value: ` "VBIOS Default" `\.
 
-Hodnoty:
+Values:
 
  - ` "VBIOS Default" ` = 0
  - ` "640x480       LVDS" ` = 1
@@ -14207,11 +14207,11 @@ null
 
 **LED Locate** (menu Software Feature Mask Configuration), ` Setup+0x21A `, 1 B\.
 
-Napoveda BIOSu: If enabled, indicates that the LED/SGPIO hardware is attached and ping to locate feature is enabled on the OS\.
+BIOS help: If enabled, indicates that the LED/SGPIO hardware is attached and ping to locate feature is enabled on the OS\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14235,13 +14235,13 @@ null
 
 
 
-**Legacy OS Redirection Resolution** (menu bez titulku), ` Setup+0x485 `, 1 B\.
+**Legacy OS Redirection Resolution** (menu without title), ` Setup+0x485 `, 1 B\.
 
-Napoveda BIOSu: On Legacy OS, the Number of Rows and Columns supported redirection
+BIOS help: On Legacy OS, the Number of Rows and Columns supported redirection
 
-Tovarni hodnota: ` "80x24" `\.
+Factory value: ` "80x24" `\.
 
-Hodnoty:
+Values:
 
  - ` "80x24" ` = 0
  - ` "80x25" ` = 1
@@ -14267,11 +14267,11 @@ null
 
 **Legacy OS Redirection Resolution** (menu COM0), ` Setup+0x484 `, 1 B\.
 
-Napoveda BIOSu: On Legacy OS, the Number of Rows and Columns supported redirection
+BIOS help: On Legacy OS, the Number of Rows and Columns supported redirection
 
-Tovarni hodnota: ` "80x24" `\.
+Factory value: ` "80x24" `\.
 
-Hodnoty:
+Values:
 
  - ` "80x24" ` = 0
  - ` "80x25" ` = 1
@@ -14297,17 +14297,17 @@ null
 
 **Legacy USB Support** (menu USB Configuration), ` UsbSupport+0x001 `, 1 B\.
 
-Obsluha USB klavesnice a disku v BIOSu a v DOSu\. (manual str\. 35)
+Handling of USB keyboard and disks in the BIOS and in DOS\. (manual p\. 35)
 
-Napoveda BIOSu: Enables Legacy USB support\. AUTO option disables legacy support if no USB devices are connected\. DISABLE option will keep USB devices available only for EFI applications\.
+BIOS help: Enables Legacy USB support\. AUTO option disables legacy support if no USB devices are connected\. DISABLE option will keep USB devices available only for EFI applications\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Enabled" ` = 0: zapnuto
- - ` "Disabled" ` = 1: vypnuto; USB jen pro EFI aplikace
- - ` "Auto" ` = 2: vypne se, kdyz neni zadne USB zarizeni
+ - ` "Enabled" ` = 0: on
+ - ` "Disabled" ` = 1: off; USB only for EFI applications
+ - ` "Auto" ` = 2: turns off when no USB device is present
 
 
 
@@ -14330,16 +14330,16 @@ null
 
 **Limit CPUID Maximum** (menu CPU Configuration), ` Setup+0x038 `, 1 B\.
 
-Omezi nejvyssi hodnotu CPUID kvuli starym OS (napr\. Windows NT)\. Pro moderni OS vypnout\. (manual str\. 30)
+Caps the highest CPUID value for old OSes (e\.g\. Windows NT)\. Turn off for modern OSes\. (manual p\. 30)
 
-Napoveda BIOSu: Disabled for Windows XP
+BIOS help: Disabled for Windows XP
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -14362,13 +14362,13 @@ null
 
 **Link Training Retry** (menu PCI Express Settings), ` Setup+0x00C `, 1 B\.
 
-Kolikrat BIOS zkusi znovu natrenovat linku, kdyz se nepodari\. (manual str\. 26)
+How many times the BIOS retries training a link that failed\. (manual p\. 26)
 
-Napoveda BIOSu: Defines number of Retry Attempts software will take to retrain the link if previous training attempt was unsuccessful\.
+BIOS help: Defines number of Retry Attempts software will take to retrain the link if previous training attempt was unsuccessful\.
 
-Tovarni hodnota: ` "5" `\.
+Factory value: ` "5" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "2" ` = 2
@@ -14396,11 +14396,11 @@ null
 
 **Link Training Timeout (uS)** (menu PCI Express Settings), ` Setup+0x00D `, 2 B\.
 
-Jak dlouho (mikrosekundy) BIOS ceka pred kontrolou, zda se linka natrenovala\. (manual str\. 26)
+How long (microseconds) the BIOS waits before checking whether the link has trained\. (manual p\. 26)
 
-Napoveda BIOSu: Defines number of Microseconds software will wait before polling ‘Link Training’ bit in Link Status register\. Value range from 10 to 10000 uS\.
+BIOS help: Defines number of Microseconds software will wait before polling ‘Link Training’ bit in Link Status register\. Value range from 10 to 10000 uS\.
 
-Tovarni hodnota: ` 100 `\.
+Factory value: ` 100 `\.
 
 
 
@@ -14423,11 +14423,11 @@ null
 
 **Lock Legacy Resources** (menu ACPI Settings), ` Setup+0x014 `, 1 B\.
 
-Zamkne prostredky (IO/IRQ) starych zarizeni, aby je OS nepresouval\. (manual str\. 27)
+Locks the resources (IO/IRQ) of legacy devices so the OS does not move them\. (manual p\. 27)
 
-Napoveda BIOSu: Enables or Disables Lock of Legacy Resources
+BIOS help: Enables or Disables Lock of Legacy Resources
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -14450,11 +14450,11 @@ null
 
 **Lock Thermal Management Registers** (menu Memory Thermal Reporting), ` Setup+0x356 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Lock several PCU registers related to DDR power Thermal Management\.
+BIOS help: Enable or disable Lock several PCU registers related to DDR power Thermal Management\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14480,11 +14480,11 @@ null
 
 **Low Power Idle SATA Constraint** (menu Platform Misc Configuration), ` Setup+0x424 `, 2 B\.
 
-Napoveda BIOSu: Select lower power idle constraint: None, Ports or Controller
+BIOS help: Select lower power idle constraint: None, Ports or Controller
 
-Tovarni hodnota: ` "No Constraint" `\.
+Factory value: ` "No Constraint" `\.
 
-Hodnoty:
+Values:
 
  - ` "No Constraint" ` = 0
  - ` "SATA Ports" ` = 1
@@ -14511,11 +14511,11 @@ null
 
 **LPDDR Thermal Sensor** (menu Memory Power and Thermal Throttling), ` Setup+0x355 `, 1 B\.
 
-Napoveda BIOSu: When enabled, MC uses MR4 to read LPDDR thermal sensors\.
+BIOS help: When enabled, MC uses MR4 to read LPDDR thermal sensors\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14541,11 +14541,11 @@ null
 
 **LPM** (menu DPTF Configuration), ` Setup+0x45C `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Intel Low Power Mode
+BIOS help: Enable/Disable Intel Low Power Mode
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14571,11 +14571,11 @@ null
 
 **LPSS Interrupt Mode** (menu LPSS Configuration), ` Setup+0x24B `, 1 B\.
 
-Napoveda BIOSu: Configure all LPSS Controllers in PCI or ACPI Mode
+BIOS help: Configure all LPSS Controllers in PCI or ACPI Mode
 
-Tovarni hodnota: ` "PCI Mode" `\.
+Factory value: ` "PCI Mode" `\.
 
-Hodnoty:
+Values:
 
  - ` "ACPI Mode" ` = 0
  - ` "PCI Mode" ` = 1
@@ -14601,11 +14601,11 @@ null
 
 **LPSS Mode** (menu LPSS Configuration), ` Setup+0x24A `, 1 B\.
 
-Napoveda BIOSu: Configure all LPSS Controllers in PCI or ACPI Mode
+BIOS help: Configure all LPSS Controllers in PCI or ACPI Mode
 
-Tovarni hodnota: ` "PCI Mode" `\.
+Factory value: ` "PCI Mode" `\.
 
-Hodnoty:
+Values:
 
  - ` "ACPI Mode" ` = 0
  - ` "PCI Mode" ` = 1
@@ -14631,16 +14631,16 @@ null
 
 **LVDS** (menu LCD Control), ` Setup+0x2B5 `, 1 B\.
 
-Vystup LVDS (volitelny panel)\. (manual str\. 42)
+LVDS output (optional panel)\. (manual p\. 42)
 
-Napoveda BIOSu: Enable/Disable LVDS Support\.
+BIOS help: Enable/Disable LVDS Support\.
 
-Tovarni hodnota: ` "No LVDS" `\.
+Factory value: ` "No LVDS" `\.
 
-Hodnoty:
+Values:
 
- - ` "No LVDS" ` = 0: vypnuto
- - ` "LVDS" ` = 3: zapnuto
+ - ` "No LVDS" ` = 0: off
+ - ` "LVDS" ` = 3: on
 
 
 
@@ -14663,9 +14663,9 @@ null
 
 **LVDS Panel Type** (menu LCD Control), ` Setup+0x033 `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "800x480 /LVDS/18Bit" ` = 0
  - ` "640x480 /LVDS/18Bit" ` = 1
@@ -14706,11 +14706,11 @@ null
 
 **Max TOLUD** (menu Memory Configuration), ` Setup+0x32E `, 1 B\.
 
-Napoveda BIOSu: Maximum Value of TOLUD\. Dynamic assignment would adjust TOLUD automatically based on largest MMIO length of installed graphic controller
+BIOS help: Maximum Value of TOLUD\. Dynamic assignment would adjust TOLUD automatically based on largest MMIO length of installed graphic controller
 
-Tovarni hodnota: ` "Dynamic" `\.
+Factory value: ` "Dynamic" `\.
 
-Hodnoty:
+Values:
 
  - ` "Dynamic" ` = 0
  - ` "1 GB" ` = 3
@@ -14745,13 +14745,13 @@ null
 
 **Maximum Payload** (menu PCI Express Settings), ` Setup+0x008 `, 1 B\.
 
-Nejvetsi velikost datove casti paketu PCIe\. Auto = dle schopnosti zarizeni\. (manual str\. 26)
+Largest size of the data part of a PCIe packet\. Auto = per device capabilities\. (manual p\. 26)
 
-Napoveda BIOSu: Set Maximum Payload of PCI Express Device or allow System BIOS to select the value\.
+BIOS help: Set Maximum Payload of PCI Express Device or allow System BIOS to select the value\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "128 Bytes" ` = 0
  - ` "256 Bytes" ` = 1
@@ -14782,13 +14782,13 @@ null
 
 **Maximum Read Request** (menu PCI Express Settings), ` Setup+0x009 `, 1 B\.
 
-Nejvetsi velikost jednoho cteciho pozadavku PCIe\. Auto = dle zarizeni\. (manual str\. 26)
+Largest size of a single PCIe read request\. Auto = per device\. (manual p\. 26)
 
-Napoveda BIOSu: Set Maximum Read Request Size of PCI Express Device or allow System BIOS to select the value\.
+BIOS help: Set Maximum Read Request Size of PCI Express Device or allow System BIOS to select the value\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "128 Bytes" ` = 0
  - ` "256 Bytes" ` = 1
@@ -14819,11 +14819,11 @@ null
 
 **Mc Lock** (menu Memory Configuration), ` Setup+0x342 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable capacity to lock or not MC registers\.
+BIOS help: Enable or disable capacity to lock or not MC registers\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14849,11 +14849,11 @@ null
 
 **MDES BIOS Status Code** (menu PCH-FW Configuration), ` Setup+0x3C9 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable MDES BIOS Status Code\.
+BIOS help: Enable/Disable MDES BIOS Status Code\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14879,16 +14879,16 @@ null
 
 **Me FW Image Re-Flash** (menu Firmware Update Configuration), ` Setup+0x3C5 `, 1 B\.
 
-Povoli prepsani firmwaru Intel ME (nutne pro jeho aktualizaci)\. (manual str\. 34)
+Allows rewriting the Intel ME firmware (needed to update it)\. (manual p\. 34)
 
-Napoveda BIOSu: Enable/Disable Me FW Image Re-Flash function\.
+BIOS help: Enable/Disable Me FW Image Re-Flash function\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -14909,11 +14909,11 @@ null
 
 
 
-**ME SMBus Thermal Reporting** (menu bez titulku), ` Setup+0x233 `, 1 B\.
+**ME SMBus Thermal Reporting** (menu without title), ` Setup+0x233 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable ME SMBus Thermal Reporting Configuration
+BIOS help: Enable or disable ME SMBus Thermal Reporting Configuration
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -14936,11 +14936,11 @@ null
 
 **MEBx Type** (menu PCH-FW Configuration), ` Setup+0x3C8 `, 1 B\.
 
-Napoveda BIOSu: MEBx Type
+BIOS help: MEBx Type
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
  - ` "None" ` = 0
  - ` "miniMEBx" ` = 1
@@ -14966,11 +14966,11 @@ null
 
 **Memory Device** (menu DPTF Configuration), ` Setup+0x439 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Memory Thermal Device\.
+BIOS help: Enable/Disable Memory Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -14996,11 +14996,11 @@ null
 
 **Memory Frequency Limiter** (menu Custom Profile Control), ` Setup+0x330 `, 2 B\.
 
-Napoveda BIOSu: Maximum Memory Frequency Selections in Mhz\.
+BIOS help: Maximum Memory Frequency Selections in Mhz\.
 
-Tovarni hodnota: ` "1333" `\.
+Factory value: ` "1333" `\.
 
-Hodnoty:
+Values:
 
  - ` "1067" ` = 1067
  - ` "1333" ` = 1333
@@ -15031,11 +15031,11 @@ null
 
 **Memory Frequency Limiter** (menu Memory Configuration), ` Setup+0x32F `, 1 B\.
 
-Napoveda BIOSu: Maximum Memory Frequency Selections in Mhz\.
+BIOS help: Maximum Memory Frequency Selections in Mhz\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "1067" ` = 3
@@ -15067,11 +15067,11 @@ null
 
 **Memory Remap** (menu Memory Configuration), ` Setup+0x32B `, 1 B\.
 
-Napoveda BIOSu: Enable or disable memory remap above 4G\.
+BIOS help: Enable or disable memory remap above 4G\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15097,11 +15097,11 @@ null
 
 **Memory Scrambler** (menu Memory Configuration), ` Setup+0x339 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Memory Scrambler support\.
+BIOS help: Enable or disable Memory Scrambler support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15125,11 +15125,11 @@ null
 
 **Memory Thermal Management** (menu Memory Thermal Configuration), ` Setup+0x346 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Memory Thermal Management\.
+BIOS help: Enable or disable Memory Thermal Management\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15155,11 +15155,11 @@ null
 
 **MiniCard SATA Port3** (menu Platform Misc Configuration), ` Setup+0x41D `, 1 B\.
 
-Napoveda BIOSu: MiniCard SATA Port3\.
+BIOS help: MiniCard SATA Port3\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "1.5DK MiniCard" ` = 1
@@ -15186,11 +15186,11 @@ null
 
 **MRC Fast Boot** (menu Memory Configuration), ` Setup+0x329 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable MRC fast boot\.
+BIOS help: Enable or disable MRC fast boot\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15216,11 +15216,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00A `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15249,11 +15249,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00B `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15282,11 +15282,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00C `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15315,11 +15315,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00D `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15348,11 +15348,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00E `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15381,11 +15381,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x00F `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15414,11 +15414,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x010 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15447,11 +15447,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x011 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15480,11 +15480,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x012 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15513,11 +15513,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x013 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15546,11 +15546,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x014 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15579,11 +15579,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x015 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15612,11 +15612,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x016 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15645,11 +15645,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x017 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15678,11 +15678,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x018 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15711,11 +15711,11 @@ null
 
 **N/A** (menu USB Configuration), ` UsbSupport+0x019 `, 1 B\.
 
-Napoveda BIOSu: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
+BIOS help: Mass storage device emulation type\. ‘AUTO’ enumerates devices according to their media format\. Optical drives are emulated as ‘CDROM’, drives with no media will be emulated according to a drive type\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Floppy" ` = 1
@@ -15744,11 +15744,11 @@ null
 
 **Native ASPM** (menu Platform Misc Configuration), ` Setup+0x420 `, 1 B\.
 
-Napoveda BIOSu: On enable, Vista will control the ASPM support for the device\. If disabled, the BIOS will\.
+BIOS help: On enable, Vista will control the ASPM support for the device\. If disabled, the BIOS will\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15774,11 +15774,11 @@ null
 
 **Native PCIE Enable** (menu Platform Misc Configuration), ` Setup+0x41F `, 1 B\.
 
-Napoveda BIOSu: PCI Express Native Support Enable/Disable\. This feature is only available in Vista\.
+BIOS help: PCI Express Native Support Enable/Disable\. This feature is only available in Vista\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15804,11 +15804,11 @@ null
 
 **NetWork Stack Driver Support** (menu Boot), ` Setup+0x01E `, 1 B\.
 
-Napoveda BIOSu: If Disabled, NetWork Stack Driver will be skipped\.
+BIOS help: If Disabled, NetWork Stack Driver will be skipped\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -15832,11 +15832,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x000 `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x000 `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15857,11 +15857,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x002 `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x002 `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15882,11 +15882,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x004 `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x004 `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15907,11 +15907,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x006 `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x006 `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15932,11 +15932,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x008 `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x008 `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15957,11 +15957,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x00A `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x00A `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -15982,11 +15982,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x00C `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x00C `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16007,11 +16007,11 @@ null
 
 
 
-**New frequency \[10kHz]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x00E `, 2 B\.
+**New frequency \[10kHz]** (menu without title), ` IccAdvancedSetupDataVar+0x00E `, 2 B\.
 
-Napoveda BIOSu: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested frequency in 10kHz increments\. Frequency is automatically rounded down to nearest valid value\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16032,13 +16032,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x010 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x010 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16063,13 +16063,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x011 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x011 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16094,13 +16094,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x012 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x012 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16125,13 +16125,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x013 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x013 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16156,13 +16156,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x014 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x014 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16187,13 +16187,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x015 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x015 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16218,13 +16218,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x016 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x016 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16249,13 +16249,13 @@ null
 
 
 
-**New SSC Mode:** (menu bez titulku), ` IccAdvancedSetupDataVar+0x017 `, 1 B\.
+**New SSC Mode:** (menu without title), ` IccAdvancedSetupDataVar+0x017 `, 1 B\.
 
-Napoveda BIOSu: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC mode\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: ` "down" `\.
+Factory value: ` "down" `\.
 
-Hodnoty:
+Values:
 
  - ` "down" ` = 0
  - ` "center" ` = 1
@@ -16280,11 +16280,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x018 `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x018 `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16305,11 +16305,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x01A `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x01A `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16330,11 +16330,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x01C `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x01C `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16355,11 +16355,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x01E `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x01E `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16380,11 +16380,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x020 `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x020 `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16405,11 +16405,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x022 `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x022 `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16430,11 +16430,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x024 `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x024 `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16455,11 +16455,11 @@ null
 
 
 
-**New SSC spread percent \[0\.01%]** (menu bez titulku), ` IccAdvancedSetupDataVar+0x026 `, 2 B\.
+**New SSC spread percent \[0\.01%]** (menu without title), ` IccAdvancedSetupDataVar+0x026 `, 2 B\.
 
-Napoveda BIOSu: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
+BIOS help: Requested SSC percent in 0\.01% increments\. Changes will not be applied unless ‘Accept changes’ is pressed\.
 
-Tovarni hodnota: neuvedena\.
+Factory value: not given\.
 
 
 
@@ -16482,11 +16482,11 @@ null
 
 **NFC Device** (menu PCH-IO Configuration), ` Setup+0x29F `, 1 B\.
 
-Napoveda BIOSu: Select NFC
+BIOS help: Select NFC
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "SKTD000" ` = 1
@@ -16514,11 +16514,11 @@ null
 
 **NFER** (menu PCI Express Root Port 1), ` Setup+0x0BC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16544,11 +16544,11 @@ null
 
 **NFER** (menu PCI Express Root Port 2), ` Setup+0x0BD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16574,11 +16574,11 @@ null
 
 **NFER** (menu PCI Express Root Port 3), ` Setup+0x0BE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16604,11 +16604,11 @@ null
 
 **NFER** (menu PCI Express Root Port 4), ` Setup+0x0BF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16634,11 +16634,11 @@ null
 
 **NFER** (menu PCI Express Root Port 5), ` Setup+0x0C0 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16664,11 +16664,11 @@ null
 
 **NFER** (menu PCI Express Root Port 6), ` Setup+0x0C1 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16694,11 +16694,11 @@ null
 
 **NFER** (menu PCI Express Root Port 7), ` Setup+0x0C2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16724,11 +16724,11 @@ null
 
 **NFER** (menu PCI Express Root Port 8), ` Setup+0x0C3 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
+BIOS help: Enable or disable PCI Express Device Non-Fatal Error Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -16754,11 +16754,11 @@ null
 
 **NMode Support** (menu Memory Configuration), ` Setup+0x338 `, 1 B\.
 
-Napoveda BIOSu: NMode Support Option\.
+BIOS help: NMode Support Option\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "1N Mode" ` = 1
@@ -16785,16 +16785,16 @@ null
 
 **No Snoop** (menu PCI Express Settings), ` Setup+0x007 `, 1 B\.
 
-Povoli transakce bez kontroly koherence cache CPU\. (manual str\. 26)
+Allows transactions that skip the CPU cache coherence check\. (manual p\. 26)
 
-Napoveda BIOSu: Enables or Disables PCI Express Device No Snoop option\.
+BIOS help: Enables or Disables PCI Express Device No Snoop option\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -16817,11 +16817,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 1), ` Setup+0x14C `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -16851,11 +16851,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 2), ` Setup+0x14D `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -16885,11 +16885,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 3), ` Setup+0x14E `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -16919,11 +16919,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 4), ` Setup+0x14F `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -16953,11 +16953,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 5), ` Setup+0x150 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -16987,11 +16987,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 6), ` Setup+0x151 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -17021,11 +17021,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 7), ` Setup+0x152 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -17055,11 +17055,11 @@ null
 
 **Non Snoop Latency Multiplier** (menu PCI Express Root Port 8), ` Setup+0x153 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Non Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -17089,11 +17089,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 1), ` Setup+0x144 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17120,11 +17120,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 2), ` Setup+0x145 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17151,11 +17151,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 3), ` Setup+0x146 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17182,11 +17182,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 4), ` Setup+0x147 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17213,11 +17213,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 5), ` Setup+0x148 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17244,11 +17244,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 6), ` Setup+0x149 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17275,11 +17275,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 7), ` Setup+0x14A `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17306,11 +17306,11 @@ null
 
 **Non Snoop Latency Ocerride** (menu PCI Express Root Port 8), ` Setup+0x14B `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Non Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -17337,9 +17337,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 1), ` Setup+0x154 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17362,9 +17362,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 2), ` Setup+0x155 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17387,9 +17387,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 3), ` Setup+0x156 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17412,9 +17412,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 4), ` Setup+0x157 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17437,9 +17437,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 5), ` Setup+0x158 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17462,9 +17462,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 6), ` Setup+0x159 `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17487,9 +17487,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 7), ` Setup+0x15A `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17512,9 +17512,9 @@ null
 
 **Non Snoop Latency Value** (menu PCI Express Root Port 8), ` Setup+0x15B `, 1 B\.
 
-Napoveda BIOSu: Non Snoop Latency Value for PCH PCIE\.
+BIOS help: Non Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -17537,11 +17537,11 @@ null
 
 **NTRIG Digitizer Touch Panel** (menu LPSS Configuration), ` Setup+0x254 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the NTRIG Digitizer Touch Panel
+BIOS help: Enables/Disables the NTRIG Digitizer Touch Panel
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -17567,11 +17567,11 @@ null
 
 **Open Loop Therm Manage** (menu Memory Thermal Reporting), ` Setup+0x351 `, 1 B\.
 
-Napoveda BIOSu: Enable: OLTM pcode algorithm will be used\. Note: CLTM will preceed OLTM\.
+BIOS help: Enable: OLTM pcode algorithm will be used\. Note: CLTM will preceed OLTM\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -17597,11 +17597,11 @@ null
 
 **Option ROM Messages** (menu CSM16 Parameters), ` Setup+0x3B0 `, 1 B\.
 
-Napoveda BIOSu: Set display mode for Option ROM
+BIOS help: Set display mode for Option ROM
 
-Tovarni hodnota: ` "Force BIOS" `\.
+Factory value: ` "Force BIOS" `\.
 
-Hodnoty:
+Values:
 
  - ` "Keep Current" ` = 0
  - ` "Force BIOS" ` = 1
@@ -17627,11 +17627,11 @@ null
 
 **OROM UI and BANNER** (menu Software Feature Mask Configuration), ` Setup+0x218 `, 1 B\.
 
-Napoveda BIOSu: If enabled, then the OROM UI is shown\. Otherwise, no OROM banner or information will be displayed if all disks and RAID volumes are Normal\.
+BIOS help: If enabled, then the OROM UI is shown\. Otherwise, no OROM banner or information will be displayed if all disks and RAID volumes are Normal\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -17657,11 +17657,11 @@ null
 
 **OROM UI Delay** (menu Software Feature Mask Configuration), ` Setup+0x21D `, 1 B\.
 
-Napoveda BIOSu: If enabled, indicates the delay of the OROM UI Splash Screen in a normal status\.
+BIOS help: If enabled, indicates the delay of the OROM UI Splash Screen in a normal status\.
 
-Tovarni hodnota: ` "2 Seconds" `\.
+Factory value: ` "2 Seconds" `\.
 
-Hodnoty:
+Values:
 
  - ` "2 Seconds" ` = 0
  - ` "4 Seconds" ` = 1
@@ -17689,11 +17689,11 @@ null
 
 **OS Timer** (menu AMT Configuration), ` Setup+0x3E2 `, 2 B\.
 
-Limit watchdogu AMT pro start OS\. (manual str\. 34)
+AMT watchdog limit for the OS start\. (manual p\. 34)
 
-Napoveda BIOSu: Set OS watchdog timer\.
+BIOS help: Set OS watchdog timer\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -17716,11 +17716,11 @@ null
 
 **Other PCI device ROM priority** (menu CSM parameters), ` Setup+0x46D `, 1 B\.
 
-Napoveda BIOSu: For PCI devices other than Network, Mass storage or Video defines which OpROM to launch
+BIOS help: For PCI devices other than Network, Mass storage or Video defines which OpROM to launch
 
-Tovarni hodnota: ` "UEFI OpROM" `\.
+Factory value: ` "UEFI OpROM" `\.
 
-Hodnoty:
+Values:
 
  - ` "Legacy OpROM" ` = 0
  - ` "UEFI OpROM" ` = 1
@@ -17746,11 +17746,11 @@ null
 
 **Out-of-Band Mgmt Port** (menu Console Redirection Settings), ` Setup+0x48B `, 1 B\.
 
-Napoveda BIOSu: Microsoft Windows Emergency Management Services (EMS) allows for remote management of a Windows Server OS through a serial port\.
+BIOS help: Microsoft Windows Emergency Management Services (EMS) allows for remote management of a Windows Server OS through a serial port\.
 
-Tovarni hodnota: ` "COM0" `\.
+Factory value: ` "COM0" `\.
 
-Hodnoty:
+Values:
 
  - ` "COM0" ` = 0
  - ` "" ` = 1
@@ -17776,11 +17776,11 @@ null
 
 **Output Select** (menu AMI Graphic Output Protocol Policy), ` Setup+0x499 `, 1 B\.
 
-Napoveda BIOSu: Output Interface
+BIOS help: Output Interface
 
-Tovarni hodnota: ` "Unknown Device" `\.
+Factory value: ` "Unknown Device" `\.
 
-Hodnoty:
+Values:
 
  - ` "Unknown Device" ` = 0
 
@@ -17805,11 +17805,11 @@ null
 
 **Overclocking lock** (menu CPU Configuration), ` Setup+0x037 `, 1 B\.
 
-Napoveda BIOSu: FLEX_RATIO(194) MSR
+BIOS help: FLEX_RATIO(194) MSR
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -17835,11 +17835,11 @@ null
 
 **P-state Capping** (menu Platform Misc Configuration), ` Setup+0x417 `, 1 B\.
 
-Napoveda BIOSu: Set _PPC and send ACPI notification\.
+BIOS help: Set _PPC and send ACPI notification\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -17865,11 +17865,11 @@ null
 
 **Panel Color Depth** (menu LCD Control), ` Setup+0x2B6 `, 1 B\.
 
-Napoveda BIOSu: Select the LFP Panel Color Depth
+BIOS help: Select the LFP Panel Color Depth
 
-Tovarni hodnota: ` "18 Bit" `\.
+Factory value: ` "18 Bit" `\.
 
-Hodnoty:
+Values:
 
  - ` "18 Bit" ` = 0
  - ` "24 Bit" ` = 1
@@ -17895,13 +17895,13 @@ null
 
 **Panel Power Enable** (menu Graphics Configuration), ` Setup+0x2B4 `, 1 B\.
 
-Napajeni displejoveho panelu (eDP/LVDS) rizene grafikou\. (manual str\. 41)
+Power of the display panel (eDP/LVDS) controlled by the graphics\. (manual p\. 41)
 
-Napoveda BIOSu: Enable/Disable forcing of Panel Power in the BIOS\.
+BIOS help: Enable/Disable forcing of Panel Power in the BIOS\.
 
-Tovarni hodnota: ` "VBIOS Default" `\.
+Factory value: ` "VBIOS Default" `\.
 
-Hodnoty:
+Values:
 
  - ` "VBIOS Default" ` = 0
  - ` "Enabled" ` = 1
@@ -17930,11 +17930,11 @@ null
 
 **Panel Scaling** (menu LCD Control), ` Setup+0x2A6 `, 1 B\.
 
-Napoveda BIOSu: Select the LCD panel scaling option used by the Internal Graphics Device\.
+BIOS help: Select the LCD panel scaling option used by the Internal Graphics Device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Off" ` = 1
@@ -17959,13 +17959,13 @@ null
 
 
 
-**Parity** (menu bez titulku), ` Setup+0x473 `, 1 B\.
+**Parity** (menu without title), ` Setup+0x473 `, 1 B\.
 
-Napoveda BIOSu: A parity bit can be sent with the data bits to detect some transmission errors\. Even: parity bit is 0 if the num of 1’s in the data bits is even\. Odd: parity bit is 0 if num of 1’s in the data bits is odd\.  Mark: parity bit is always 1\. Space: Parity bit is always 0\. Mark and Space Parity do not allow for error detection\. They can be used as an additional data bit\.
+BIOS help: A parity bit can be sent with the data bits to detect some transmission errors\. Even: parity bit is 0 if the num of 1’s in the data bits is even\. Odd: parity bit is 0 if num of 1’s in the data bits is odd\.  Mark: parity bit is always 1\. Space: Parity bit is always 0\. Mark and Space Parity do not allow for error detection\. They can be used as an additional data bit\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
  - ` "None" ` = 1
  - ` "Even" ` = 2
@@ -17992,11 +17992,11 @@ null
 
 **Parity** (menu COM0), ` Setup+0x472 `, 1 B\.
 
-Napoveda BIOSu: A parity bit can be sent with the data bits to detect some transmission errors\. Even: parity bit is 0 if the num of 1’s in the data bits is even\. Odd: parity bit is 0 if num of 1’s in the data bits is odd\.  Mark: parity bit is always 1\. Space: Parity bit is always 0\. Mark and Space Parity do not allow for error detection\. They can be used as an additional data bit\.
+BIOS help: A parity bit can be sent with the data bits to detect some transmission errors\. Even: parity bit is 0 if the num of 1’s in the data bits is even\. Odd: parity bit is 0 if num of 1’s in the data bits is odd\.  Mark: parity bit is always 1\. Space: Parity bit is always 0\. Mark and Space Parity do not allow for error detection\. They can be used as an additional data bit\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
  - ` "None" ` = 1
  - ` "Even" ` = 2
@@ -18025,11 +18025,11 @@ null
 
 **Passive Policy** (menu Policy Configuration), ` Setup+0x464 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Passive Policy\.
+BIOS help: Enable/Disable Passive Policy\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -18055,9 +18055,9 @@ null
 
 **Passive TC1 Value** (menu Platform Thermal Configuration), ` Setup+0x226 `, 1 B\.
 
-Napoveda BIOSu: This value sets the TC1 value for the ACPI Passive Cooling Formula\. Range 1 - 16
+BIOS help: This value sets the TC1 value for the ACPI Passive Cooling Formula\. Range 1 - 16
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -18080,9 +18080,9 @@ null
 
 **Passive TC2 Value** (menu Platform Thermal Configuration), ` Setup+0x227 `, 1 B\.
 
-Napoveda BIOSu: This value value sets the TC2 value for the ACPI Passive Cooling Formula\. Range 1 - 16
+BIOS help: This value value sets the TC2 value for the ACPI Passive Cooling Formula\. Range 1 - 16
 
-Tovarni hodnota: ` 5 `\.
+Factory value: ` 5 `\.
 
 
 
@@ -18105,11 +18105,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x431 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "79 C" `\.
+Factory value: ` "79 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18148,11 +18148,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x436 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "79 C" `\.
+Factory value: ` "79 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18191,11 +18191,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x43B `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18234,11 +18234,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x440 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18277,11 +18277,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x445 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18320,11 +18320,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x44A `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18363,11 +18363,11 @@ null
 
 **Passive Thermal Trip Point** (menu DPTF Configuration), ` Setup+0x44F `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
+BIOS help: This value controls the temperature of the ACPI Passive Thermal Trip Point\.
 
-Tovarni hodnota: ` "71 C" `\.
+Factory value: ` "71 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18406,11 +18406,11 @@ null
 
 **Passive Trip Point** (menu Platform Thermal Configuration), ` Setup+0x224 `, 1 B\.
 
-Napoveda BIOSu: This value controls the temperature of the ACPI Passive Trip Point - the point in which the OS will begin throttling the processor\.
+BIOS help: This value controls the temperature of the ACPI Passive Trip Point - the point in which the OS will begin throttling the processor\.
 
-Tovarni hodnota: ` "95 C" `\.
+Factory value: ` "95 C" `\.
 
-Hodnoty:
+Values:
 
  - ` "15 C" ` = 15
  - ` "23 C" ` = 23
@@ -18449,9 +18449,9 @@ null
 
 **Passive TSP Value** (menu Platform Thermal Configuration), ` Setup+0x228 `, 1 B\.
 
-Napoveda BIOSu: This item sets the TSP value for the ACPI Passive Cooling Formula\.  It represents in tenths of a second how often the OS will read the temperature when passive cooling is enabled\. Range 2 - 32
+BIOS help: This item sets the TSP value for the ACPI Passive Cooling Formula\.  It represents in tenths of a second how often the OS will read the temperature when passive cooling is enabled\. Range 2 - 32
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -18472,13 +18472,13 @@ null
 
 
 
-**PCH Alert** (menu bez titulku), ` Setup+0x22F `, 1 B\.
+**PCH Alert** (menu without title), ` Setup+0x22F `, 1 B\.
 
-Napoveda BIOSu: PCH Alert pin enable
+BIOS help: PCH Alert pin enable
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -18504,9 +18504,9 @@ null
 
 **PCH Cross Throttling** (menu PCH-IO Configuration), ` Setup+0x22C `, 1 B\.
 
-Napoveda BIOSu: Enable or disable the PCH Cross Throttling feature\.
+BIOS help: Enable or disable the PCH Cross Throttling feature\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -18529,9 +18529,9 @@ null
 
 **PCH Hot Level Select** (menu Platform Thermal Configuration), ` Setup+0x231 `, 1 B\.
 
-Napoveda BIOSu: PCHHOT\#: This signal is used to indicate a PCH temperature out of bounds condition to an external EC, when PCH temperature is greater than value programmed by BIOS\. An external pull-up resistor is required on this signal\.
+BIOS help: PCHHOT\#: This signal is used to indicate a PCH temperature out of bounds condition to an external EC, when PCH temperature is greater than value programmed by BIOS\. An external pull-up resistor is required on this signal\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -18552,11 +18552,11 @@ null
 
 
 
-**PCH Temp Read** (menu bez titulku), ` Setup+0x22D `, 1 B\.
+**PCH Temp Read** (menu without title), ` Setup+0x22D `, 1 B\.
 
-Napoveda BIOSu: PCH Temperature Read Enable
+BIOS help: PCH Temperature Read Enable
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -18579,11 +18579,11 @@ null
 
 **PCH Thermal Device** (menu DPTF Configuration), ` Setup+0x434 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable PCH Thermal Device\.
+BIOS help: Enable/Disable PCH Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -18609,9 +18609,9 @@ null
 
 **PCH Thermal Device** (menu Platform Thermal Configuration), ` Setup+0x22B `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCH Thermal Device(D31:F6)
+BIOS help: Enable or disable PCH Thermal Device(D31:F6)
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -18634,16 +18634,16 @@ null
 
 **PCI Express Clock Gating** (menu PCI Express Configuration), ` Setup+0x098 `, 1 B\.
 
-Vypinani hodin nepouzitych korenovych portu PCIe\. (manual str\. 45)
+Stops the clock of unused PCIe root ports\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Clock Gating for each root port\.
+BIOS help: Enable or disable PCI Express Clock Gating for each root port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18666,16 +18666,16 @@ null
 
 **PCI Express Root Port 1** (menu PCI Express Root Port 1), ` Setup+0x09C `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 1\. (manual str\. 45)
+Turns PCIe root port 1 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18698,16 +18698,16 @@ null
 
 **PCI Express Root Port 2** (menu PCI Express Root Port 2), ` Setup+0x09D `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 2\. (manual str\. 45)
+Turns PCIe root port 2 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18730,16 +18730,16 @@ null
 
 **PCI Express Root Port 3** (menu PCI Express Root Port 3), ` Setup+0x09E `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 3\. (manual str\. 45)
+Turns PCIe root port 3 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18762,16 +18762,16 @@ null
 
 **PCI Express Root Port 5** (menu PCI Express Root Port 5), ` Setup+0x0A0 `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 5\. (manual str\. 45)
+Turns PCIe root port 5 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18794,16 +18794,16 @@ null
 
 **PCI Express Root Port 6** (menu PCI Express Root Port 6), ` Setup+0x0A1 `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 6\. (manual str\. 45)
+Turns PCIe root port 6 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18826,16 +18826,16 @@ null
 
 **PCI Express Root Port 7** (menu PCI Express Root Port 7), ` Setup+0x0A2 `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 7\. (manual str\. 45)
+Turns PCIe root port 7 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18858,16 +18858,16 @@ null
 
 **PCI Express Root Port 8** (menu PCI Express Root Port 8), ` Setup+0x0A3 `, 1 B\.
 
-Zapne nebo vypne korenovy port PCIe 8\. (manual str\. 45)
+Turns PCIe root port 8 on or off\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable LAN2\.
+BIOS help: Enable or disable LAN2\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -18890,13 +18890,13 @@ null
 
 **PCI Latency Timer** (menu PCI Subsystem Settings), ` Setup+0x001 `, 1 B\.
 
-Kolik taktu sbernice PCI smi zarizeni drzet sbernici, nez ji musi uvolnit\. Vyssi hodnota = vetsi propustnost jednoho zarizeni, horsi odezva ostatnich\. (manual str\. 25)
+How many PCI bus clocks a device may hold the bus before it has to release it\. Higher = more throughput for one device, worse response for the others\. (manual p\. 25)
 
-Napoveda BIOSu: Value to be programmed into PCI Latency Timer Register\.
+BIOS help: Value to be programmed into PCI Latency Timer Register\.
 
-Tovarni hodnota: ` "32 PCI Bus Clocks" `\.
+Factory value: ` "32 PCI Bus Clocks" `\.
 
-Hodnoty:
+Values:
 
  - ` "32 PCI Bus Clocks" ` = 32
  - ` "64 PCI Bus Clocks" ` = 64
@@ -18928,9 +18928,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 0** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x304 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -18953,9 +18953,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 1** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x305 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -18978,9 +18978,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 2** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x306 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19003,9 +19003,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 3** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x307 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19028,9 +19028,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 4** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x308 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19053,9 +19053,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 5** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x309 `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19078,9 +19078,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 6** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x30A `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19103,9 +19103,9 @@ null
 
 **PCIe Gen3 RxCTLEp Setting 7** (menu PCIe Gen3 RxCTLEp Setting), ` Setup+0x30B `, 1 B\.
 
-Napoveda BIOSu: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
+BIOS help: The range of the setting is (0~15) This setting has to be specified basing on platform design and following the guideline\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -19128,11 +19128,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 1), ` Setup+0x124 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19158,11 +19158,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 2), ` Setup+0x125 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19188,11 +19188,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 3), ` Setup+0x126 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19218,11 +19218,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 4), ` Setup+0x127 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19248,11 +19248,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 5), ` Setup+0x128 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19278,11 +19278,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 6), ` Setup+0x129 `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19308,11 +19308,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 7), ` Setup+0x12A `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19338,11 +19338,11 @@ null
 
 **PCIE LTR Lock** (menu PCI Express Root Port 8), ` Setup+0x12B `, 1 B\.
 
-Napoveda BIOSu: PCIE LTR Configuration Lock\.
+BIOS help: PCIE LTR Configuration Lock\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19368,11 +19368,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 1), ` Setup+0x11C `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19398,11 +19398,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 2), ` Setup+0x11D `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19428,11 +19428,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 3), ` Setup+0x11E `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19458,11 +19458,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 4), ` Setup+0x11F `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19488,11 +19488,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 5), ` Setup+0x120 `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19518,11 +19518,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 6), ` Setup+0x121 `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19548,11 +19548,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 7), ` Setup+0x122 `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19578,11 +19578,11 @@ null
 
 **PCIE LTR** (menu PCI Express Root Port 8), ` Setup+0x123 `, 1 B\.
 
-Napoveda BIOSu: PCIE Latency Reporting Enable/Disable\.
+BIOS help: PCIE Latency Reporting Enable/Disable\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19608,11 +19608,11 @@ null
 
 **PCIE Root Port Function Swapping** (menu PCI Express Configuration), ` Setup+0x099 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PCI Express Root Port Function Swapping\.
+BIOS help: Enable or disable PCI Express PCI Express Root Port Function Swapping\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -19638,9 +19638,9 @@ null
 
 **PCIE Slot Device Power-off** (menu Platform Misc Configuration), ` Setup+0x406 `, 1 B\.
 
-Napoveda BIOSu: Delay after removing Core power
+BIOS help: Delay after removing Core power
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -19663,9 +19663,9 @@ null
 
 **PCIE Slot Device Power-on** (menu Platform Misc Configuration), ` Setup+0x405 `, 1 B\.
 
-Napoveda BIOSu: Delay between applying core power and Deasserting PERST\#
+BIOS help: Delay between applying core power and Deasserting PERST\#
 
-Tovarni hodnota: ` 100 `\.
+Factory value: ` 100 `\.
 
 
 
@@ -19688,16 +19688,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 1), ` Setup+0x10C `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 1\. (manual str\. 45)
+Link speed of PCIe root port 1\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19721,16 +19721,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 2), ` Setup+0x10D `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 2\. (manual str\. 45)
+Link speed of PCIe root port 2\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19754,16 +19754,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 3), ` Setup+0x10E `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 3\. (manual str\. 45)
+Link speed of PCIe root port 3\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19787,16 +19787,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 4), ` Setup+0x10F `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 4\. (manual str\. 45)
+Link speed of PCIe root port 4\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19820,16 +19820,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 5), ` Setup+0x110 `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 5\. (manual str\. 45)
+Link speed of PCIe root port 5\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19853,16 +19853,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 6), ` Setup+0x111 `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 6\. (manual str\. 45)
+Link speed of PCIe root port 6\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19886,16 +19886,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 7), ` Setup+0x112 `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 7\. (manual str\. 45)
+Link speed of PCIe root port 7\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19919,16 +19919,16 @@ null
 
 **PCIe Speed** (menu PCI Express Root Port 8), ` Setup+0x113 `, 1 B\.
 
-Rychlost linky korenoveho portu PCIe 8\. (manual str\. 45)
+Link speed of PCIe root port 8\. (manual p\. 45)
 
-Napoveda BIOSu: Select PCI Express port speed\.
+BIOS help: Select PCI Express port speed\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Auto" ` = 0: nejvyssi mozna
- - ` "Gen1" ` = 1: 2,5 GT/s
+ - ` "Auto" ` = 0: highest possible
+ - ` "Gen1" ` = 1: 2\.5 GT/s
  - ` "Gen2" ` = 2: 5 GT/s
 
 
@@ -19952,16 +19952,16 @@ null
 
 **PCIe-USB Glitch W/A** (menu PCI Express Configuration), ` Setup+0x097 `, 1 B\.
 
-Obezlicka pro vadna USB zarizeni pripojena za porty PCIe/PEG\. (manual str\. 45)
+Workaround for faulty USB devices attached behind PCIe/PEG ports\. (manual p\. 45)
 
-Napoveda BIOSu: PCIe-USB Glitch W/A for bad USB device(s) connected behind PCIE/PEG Port\.
+BIOS help: PCIe-USB Glitch W/A for bad USB device(s) connected behind PCIE/PEG Port\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -19982,13 +19982,13 @@ null
 
 
 
-**PCIE Wake** (menu bez titulku), ` Setup+0x082 `, 1 B\.
+**PCIE Wake** (menu without title), ` Setup+0x082 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCIe device to wake the system\.
+BIOS help: Enable or disable PCIe device to wake the system\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20014,11 +20014,11 @@ null
 
 **PCIE Wake From DeepSx** (menu PCH-IO Configuration), ` Setup+0x088 `, 1 B\.
 
-Napoveda BIOSu: Wake from DeepSx by the assertion of PCIE\.
+BIOS help: Wake from DeepSx by the assertion of PCIE\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20044,16 +20044,16 @@ null
 
 **PCIE Wake From S5** (menu PCH-IO Configuration), ` Setup+0x2A0 `, 1 B\.
 
-Zarizeni PCIe smi probudit stroj z vypnuteho stavu S5\. (manual str\. 44)
+PCIe devices may wake the machine from the off state S5\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable PCIE to wake the system from S5\.
+BIOS help: Enable or disable PCIE to wake the system from S5\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -20076,11 +20076,11 @@ null
 
 **PECI Access Method** (menu Platform Misc Configuration), ` Setup+0x422 `, 1 B\.
 
-Napoveda BIOSu: PECI Access Method is Direct I/O or ACPI
+BIOS help: PECI Access Method is Direct I/O or ACPI
 
-Tovarni hodnota: ` "Direct I/O" `\.
+Factory value: ` "Direct I/O" `\.
 
-Hodnoty:
+Values:
 
  - ` "Direct I/O" ` = 0
  - ` "ACPI" ` = 1
@@ -20106,11 +20106,11 @@ null
 
 **PECI Injected Temperature** (menu Memory Thermal Configuration), ` Setup+0x347 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable memory temperatures to be injected to the processor via PECI\.
+BIOS help: Enable or disable memory temperatures to be injected to the processor via PECI\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20136,11 +20136,11 @@ null
 
 **PEG Gen3 Equalization** (menu NB PCIe Configuration), ` Setup+0x2C5 `, 1 B\.
 
-Napoveda BIOSu: Perform PEG Gen3 Equalization steps
+BIOS help: Perform PEG Gen3 Equalization steps
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20166,9 +20166,9 @@ null
 
 **PEG Lane numbar for Test** (menu NB PCIe Configuration), ` Setup+0x2D3 `, 1 B\.
 
-Napoveda BIOSu: PEG Lane number for RxCEM Loopback mode (0~15)
+BIOS help: PEG Lane number for RxCEM Loopback mode (0~15)
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -20191,11 +20191,11 @@ null
 
 **PEG RxCEM LoopBack Mode** (menu NB PCIe Configuration), ` Setup+0x2D2 `, 1 B\.
 
-Napoveda BIOSu: Enabled/Disabled PEG RxCEM Loopback Mode
+BIOS help: Enabled/Disabled PEG RxCEM Loopback Mode
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20221,11 +20221,11 @@ null
 
 **PEG0 - ASPM** (menu NB PCIe Configuration), ` Setup+0x2B9 `, 1 B\.
 
-Napoveda BIOSu: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
+BIOS help: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "ASPM L0s" ` = 1
@@ -20254,11 +20254,11 @@ null
 
 **PEG0 De-emphasis Control** (menu NB PCIe Configuration), ` Setup+0x2BF `, 1 B\.
 
-Napoveda BIOSu: PEG0:Configure the De-emphasis control on PEG
+BIOS help: PEG0:Configure the De-emphasis control on PEG
 
-Tovarni hodnota: ` "-3.5 dB" `\.
+Factory value: ` "-3.5 dB" `\.
 
-Hodnoty:
+Values:
 
  - ` "-6 dB" ` = 0
  - ` "-3.5 dB" ` = 1
@@ -20284,11 +20284,11 @@ null
 
 **PEG0 - Gen X** (menu NB PCIe Configuration), ` Setup+0x343 `, 1 B\.
 
-Napoveda BIOSu: Configure PEG0 B0:D1:F0 Gen1-Gen3
+BIOS help: Configure PEG0 B0:D1:F0 Gen1-Gen3
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Gen1" ` = 1
@@ -20316,11 +20316,11 @@ null
 
 **PEG1 - ASPM** (menu NB PCIe Configuration), ` Setup+0x2BA `, 1 B\.
 
-Napoveda BIOSu: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
+BIOS help: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "ASPM L0s" ` = 1
@@ -20349,11 +20349,11 @@ null
 
 **PEG1 De-emphasis Control** (menu NB PCIe Configuration), ` Setup+0x2C0 `, 1 B\.
 
-Napoveda BIOSu: PEG1:Configure the De-emphasis control on PEG
+BIOS help: PEG1:Configure the De-emphasis control on PEG
 
-Tovarni hodnota: ` "-3.5 dB" `\.
+Factory value: ` "-3.5 dB" `\.
 
-Hodnoty:
+Values:
 
  - ` "-6 dB" ` = 0
  - ` "-3.5 dB" ` = 1
@@ -20379,11 +20379,11 @@ null
 
 **PEG1 - Gen X** (menu NB PCIe Configuration), ` Setup+0x344 `, 1 B\.
 
-Napoveda BIOSu: Configure PEG1 B0:D1:F1 Gen1-Gen3
+BIOS help: Configure PEG1 B0:D1:F1 Gen1-Gen3
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Gen1" ` = 1
@@ -20411,11 +20411,11 @@ null
 
 **PEG2 - ASPM** (menu NB PCIe Configuration), ` Setup+0x2BB `, 1 B\.
 
-Napoveda BIOSu: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
+BIOS help: Control ASPM support for the PEG Device\.  This has no effect if PEG is not the currently active device\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "ASPM L0s" ` = 1
@@ -20444,11 +20444,11 @@ null
 
 **PEG2 De-emphasis Control** (menu NB PCIe Configuration), ` Setup+0x2C1 `, 1 B\.
 
-Napoveda BIOSu: PEG2:Configure the De-emphasis control on PEG
+BIOS help: PEG2:Configure the De-emphasis control on PEG
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20475,11 +20475,11 @@ null
 
 **PEG2 - Gen X** (menu NB PCIe Configuration), ` Setup+0x345 `, 1 B\.
 
-Napoveda BIOSu: Configure PEG2 B0:D1:F2 Gen1-Gen3
+BIOS help: Configure PEG2 B0:D1:F2 Gen1-Gen3
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "Gen1" ` = 1
@@ -20507,11 +20507,11 @@ null
 
 **Pending operation** (menu Trusted Computing), ` Setup+0x021 `, 1 B\.
 
-Napoveda BIOSu: Schedule an Operation for the Security Device\. NOTE: Your Computer will reboot during restart in order to change State of Security Device\.
+BIOS help: Schedule an Operation for the Security Device\. NOTE: Your Computer will reboot during restart in order to change State of Security Device\.
 
-Tovarni hodnota: ` "None" `\.
+Factory value: ` "None" `\.
 
-Hodnoty:
+Values:
 
  - ` "None" ` = 0
  - ` "TPM Clear" ` = 5
@@ -20539,11 +20539,11 @@ null
 
 **PEP Gfx Support** (menu Platform Misc Configuration), ` Setup+0x415 `, 1 B\.
 
-Napoveda BIOSu: RTD3 PEP device support\.
+BIOS help: RTD3 PEP device support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20569,11 +20569,11 @@ null
 
 **PEP Sata Support** (menu Platform Misc Configuration), ` Setup+0x416 `, 1 B\.
 
-Napoveda BIOSu: RTD3 PEP device support\.
+BIOS help: RTD3 PEP device support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20599,16 +20599,16 @@ null
 
 **PERR\# Generation** (menu PCI Subsystem Settings), ` Setup+0x003 `, 1 B\.
 
-Zda chyba parity na PCI vyvola signal PERR\#\. (manual str\. 25)
+Whether a PCI parity error raises the PERR\# signal\. (manual p\. 25)
 
-Napoveda BIOSu: Enables or Disables PCI Device to Generate PERR\#\.
+BIOS help: Enables or Disables PCI Device to Generate PERR\#\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -20631,16 +20631,16 @@ null
 
 **PET Progress** (menu AMT Configuration), ` Setup+0x3DE `, 1 B\.
 
-Zda se posilaji udalosti PET o prubehu startu\. (manual str\. 34)
+Whether PET events about boot progress are sent\. (manual p\. 34)
 
-Napoveda BIOSu: User can Enable/Disable PET Events progress to recieve PET events or not\.
+BIOS help: User can Enable/Disable PET Events progress to recieve PET events or not\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -20663,11 +20663,11 @@ null
 
 **Platform power limit lock** (menu CPU Configuration), ` Setup+0x079 `, 1 B\.
 
-Napoveda BIOSu: When enabled, PLATFORM_POWER_LIMIT MSR will be locked and a reset will be required to unlock the register\.
+BIOS help: When enabled, PLATFORM_POWER_LIMIT MSR will be locked and a reset will be required to unlock the register\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20693,11 +20693,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 1), ` Setup+0x0FC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20723,11 +20723,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 2), ` Setup+0x0FD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20753,11 +20753,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 3), ` Setup+0x0FE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20783,11 +20783,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 4), ` Setup+0x0FF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20813,11 +20813,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 5), ` Setup+0x100 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20843,11 +20843,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 6), ` Setup+0x101 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20873,11 +20873,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 7), ` Setup+0x102 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20903,11 +20903,11 @@ null
 
 **PME SCI** (menu PCI Express Root Port 8), ` Setup+0x103 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express PME SCI\.
+BIOS help: Enable or disable PCI Express PME SCI\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -20933,16 +20933,16 @@ null
 
 **Port 0** (menu SATA Configuration), ` Setup+0x1DB `, 1 B\.
 
-Zapne nebo vypne port SATA 0\. (manual str\. 31)
+Turns SATA port 0 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -20965,16 +20965,16 @@ null
 
 **Port 1** (menu SATA Configuration), ` Setup+0x1DC `, 1 B\.
 
-Zapne nebo vypne port SATA 1\. (manual str\. 31)
+Turns SATA port 1 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -20997,16 +20997,16 @@ null
 
 **Port 2** (menu SATA Configuration), ` Setup+0x1DD `, 1 B\.
 
-Zapne nebo vypne port SATA 2\. (manual str\. 31)
+Turns SATA port 2 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -21029,16 +21029,16 @@ null
 
 **Port 3** (menu SATA Configuration), ` Setup+0x1DE `, 1 B\.
 
-Zapne nebo vypne port SATA 3\. (manual str\. 31)
+Turns SATA port 3 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -21061,16 +21061,16 @@ null
 
 **Port 4** (menu SATA Configuration), ` Setup+0x1DF `, 1 B\.
 
-Zapne nebo vypne port SATA 4\. (manual str\. 31)
+Turns SATA port 4 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -21091,16 +21091,16 @@ null
 
 **Port 5** (menu SATA Configuration), ` Setup+0x1E0 `, 1 B\.
 
-Zapne nebo vypne port SATA 5\. (manual str\. 31)
+Turns SATA port 5 on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or Disable SATA Port
+BIOS help: Enable or Disable SATA Port
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -21123,11 +21123,11 @@ null
 
 **Port 80h Redirection** (menu PCH-IO Configuration), ` Setup+0x19F `, 1 B\.
 
-Napoveda BIOSu: Control where the Port 80h cycles are sent\.
+BIOS help: Control where the Port 80h cycles are sent\.
 
-Tovarni hodnota: ` "LPC Bus" `\.
+Factory value: ` "LPC Bus" `\.
 
-Hodnoty:
+Values:
 
  - ` "LPC Bus" ` = 0
  - ` "PCIE Bus" ` = 1
@@ -21153,11 +21153,11 @@ null
 
 **Post Report** (menu Info Report Configuration), ` Setup+0x3E6 `, 1 B\.
 
-Napoveda BIOSu: Post Report Support Enabled/Disabled
+BIOS help: Post Report Support Enabled/Disabled
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -21183,11 +21183,11 @@ null
 
 **Power Down Mode** (menu Memory Configuration), ` Setup+0x33C `, 1 B\.
 
-Napoveda BIOSu: Power Down Mode Control\.
+BIOS help: Power Down Mode Control\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "No Power Down" ` = 0
  - ` "APD" ` = 1
@@ -21216,11 +21216,11 @@ null
 
 **Power Down Mode** (menu Memory Configuration), ` Setup+0x33D `, 1 B\.
 
-Napoveda BIOSu: Power Down Mode Control\.
+BIOS help: Power Down Mode Control\.
 
-Tovarni hodnota: ` "PPD" `\.
+Factory value: ` "PPD" `\.
 
-Hodnoty:
+Values:
 
  - ` "No Power Down" ` = 0
  - ` "APD" ` = 1
@@ -21248,11 +21248,11 @@ null
 
 **Power participant** (menu DPTF Configuration), ` Setup+0x461 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable the Power participant\.
+BIOS help: Enable/Disable the Power participant\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -21278,11 +21278,11 @@ null
 
 **Power Policy** (menu DPTF Configuration), ` Setup+0x462 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable the Power Policy\.
+BIOS help: Enable/Disable the Power Policy\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -21308,9 +21308,9 @@ null
 
 **PowerDown Energy Ch0Dimm0** (menu Dram Power Meter), ` Setup+0x379 `, 1 B\.
 
-Napoveda BIOSu: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
+BIOS help: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
 
-Tovarni hodnota: ` 6 `\.
+Factory value: ` 6 `\.
 
 
 
@@ -21333,9 +21333,9 @@ null
 
 **PowerDown Energy Ch0Dimm1** (menu Dram Power Meter), ` Setup+0x378 `, 1 B\.
 
-Napoveda BIOSu: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
+BIOS help: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
 
-Tovarni hodnota: ` 6 `\.
+Factory value: ` 6 `\.
 
 
 
@@ -21358,9 +21358,9 @@ null
 
 **PowerDown Energy Ch1Dimm0** (menu Dram Power Meter), ` Setup+0x383 `, 1 B\.
 
-Napoveda BIOSu: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
+BIOS help: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
 
-Tovarni hodnota: ` 6 `\.
+Factory value: ` 6 `\.
 
 
 
@@ -21383,9 +21383,9 @@ null
 
 **PowerDown Energy Ch1Dimm1** (menu Dram Power Meter), ` Setup+0x382 `, 1 B\.
 
-Napoveda BIOSu: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
+BIOS help: PowerDown Energy Consumed w/dimm idle/cke off, range\[63;0]\.
 
-Tovarni hodnota: ` 6 `\.
+Factory value: ` 6 `\.
 
 
 
@@ -21408,11 +21408,11 @@ null
 
 **PPCC Step Size** (menu DPTF Configuration), ` Setup+0x452 `, 4 B\.
 
-Napoveda BIOSu: Step size for Turbo power Limit (RAPL) control\.
+BIOS help: Step size for Turbo power Limit (RAPL) control\.
 
-Tovarni hodnota: ` "1.0 Watts" `\.
+Factory value: ` "1.0 Watts" `\.
 
-Hodnoty:
+Values:
 
  - ` "0.5 Watts" ` = 500
  - ` "1.0 Watts" ` = 1000
@@ -21438,11 +21438,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x18C `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x18C `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21463,11 +21463,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x18D `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x18D `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21488,11 +21488,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x18E `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x18E `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21513,11 +21513,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x18F `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x18F `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21538,11 +21538,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x190 `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x190 `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21563,11 +21563,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x191 `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x191 `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21588,11 +21588,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x192 `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x192 `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21613,11 +21613,11 @@ null
 
 
 
-**Prefetchable Memory Alignment** (menu bez titulku), ` Setup+0x193 `, 1 B\.
+**Prefetchable Memory Alignment** (menu without title), ` Setup+0x193 `, 1 B\.
 
-Napoveda BIOSu: Prefetchable Memory Alignment (0 - 31 bits)
+BIOS help: Prefetchable Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -21640,9 +21640,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 1), ` Setup+0x17C `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21665,9 +21665,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 2), ` Setup+0x17E `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21690,9 +21690,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 3), ` Setup+0x180 `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21715,9 +21715,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 4), ` Setup+0x182 `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21740,9 +21740,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 5), ` Setup+0x184 `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21765,9 +21765,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 6), ` Setup+0x186 `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21790,9 +21790,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 7), ` Setup+0x188 `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21815,9 +21815,9 @@ null
 
 **Prefetchable Memory** (menu PCI Express Root Port 8), ` Setup+0x18A `, 2 B\.
 
-Napoveda BIOSu: Prefetchable Memory Range for this Root Bridge\.
+BIOS help: Prefetchable Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -21840,9 +21840,9 @@ null
 
 **Preset Search Dwell Time** (menu NB PCIe Configuration), ` Setup+0x2C9 `, 2 B\.
 
-Napoveda BIOSu: PEG Gen3 Preset Search Dwell Time in \[ms]\.
+BIOS help: PEG Gen3 Preset Search Dwell Time in \[ms]\.
 
-Tovarni hodnota: ` 1000 `\.
+Factory value: ` 1000 `\.
 
 
 
@@ -21865,18 +21865,18 @@ null
 
 **Primary Display** (menu Graphics Configuration), ` Setup+0x31E `, 1 B\.
 
-Ktera grafika bude primarni\. (manual str\. 41)
+Which graphics will be primary\. (manual p\. 41)
 
-Napoveda BIOSu: Select which of IGFX/PEG/PCI Graphics device should be Primary Display Or select SG for Switchable Gfx\.
+BIOS help: Select which of IGFX/PEG/PCI Graphics device should be Primary Display Or select SG for Switchable Gfx\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "IGFX" ` = 0: integrovana
- - ` "PEG" ` = 1: karta v PEG slotu
- - ` "PCIE" ` = 2: karta v PCIe slotu
- - ` "Auto" ` = 3: automaticky
+ - ` "IGFX" ` = 0: integrated
+ - ` "PEG" ` = 1: card in the PEG slot
+ - ` "PCIE" ` = 2: card in a PCIe slot
+ - ` "Auto" ` = 3: automatic
 
 
 
@@ -21899,11 +21899,11 @@ null
 
 **Primary PCIE** (menu Graphics Configuration), ` Setup+0x320 `, 1 B\.
 
-Napoveda BIOSu: Select PCIE0/PCIE1/PCIE2/PCIE3/PCIE4/PCIE5/PCIE6/PCIE7 Graphics device should be Primary PCIE\.
+BIOS help: Select PCIE0/PCIE1/PCIE2/PCIE3/PCIE4/PCIE5/PCIE6/PCIE7 Graphics device should be Primary PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "PCIE1" ` = 1
@@ -21935,11 +21935,11 @@ null
 
 **Primary PEG** (menu Graphics Configuration), ` Setup+0x31F `, 1 B\.
 
-Napoveda BIOSu: Select PEG0/PEG1/PEG2/PEG3 Graphics device should be Primary PEG\.
+BIOS help: Select PEG0/PEG1/PEG2/PEG3 Graphics device should be Primary PEG\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "PEG11" ` = 1
@@ -21966,11 +21966,11 @@ null
 
 **Processor** (menu DPTF Configuration), ` Setup+0x42F `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Processor Thermal Device\.
+BIOS help: Enable/Disable Processor Thermal Device\.
 
-Tovarni hodnota: ` "SA Thermal Device" `\.
+Factory value: ` "SA Thermal Device" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "SA Thermal Device" ` = 1
@@ -21997,11 +21997,11 @@ null
 
 **Program PCIe ASPM after OpROM** (menu NB PCIe Configuration), ` Setup+0x30C `, 1 B\.
 
-Napoveda BIOSu: Enabled: PCIe ASPM will be programmed after OpROM\. Disabled: PCIe ASPM will be programmed before OpROM\.
+BIOS help: Enabled: PCIe ASPM will be programmed after OpROM\. Disabled: PCIe ASPM will be programmed before OpROM\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22027,11 +22027,11 @@ null
 
 **PS2 Devices Support** (menu Boot), ` Setup+0x01D `, 1 B\.
 
-Napoveda BIOSu: If Disabled, PS2 devices will be skipped\.
+BIOS help: If Disabled, PS2 devices will be skipped\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22057,9 +22057,9 @@ null
 
 **PTID Support** (menu Platform Misc Configuration), ` Setup+0x421 `, 1 B\.
 
-Napoveda BIOSu: PTID SSDT table will be loaded if enabled\.
+BIOS help: PTID SSDT table will be loaded if enabled\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -22080,13 +22080,13 @@ null
 
 
 
-**Putty KeyPad** (menu bez titulku), ` Setup+0x487 `, 1 B\.
+**Putty KeyPad** (menu without title), ` Setup+0x487 `, 1 B\.
 
-Napoveda BIOSu: Select FunctionKey and KeyPad on Putty\.
+BIOS help: Select FunctionKey and KeyPad on Putty\.
 
-Tovarni hodnota: ` "VT100" `\.
+Factory value: ` "VT100" `\.
 
-Hodnoty:
+Values:
 
  - ` "VT100" ` = 1
  - ` "LINUX" ` = 2
@@ -22116,11 +22116,11 @@ null
 
 **Putty KeyPad** (menu COM0), ` Setup+0x486 `, 1 B\.
 
-Napoveda BIOSu: Select FunctionKey and KeyPad on Putty\.
+BIOS help: Select FunctionKey and KeyPad on Putty\.
 
-Tovarni hodnota: ` "VT100" `\.
+Factory value: ` "VT100" `\.
 
-Hodnoty:
+Values:
 
  - ` "VT100" ` = 1
  - ` "LINUX" ` = 2
@@ -22148,13 +22148,13 @@ null
 
 
 
-**Pwd Authentication** (menu bez titulku), ` Setup+0x029 `, 1 B\.
+**Pwd Authentication** (menu without title), ` Setup+0x029 `, 1 B\.
 
-Napoveda BIOSu: Determines whether state change of security device requires Password Authentication
+BIOS help: Determines whether state change of security device requires Password Authentication
 
-Tovarni hodnota: ` "Disable" `\.
+Factory value: ` "Disable" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disable" ` = 0
  - ` "Enable" ` = 1
@@ -22180,11 +22180,11 @@ null
 
 **Quiet Boot** (menu Boot), ` AMITSESetup+0x050 `, 1 B\.
 
-Misto hlasek POST se zobrazi logo vyrobce\. (manual str\. 48)
+Shows the vendor logo instead of POST messages\. (manual p\. 48)
 
-Napoveda BIOSu: Enables or disables Quiet Boot option
+BIOS help: Enables or disables Quiet Boot option
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -22207,11 +22207,11 @@ null
 
 **RAID0** (menu Software Feature Mask Configuration), ` Setup+0x213 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAID0 feature\.
+BIOS help: Enable or disable RAID0 feature\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22237,11 +22237,11 @@ null
 
 **RAID1** (menu Software Feature Mask Configuration), ` Setup+0x214 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAID1 feature\.
+BIOS help: Enable or disable RAID1 feature\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22267,11 +22267,11 @@ null
 
 **RAID10** (menu Software Feature Mask Configuration), ` Setup+0x215 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAID10 feature\.
+BIOS help: Enable or disable RAID10 feature\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22297,11 +22297,11 @@ null
 
 **RAID5** (menu Software Feature Mask Configuration), ` Setup+0x216 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAID5 feature\.
+BIOS help: Enable or disable RAID5 feature\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22327,11 +22327,11 @@ null
 
 **RapidStart Display Save/Restore** (menu Intel® Rapid Start Technology), ` Setup+0x3C1 `, 1 B\.
 
-Napoveda BIOSu: RapidStart Display Save/Restore
+BIOS help: RapidStart Display Save/Restore
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22357,11 +22357,11 @@ null
 
 **RapidStart Display Type** (menu Intel® Rapid Start Technology), ` Setup+0x3C2 `, 1 B\.
 
-Napoveda BIOSu: RapidStart Display Type
+BIOS help: RapidStart Display Type
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22387,11 +22387,11 @@ null
 
 **RAPL PL 1 Enable** (menu Memory RAPL), ` Setup+0x363 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAPL PL 1\.
+BIOS help: Enable or disable RAPL PL 1\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22417,9 +22417,9 @@ null
 
 **RAPL PL 1 Power** (menu Memory RAPL), ` Setup+0x364 `, 2 B\.
 
-Napoveda BIOSu: Range\[0;2^14-1]= \[2047\.875;0] in W\.
+BIOS help: Range\[0;2^14-1]= \[2047\.875;0] in W\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -22442,9 +22442,9 @@ null
 
 **RAPL PL 1 WindowX** (menu Memory RAPL), ` Setup+0x361 `, 1 B\.
 
-Napoveda BIOSu: Power PL 1 time window X value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
+BIOS help: Power PL 1 time window X value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -22467,9 +22467,9 @@ null
 
 **RAPL PL 1 WindowY** (menu Memory RAPL), ` Setup+0x362 `, 1 B\.
 
-Napoveda BIOSu: Power PL 1 time window Y value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
+BIOS help: Power PL 1 time window Y value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -22492,11 +22492,11 @@ null
 
 **RAPL PL 2 Enable** (menu Memory RAPL), ` Setup+0x35E `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RAPL PL 2\.
+BIOS help: Enable or disable RAPL PL 2\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22522,9 +22522,9 @@ null
 
 **RAPL PL 2 Power** (menu Memory RAPL), ` Setup+0x35F `, 2 B\.
 
-Napoveda BIOSu: Range\[0;2^14-1]= \[2047\.875;0] in W\.
+BIOS help: Range\[0;2^14-1]= \[2047\.875;0] in W\.
 
-Tovarni hodnota: ` 222 `\.
+Factory value: ` 222 `\.
 
 
 
@@ -22547,9 +22547,9 @@ null
 
 **RAPL PL 2 WindowX** (menu Memory RAPL), ` Setup+0x35C `, 1 B\.
 
-Napoveda BIOSu: Power PL 2 time window X value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
+BIOS help: Power PL 2 time window X value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -22572,9 +22572,9 @@ null
 
 **RAPL PL 2 WindowY** (menu Memory RAPL), ` Setup+0x35D `, 1 B\.
 
-Napoveda BIOSu: Power PL 2 time window Y value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
+BIOS help: Power PL 2 time window Y value, (1/1024)\*(1+(x/4))\*(2^y)(0=Def)
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -22597,11 +22597,11 @@ null
 
 **RAPL PL Lock** (menu Memory RAPL), ` Setup+0x35B `, 1 B\.
 
-Napoveda BIOSu: Enable or disable lock Rapl Limit register\.
+BIOS help: Enable or disable lock Rapl Limit register\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22627,9 +22627,9 @@ null
 
 **RAPL Power Floor Ch0** (menu Memory RAPL), ` Setup+0x35A `, 1 B\.
 
-Napoveda BIOSu: Power budget, range\[255;0], (0= 5\.3W Def)
+BIOS help: Power budget, range\[255;0], (0= 5\.3W Def)
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -22652,9 +22652,9 @@ null
 
 **RAPL Power Floor Ch1** (menu Memory RAPL), ` Setup+0x359 `, 1 B\.
 
-Napoveda BIOSu: Power budget, range\[255;0], (0= 5\.3W Def)
+BIOS help: Power budget, range\[255;0], (0= 5\.3W Def)
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -22675,13 +22675,13 @@ null
 
 
 
-**RC6+(Deep RC6)** (menu bez titulku), ` Setup+0x2A9 `, 1 B\.
+**RC6+(Deep RC6)** (menu without title), ` Setup+0x2A9 `, 1 B\.
 
-Napoveda BIOSu: Check to enable Deep RC6 (RC6+) support\.
+BIOS help: Check to enable Deep RC6 (RC6+) support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22707,11 +22707,11 @@ null
 
 **RC6(Render Standby)** (menu GT - Power Management Control), ` Setup+0x2A8 `, 1 B\.
 
-Napoveda BIOSu: Check to enable render standby support\.
+BIOS help: Check to enable render standby support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -22737,9 +22737,9 @@ null
 
 **Read Energy Ch0Dimm0** (menu Dram Power Meter), ` Setup+0x37D `, 1 B\.
 
-Napoveda BIOSu: Read Energy Contribution, range\[255;0]\.
+BIOS help: Read Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 212 `\.
+Factory value: ` 212 `\.
 
 
 
@@ -22762,9 +22762,9 @@ null
 
 **Read Energy Ch0Dimm1** (menu Dram Power Meter), ` Setup+0x37C `, 1 B\.
 
-Napoveda BIOSu: Read Energy Contribution, range\[255;0]\.
+BIOS help: Read Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 212 `\.
+Factory value: ` 212 `\.
 
 
 
@@ -22787,9 +22787,9 @@ null
 
 **Read Energy Ch1Dimm0** (menu Dram Power Meter), ` Setup+0x387 `, 1 B\.
 
-Napoveda BIOSu: Read Energy Contribution, range\[255;0]\.
+BIOS help: Read Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 212 `\.
+Factory value: ` 212 `\.
 
 
 
@@ -22812,9 +22812,9 @@ null
 
 **Read Energy Ch1Dimm1** (menu Dram Power Meter), ` Setup+0x386 `, 1 B\.
 
-Napoveda BIOSu: Read Energy Contribution, range\[255;0]\.
+BIOS help: Read Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 212 `\.
+Factory value: ` 212 `\.
 
 
 
@@ -22835,11 +22835,11 @@ null
 
 
 
-**Recorder Mode** (menu bez titulku), ` Setup+0x481 `, 1 B\.
+**Recorder Mode** (menu without title), ` Setup+0x481 `, 1 B\.
 
-Napoveda BIOSu: On this mode enabled only text will be send\. This is to capture Terminal data\.
+BIOS help: On this mode enabled only text will be send\. This is to capture Terminal data\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -22862,9 +22862,9 @@ null
 
 **Recorder Mode** (menu COM0), ` Setup+0x480 `, 1 B\.
 
-Napoveda BIOSu: On this mode enabled only text will be send\. This is to capture Terminal data\.
+BIOS help: On this mode enabled only text will be send\. This is to capture Terminal data\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -22885,18 +22885,18 @@ null
 
 
 
-**Redirection After BIOS POST** (menu bez titulku), ` Setup+0x489 `, 1 B\.
+**Redirection After BIOS POST** (menu without title), ` Setup+0x489 `, 1 B\.
 
-Zda presmerovani bezi i po POST\.
+Whether redirection keeps running after POST\.
 
-Napoveda BIOSu: The Settings specify if BootLoader is selected than Legacy console redirection is disabled before booting to Legacy OS\. Default value is Always Enable which means Legaacy console Redirection is enabled for Legacy OS\.
+BIOS help: The Settings specify if BootLoader is selected than Legacy console redirection is disabled before booting to Legacy OS\. Default value is Always Enable which means Legaacy console Redirection is enabled for Legacy OS\.
 
-Tovarni hodnota: ` "Always Enable" `\.
+Factory value: ` "Always Enable" `\.
 
-Hodnoty:
+Values:
 
- - ` "Always Enable" ` = 0: stale
- - ` "BootLoader" ` = 1: jen do spusteni zavadece
+ - ` "Always Enable" ` = 0: always
+ - ` "BootLoader" ` = 1: only until the boot loader starts
 
 
 
@@ -22919,16 +22919,16 @@ null
 
 **Redirection After BIOS POST** (menu COM0), ` Setup+0x488 `, 1 B\.
 
-Zda presmerovani bezi i po POST\.
+Whether redirection keeps running after POST\.
 
-Napoveda BIOSu: The Settings specify if BootLoader is selected than Legacy console redirection is disabled before booting to Legacy OS\. Default value is Always Enable which means Legaacy console Redirection is enabled for Legacy OS\.
+BIOS help: The Settings specify if BootLoader is selected than Legacy console redirection is disabled before booting to Legacy OS\. Default value is Always Enable which means Legaacy console Redirection is enabled for Legacy OS\.
 
-Tovarni hodnota: ` "Always Enable" `\.
+Factory value: ` "Always Enable" `\.
 
-Hodnoty:
+Values:
 
- - ` "Always Enable" ` = 0: stale
- - ` "BootLoader" ` = 1: jen do spusteni zavadece
+ - ` "Always Enable" ` = 0: always
+ - ` "BootLoader" ` = 1: only until the boot loader starts
 
 
 
@@ -22951,11 +22951,11 @@ null
 
 **Refresh 2x Mode** (menu Memory Power and Thermal Throttling), ` Setup+0x354 `, 1 B\.
 
-Napoveda BIOSu: Select 2x Refresh mode\.
+BIOS help: Select 2x Refresh mode\.
 
-Tovarni hodnota: ` "Always" `\.
+Factory value: ` "Always" `\.
 
-Hodnoty:
+Values:
 
  - ` "Always" ` = 1
  - ` "Hot only" ` = 2
@@ -22981,11 +22981,11 @@ null
 
 **Refresh 2x Support** (menu Memory Power and Thermal Throttling), ` Setup+0x353 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Refresh 2x support\.
+BIOS help: Enable or disable Refresh 2x support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -23011,16 +23011,16 @@ null
 
 **Relaxed Ordering** (menu PCI Express Settings), ` Setup+0x005 `, 1 B\.
 
-Povoli zarizenim PCIe volnejsi poradi transakci (muze zrychlit prenosy)\. (manual str\. 26)
+Lets PCIe devices use a looser transaction order (can speed up transfers)\. (manual p\. 26)
 
-Napoveda BIOSu: Enables or Disables PCI Express Device Relaxed Ordering\.
+BIOS help: Enables or Disables PCI Express Device Relaxed Ordering\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -23043,9 +23043,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 1), ` Setup+0x194 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23068,9 +23068,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 2), ` Setup+0x195 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23093,9 +23093,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 3), ` Setup+0x196 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23118,9 +23118,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 4), ` Setup+0x197 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23143,9 +23143,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 5), ` Setup+0x198 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23168,9 +23168,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 6), ` Setup+0x199 `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -23193,9 +23193,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 7), ` Setup+0x19A `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -23218,9 +23218,9 @@ null
 
 **Reserved I/O** (menu PCI Express Root Port 8), ` Setup+0x19B `, 1 B\.
 
-Napoveda BIOSu: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
+BIOS help: Reserved I/O (4K/8K/12K/16K/…/48K) Range for this Root Bridge\.
 
-Tovarni hodnota: ` 8 `\.
+Factory value: ` 8 `\.
 
 
 
@@ -23241,11 +23241,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x174 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x174 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23266,11 +23266,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x175 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x175 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23291,11 +23291,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x176 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x176 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23316,11 +23316,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x177 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x177 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23341,11 +23341,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x178 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x178 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23366,11 +23366,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x179 `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x179 `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23391,11 +23391,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x17A `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x17A `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23416,11 +23416,11 @@ null
 
 
 
-**Reseved Memory Alignment** (menu bez titulku), ` Setup+0x17B `, 1 B\.
+**Reseved Memory Alignment** (menu without title), ` Setup+0x17B `, 1 B\.
 
-Napoveda BIOSu: Reseved Memory Alignment (0 - 31 bits)
+BIOS help: Reseved Memory Alignment (0 - 31 bits)
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -23443,9 +23443,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 1), ` Setup+0x164 `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23468,9 +23468,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 2), ` Setup+0x166 `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23493,9 +23493,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 3), ` Setup+0x168 `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23518,9 +23518,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 4), ` Setup+0x16A `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23543,9 +23543,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 5), ` Setup+0x16C `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23568,9 +23568,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 6), ` Setup+0x16E `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23593,9 +23593,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 7), ` Setup+0x170 `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23618,9 +23618,9 @@ null
 
 **Reseved Memory** (menu PCI Express Root Port 8), ` Setup+0x172 `, 2 B\.
 
-Napoveda BIOSu: Reserved Memory Range for this Root Bridge\.
+BIOS help: Reserved Memory Range for this Root Bridge\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -23641,11 +23641,11 @@ null
 
 
 
-**Resolution 100x31** (menu bez titulku), ` Setup+0x483 `, 1 B\.
+**Resolution 100x31** (menu without title), ` Setup+0x483 `, 1 B\.
 
-Napoveda BIOSu: Enables or disables extended terminal resolution
+BIOS help: Enables or disables extended terminal resolution
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -23668,9 +23668,9 @@ null
 
 **Resolution 100x31** (menu COM0), ` Setup+0x482 `, 1 B\.
 
-Napoveda BIOSu: Enables or disables extended terminal resolution
+BIOS help: Enables or disables extended terminal resolution
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -23693,17 +23693,17 @@ null
 
 **Restore AC Power Loss** (menu PCH-IO Configuration), ` Setup+0x19E `, 1 B\.
 
-Co dela stroj po navratu napajeni\. (manual str\. 44)
+What the machine does when power comes back\. (manual p\. 44)
 
-Napoveda BIOSu: Select AC power state when power is re-applied after a power failure\.
+BIOS help: Select AC power state when power is re-applied after a power failure\.
 
-Tovarni hodnota: ` "Power Off" `\.
+Factory value: ` "Power Off" `\.
 
-Hodnoty:
+Values:
 
- - ` "Power Off" ` = 0: zustane vypnuty
- - ` "Power On" ` = 1: zapne se
- - ` "Last State" ` = 2: vrati se do stavu pred vypadkem
+ - ` "Power Off" ` = 0: stays off
+ - ` "Power On" ` = 1: powers on
+ - ` "Last State" ` = 2: returns to the state before the outage
 
 
 
@@ -23726,16 +23726,16 @@ null
 
 **Restore PCIE Registers** (menu PCI Express Settings), ` Setup+0x010 `, 1 B\.
 
-Po probuzeni z S3 obnovi konfiguraci PCIe, kterou nenastavuje zadny ovladac\. (manual str\. 26)
+After resume from S3, restores the PCIe configuration that no driver sets up\. (manual p\. 26)
 
-Napoveda BIOSu: On non-PCI Express aware OS’s (Pre Windows Vista) some devices may not be correctly reinitialized after S3\. Enabling this restors PCI Express device configurations on S3 resume\. Warning: Enabling this may cause issues with other hardware after S3 resume\.
+BIOS help: On non-PCI Express aware OS’s (Pre Windows Vista) some devices may not be correctly reinitialized after S3\. Enabling this restors PCI Express device configurations on S3 resume\. Warning: Enabling this may cause issues with other hardware after S3 resume\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 255: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 255: on
 
 
 
@@ -23758,11 +23758,11 @@ null
 
 **RI Support** (menu Memory Configuration), ` Setup+0x340 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Rank Interleave support\. NOTE: RI and HORI can not be enabled at the same time\.
+BIOS help: Enable or disable Rank Interleave support\. NOTE: RI and HORI can not be enabled at the same time\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -23786,13 +23786,13 @@ null
 
 
 
-**RMH1** (menu bez titulku), ` Setup+0x1A2 `, 1 B\.
+**RMH1** (menu without title), ` Setup+0x1A2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RMH1\.
+BIOS help: Enable or disable RMH1\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -23816,11 +23816,11 @@ null
 
 **RMT Crosser Support** (menu Memory Configuration), ` Setup+0x33A `, 1 B\.
 
-Napoveda BIOSu: Enable or disable RmtCrosserEnable support\.
+BIOS help: Enable or disable RmtCrosserEnable support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -23846,11 +23846,11 @@ null
 
 **Route USB 2\.0 pins to which HC?** (menu USB Configuration), ` Setup+0x1BE `, 1 B\.
 
-Napoveda BIOSu: Route USB 2\.0 pins to EHCI or XHCI\.
+BIOS help: Route USB 2\.0 pins to EHCI or XHCI\.
 
-Tovarni hodnota: ` "Route all Pins to EHCI" `\.
+Factory value: ` "Route all Pins to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route Per-Pin" ` = 0
  - ` "Route all Pins to EHCI" ` = 1
@@ -23877,11 +23877,11 @@ null
 
 **RTC RAM Lock** (menu BIOS Security Configuration), ` Setup+0x094 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable bytes 38h-3Fh in the upper and lower 128-byte bank of RTC RAM lockdown\.
+BIOS help: Enable or disable bytes 38h-3Fh in the upper and lower 128-byte bank of RTC RAM lockdown\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -23907,9 +23907,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x26C `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -23932,9 +23932,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x284 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -23957,9 +23957,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x28A `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -23982,9 +23982,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x28E `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -24007,9 +24007,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x292 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -24032,9 +24032,9 @@ null
 
 **RTD3 entry timeout when screen off** (menu LPSS Configuration), ` Setup+0x296 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen off
+BIOS help: RTD3 entry timeout when screen off
 
-Tovarni hodnota: ` 500 `\.
+Factory value: ` 500 `\.
 
 
 
@@ -24057,9 +24057,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x26E `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24082,9 +24082,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x286 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24107,9 +24107,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x28C `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24132,9 +24132,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x290 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24157,9 +24157,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x294 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24182,9 +24182,9 @@ null
 
 **RTD3 entry timeout when screen on** (menu LPSS Configuration), ` Setup+0x298 `, 2 B\.
 
-Napoveda BIOSu: RTD3 entry timeout when screen on
+BIOS help: RTD3 entry timeout when screen on
 
-Tovarni hodnota: ` 2000 `\.
+Factory value: ` 2000 `\.
 
 
 
@@ -24207,11 +24207,11 @@ null
 
 **RTD3 Support** (menu Platform Misc Configuration), ` Setup+0x400 `, 1 B\.
 
-Napoveda BIOSu: RTD3 SSDT table will be loaded if enabled\.
+BIOS help: RTD3 SSDT table will be loaded if enabled\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24237,11 +24237,11 @@ null
 
 **Run-time C7 Allowed** (menu NB PCIe Configuration), ` Setup+0x3AF `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable the entry to C7 state \[Run-time controll]\. Don’t enable this feature until you have all the approiate Save/Restore Controller/Endpoint state\.
+BIOS help: Enable/Disable the entry to C7 state \[Run-time controll]\. Don’t enable this feature until you have all the approiate Save/Restore Controller/Endpoint state\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24267,16 +24267,16 @@ null
 
 **S3 Video Repost** (menu ACPI Settings), ` Setup+0x016 `, 1 B\.
 
-Po probuzeni z S3 znovu spusti video BIOS (VBIOS)\. (manual str\. 27)
+Re-runs the video BIOS (VBIOS) after resume from S3\. (manual p\. 27)
 
-Napoveda BIOSu: Enable or Disable S3 Video Repost
+BIOS help: Enable or Disable S3 Video Repost
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -24299,16 +24299,16 @@ null
 
 **SATA Controller(s)** (menu SATA Configuration), ` Setup+0x1D4 `, 1 B\.
 
-Zapne nebo vypne radic SATA\. (manual str\. 31)
+Turns the SATA controller on or off\. (manual p\. 31)
 
-Napoveda BIOSu: Enable or disable SATA Device\.
+BIOS help: Enable or disable SATA Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -24331,16 +24331,16 @@ null
 
 **SATA Controller Speed** (menu SATA Configuration), ` Setup+0x1DA `, 1 B\.
 
-Nejvyssi rychlost linek SATA\. (manual str\. 31)
+Highest speed of the SATA links\. (manual p\. 31)
 
-Napoveda BIOSu: Indicates the maximum speed the SATA controller can support\.
+BIOS help: Indicates the maximum speed the SATA controller can support\.
 
-Tovarni hodnota: ` "Default" `\.
+Factory value: ` "Default" `\.
 
-Hodnoty:
+Values:
 
- - ` "Default" ` = 0: nejvyssi podporovana
- - ` "Gen1" ` = 1: 1,5 Gb/s
+ - ` "Default" ` = 0: highest supported
+ - ` "Gen1" ` = 1: 1\.5 Gb/s
  - ` "Gen2" ` = 2: 3 Gb/s
  - ` "Gen3" ` = 3: 6 Gb/s
 
@@ -24365,15 +24365,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F3 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24397,15 +24397,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F4 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24429,15 +24429,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F5 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24461,15 +24461,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F6 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24493,15 +24493,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F7 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24525,15 +24525,15 @@ null
 
 **SATA Device Type** (menu SATA Configuration), ` Setup+0x1F8 `, 1 B\.
 
-Typ zarizeni na portu (rotacni disk nebo SSD)\. (manual str\. 31)
+Type of device on the port (rotating disk or SSD)\. (manual p\. 31)
 
-Napoveda BIOSu: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
+BIOS help: Identify the SATA port is connected to Solid State Drive or Hard Disk Drive\.
 
-Tovarni hodnota: ` "Hard Disk Drive" `\.
+Factory value: ` "Hard Disk Drive" `\.
 
-Hodnoty:
+Values:
 
- - ` "Hard Disk Drive" ` = 0: rotacni disk
+ - ` "Hard Disk Drive" ` = 0: rotating disk
  - ` "Solid State Drive" ` = 1: SSD
 
 
@@ -24557,11 +24557,11 @@ null
 
 **SATA DEVSLEP Idle Timeout Config** (menu SATA Configuration), ` Setup+0x203 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable SATA DTIO Config
+BIOS help: Enable/Disable SATA DTIO Config
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24587,11 +24587,11 @@ null
 
 **SATA DEVSLEP Idle Timeout Config** (menu SATA Configuration), ` Setup+0x204 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable SATA DTIO Config
+BIOS help: Enable/Disable SATA DTIO Config
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24617,11 +24617,11 @@ null
 
 **SATA DEVSLEP Idle Timeout Config** (menu SATA Configuration), ` Setup+0x205 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable SATA DTIO Config
+BIOS help: Enable/Disable SATA DTIO Config
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24647,11 +24647,11 @@ null
 
 **SATA DEVSLEP Idle Timeout Config** (menu SATA Configuration), ` Setup+0x206 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable SATA DTIO Config
+BIOS help: Enable/Disable SATA DTIO Config
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -24677,9 +24677,9 @@ null
 
 **SATA DITO Multiplier Value** (menu SATA Configuration), ` Setup+0x207 `, 1 B\.
 
-Napoveda BIOSu: DITO Multiplier Value
+BIOS help: DITO Multiplier Value
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -24702,9 +24702,9 @@ null
 
 **SATA DITO Multiplier Value** (menu SATA Configuration), ` Setup+0x208 `, 1 B\.
 
-Napoveda BIOSu: DITO Multiplier Value
+BIOS help: DITO Multiplier Value
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -24727,9 +24727,9 @@ null
 
 **SATA DITO Multiplier Value** (menu SATA Configuration), ` Setup+0x209 `, 1 B\.
 
-Napoveda BIOSu: DITO Multiplier Value
+BIOS help: DITO Multiplier Value
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -24752,9 +24752,9 @@ null
 
 **SATA DITO Multiplier Value** (menu SATA Configuration), ` Setup+0x20A `, 1 B\.
 
-Napoveda BIOSu: DITO Multiplier Value
+BIOS help: DITO Multiplier Value
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -24777,9 +24777,9 @@ null
 
 **SATA DTIO Value** (menu SATA Configuration), ` Setup+0x20B `, 2 B\.
 
-Napoveda BIOSu: DEVSLEP Idle Timeout Value
+BIOS help: DEVSLEP Idle Timeout Value
 
-Tovarni hodnota: ` 625 `\.
+Factory value: ` 625 `\.
 
 
 
@@ -24802,9 +24802,9 @@ null
 
 **SATA DTIO Value** (menu SATA Configuration), ` Setup+0x20D `, 2 B\.
 
-Napoveda BIOSu: DEVSLEP Idle Timeout Value
+BIOS help: DEVSLEP Idle Timeout Value
 
-Tovarni hodnota: ` 625 `\.
+Factory value: ` 625 `\.
 
 
 
@@ -24827,9 +24827,9 @@ null
 
 **SATA DTIO Value** (menu SATA Configuration), ` Setup+0x20F `, 2 B\.
 
-Napoveda BIOSu: DEVSLEP Idle Timeout Value
+BIOS help: DEVSLEP Idle Timeout Value
 
-Tovarni hodnota: ` 625 `\.
+Factory value: ` 625 `\.
 
 
 
@@ -24852,9 +24852,9 @@ null
 
 **SATA DTIO Value** (menu SATA Configuration), ` Setup+0x211 `, 2 B\.
 
-Napoveda BIOSu: DEVSLEP Idle Timeout Value
+BIOS help: DEVSLEP Idle Timeout Value
 
-Tovarni hodnota: ` 625 `\.
+Factory value: ` 625 `\.
 
 
 
@@ -24877,16 +24877,16 @@ null
 
 **SATA Mode Selection** (menu SATA Configuration), ` Setup+0x1D5 `, 1 B\.
 
-Rezim radice SATA\. (manual str\. 31)
+Mode of the SATA controller\. (manual p\. 31)
 
-Napoveda BIOSu: Determines how SATA controller(s) operate\.
+BIOS help: Determines how SATA controller(s) operate\.
 
-Tovarni hodnota: ` "AHCI" `\.
+Factory value: ` "AHCI" `\.
 
-Hodnoty:
+Values:
 
- - ` "IDE" ` = 0: kompatibilni rezim IDE
- - ` "AHCI" ` = 1: nativni AHCI (NCQ, hot plug), doporuceno pro Linux
+ - ` "IDE" ` = 0: IDE compatibility mode
+ - ` "AHCI" ` = 1: native AHCI (NCQ, hot plug), recommended for Linux
  - ` "RAID" ` = 2: Intel RST RAID
 
 
@@ -24910,15 +24910,15 @@ null
 
 **SATA Mode Selection** (menu SATA Configuration), ` Setup+0x1D6 `, 1 B\.
 
-Rezim radice SATA\. (manual str\. 31)
+Mode of the SATA controller\. (manual p\. 31)
 
-Napoveda BIOSu: Determines how SATA controller(s) operate\.
+BIOS help: Determines how SATA controller(s) operate\.
 
-Tovarni hodnota: ` "AHCI" `\.
+Factory value: ` "AHCI" `\.
 
-Hodnoty:
+Values:
 
- - ` "AHCI" ` = 1: nativni AHCI (NCQ, hot plug), doporuceno pro Linux
+ - ` "AHCI" ` = 1: native AHCI (NCQ, hot plug), recommended for Linux
  - ` "RAID" ` = 2: Intel RST RAID
 
 
@@ -24942,9 +24942,9 @@ null
 
 **SATA Support** (menu Boot), ` Setup+0x01A `, 1 B\.
 
-Tovarni hodnota: ` "HDD Only" `\.
+Factory value: ` "HDD Only" `\.
 
-Hodnoty:
+Values:
 
  - ` "Last Boot HDD Only" ` = 0
  - ` "All Sata Devices" ` = 1
@@ -24971,11 +24971,11 @@ null
 
 **SATA Test Mode** (menu SATA Configuration), ` Setup+0x1D7 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Test Mode\.
+BIOS help: Enable or disable Test Mode\.
 
-Tovarni hodnota: ` "Legacy ROM" `\.
+Factory value: ` "Legacy ROM" `\.
 
-Hodnoty:
+Values:
 
  - ` "Legacy ROM" ` = 0
  - ` "UEFI Driver" ` = 1
@@ -25002,11 +25002,11 @@ null
 
 **SB CRID** (menu PCH-IO Configuration), ` Setup+0x08F `, 1 B\.
 
-Napoveda BIOSu: Enable or disable SB Compatible Revision ID\.
+BIOS help: Enable or disable SB Compatible Revision ID\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25032,11 +25032,11 @@ null
 
 **SDIO Controller** (menu LPSS Configuration), ` Setup+0x249 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25062,11 +25062,11 @@ null
 
 **SDVO-LFP Panel Type** (menu LCD Control), ` Setup+0x2A5 `, 1 B\.
 
-Napoveda BIOSu: Select SDVO panel used by Internal Graphics Device by selecting the appropriate setup item\.
+BIOS help: Select SDVO panel used by Internal Graphics Device by selecting the appropriate setup item\.
 
-Tovarni hodnota: ` "VBIOS Default" `\.
+Factory value: ` "VBIOS Default" `\.
 
-Hodnoty:
+Values:
 
  - ` "VBIOS Default" ` = 0
  - ` "1024x768     SDVO-LFP" ` = 1
@@ -25095,11 +25095,11 @@ null
 
 **SECE** (menu PCI Express Root Port 1), ` Setup+0x0EC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25125,11 +25125,11 @@ null
 
 **SECE** (menu PCI Express Root Port 2), ` Setup+0x0ED `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25155,11 +25155,11 @@ null
 
 **SECE** (menu PCI Express Root Port 3), ` Setup+0x0EE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25185,11 +25185,11 @@ null
 
 **SECE** (menu PCI Express Root Port 4), ` Setup+0x0EF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25215,11 +25215,11 @@ null
 
 **SECE** (menu PCI Express Root Port 5), ` Setup+0x0F0 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25245,11 +25245,11 @@ null
 
 **SECE** (menu PCI Express Root Port 6), ` Setup+0x0F1 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25275,11 +25275,11 @@ null
 
 **SECE** (menu PCI Express Root Port 7), ` Setup+0x0F2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25305,11 +25305,11 @@ null
 
 **SECE** (menu PCI Express Root Port 8), ` Setup+0x0F3 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Correctable Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Correctable Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25335,18 +25335,18 @@ null
 
 **Secondary IGFX Boot Display** (menu LCD Control), ` Setup+0x2A3 `, 1 B\.
 
-Druhy displej pouzity behem startu\. (manual str\. 42)
+Second display used during boot\. (manual p\. 42)
 
-Napoveda BIOSu: Select Secondary Display Device
+BIOS help: Select Secondary Display Device
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: zadny
+ - ` "Disabled" ` = 0: none
  - ` "CRT" ` = 4: VGA
  - ` "LVDS" ` = 8: LVDS panel
- - ` "EFP2" ` = 64: digitalni vystup (HDMI)
+ - ` "EFP2" ` = 64: digital output (HDMI)
 
 
 
@@ -25369,16 +25369,16 @@ null
 
 **Security Device Support** (menu Trusted Computing), ` Setup+0x025 `, 1 B\.
 
-Zapne podporu TPM v BIOSu a predani TPM do OS\. (manual str\. 28)
+Turns on TPM support in the BIOS and hands the TPM over to the OS\. (manual p\. 28)
 
-Napoveda BIOSu: Enables or Disables BIOS support for security device\. O\.S\. will not show Security Device\. TCG EFI protocol and INT1A interface will not be available\.
+BIOS help: Enables or Disables BIOS support for security device\. O\.S\. will not show Security Device\. TCG EFI protocol and INT1A interface will not be available\.
 
-Tovarni hodnota: ` "Disable" `\.
+Factory value: ` "Disable" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disable" ` = 0: TPM se v BIOSu nepouziva
- - ` "Enable" ` = 1: TPM je aktivni
+ - ` "Disable" ` = 0: TPM not used by the BIOS
+ - ` "Enable" ` = 1: TPM is active
 
 
 
@@ -25401,11 +25401,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 1), ` Setup+0x0DC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25431,11 +25431,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 2), ` Setup+0x0DD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25461,11 +25461,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 3), ` Setup+0x0DE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25491,11 +25491,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 4), ` Setup+0x0DF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25521,11 +25521,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 5), ` Setup+0x0E0 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25551,11 +25551,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 6), ` Setup+0x0E1 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25581,11 +25581,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 7), ` Setup+0x0E2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25611,11 +25611,11 @@ null
 
 **SEFE** (menu PCI Express Root Port 8), ` Setup+0x0E3 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25641,11 +25641,11 @@ null
 
 **SelfRefresh Enable** (menu Memory Power and Thermal Throttling), ` Setup+0x38A `, 1 B\.
 
-Napoveda BIOSu: Enable or disable(Enable =Def)\.
+BIOS help: Enable or disable(Enable =Def)\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25671,9 +25671,9 @@ null
 
 **SelfRefresh IdleTimer** (menu Memory Power and Thermal Throttling), ` Setup+0x38B `, 2 B\.
 
-Napoveda BIOSu: Range \[64K-1;512] in DLCK800s, (512= Def)\.
+BIOS help: Range \[64K-1;512] in DLCK800s, (512= Def)\.
 
-Tovarni hodnota: ` 512 `\.
+Factory value: ` 512 `\.
 
 
 
@@ -25696,11 +25696,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 1), ` Setup+0x0E4 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25726,11 +25726,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 2), ` Setup+0x0E5 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25756,11 +25756,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 3), ` Setup+0x0E6 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25786,11 +25786,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 4), ` Setup+0x0E7 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25816,11 +25816,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 5), ` Setup+0x0E8 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25846,11 +25846,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 6), ` Setup+0x0E9 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25876,11 +25876,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 7), ` Setup+0x0EA `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25906,11 +25906,11 @@ null
 
 **SENFE** (menu PCI Express Root Port 8), ` Setup+0x0EB `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
+BIOS help: Enable or disable Root PCI Express System Error on Non-Fatal Error\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25936,11 +25936,11 @@ null
 
 **Sensor Hub** (menu LPSS Configuration), ` Setup+0x24E `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Vendor Sensor
+BIOS help: Enables/Disables the Vendor Sensor
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25966,11 +25966,11 @@ null
 
 **Sensor Standby** (menu Platform Misc Configuration), ` Setup+0x428 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Sensor standby mode
+BIOS help: Enable/Disable Sensor standby mode
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -25996,9 +25996,9 @@ null
 
 **SensorHub** (menu Platform Misc Configuration), ` Setup+0x40D `, 2 B\.
 
-Napoveda BIOSu: Delay after applying power to SensorHub device after VR Ramp delay has elapsed\.
+BIOS help: Delay after applying power to SensorHub device after VR Ramp delay has elapsed\.
 
-Tovarni hodnota: ` 68 `\.
+Factory value: ` 68 `\.
 
 
 
@@ -26021,11 +26021,11 @@ null
 
 **Serial IRQ Mode** (menu PCH-IO Configuration), ` Setup+0x08D `, 1 B\.
 
-Napoveda BIOSu: Configure Serial IRQ Mode\.
+BIOS help: Configure Serial IRQ Mode\.
 
-Tovarni hodnota: ` "Continuous" `\.
+Factory value: ` "Continuous" `\.
 
-Hodnoty:
+Values:
 
  - ` "Quiet" ` = 0
  - ` "Continuous" ` = 1
@@ -26051,11 +26051,11 @@ null
 
 **Serial Port** (menu Serial Port 1 Configuration), ` PNP0501_0_NV+0x000 `, 1 B\.
 
-Zapne nebo vypne seriovy port COM1\. (manual str\. 37)
+Turns serial port COM1 on or off\. (manual p\. 37)
 
-Napoveda BIOSu: Enable or Disable Serial Port (COM)
+BIOS help: Enable or Disable Serial Port (COM)
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -26078,11 +26078,11 @@ null
 
 **Serial Port** (menu Serial Port 1 Configuration), ` PNP0501_1_NV+0x000 `, 1 B\.
 
-Zapne nebo vypne seriovy port COM1\. (manual str\. 37)
+Turns serial port COM1 on or off\. (manual p\. 37)
 
-Napoveda BIOSu: Enable or Disable Serial Port (COM)
+BIOS help: Enable or Disable Serial Port (COM)
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -26105,11 +26105,11 @@ null
 
 **Serial Port** (menu Serial Port 2 Configuration), ` PNP0501_2_NV+0x000 `, 1 B\.
 
-Zapne nebo vypne seriovy port COM2\. (manual str\. 37)
+Turns serial port COM2 on or off\. (manual p\. 37)
 
-Napoveda BIOSu: Enable or Disable Serial Port (COM)
+BIOS help: Enable or Disable Serial Port (COM)
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -26132,11 +26132,11 @@ null
 
 **Serial Port** (menu Serial Port 3 Configuration), ` PNP0501_3_NV+0x000 `, 1 B\.
 
-Zapne nebo vypne seriovy port COM3\. (manual str\. 37)
+Turns serial port COM3 on or off\. (manual p\. 37)
 
-Napoveda BIOSu: Enable or Disable Serial Port (COM)
+BIOS help: Enable or Disable Serial Port (COM)
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -26159,16 +26159,16 @@ null
 
 **SERR\# Generation** (menu PCI Subsystem Settings), ` Setup+0x004 `, 1 B\.
 
-Zda vazna systemova chyba na PCI vyvola signal SERR\#\. (manual str\. 25)
+Whether a serious PCI system error raises the SERR\# signal\. (manual p\. 25)
 
-Napoveda BIOSu: Enables or Disables PCI Device to Generate SERR\#\.
+BIOS help: Enables or Disables PCI Device to Generate SERR\#\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -26191,9 +26191,9 @@ null
 
 **Setup Item Hidden** (menu Advanced), ` Setup+0x49F `, 1 B\.
 
-Napoveda BIOSu: Remove setup item\.
+BIOS help: Remove setup item\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -26216,11 +26216,11 @@ null
 
 **Setup Prompt Timeout** (menu Boot), ` Timeout+0x000 `, 2 B\.
 
-Kolik sekund se ceka na klavesu pro vstup do setupu\. 65535 = cekat donekonecna\. (manual str\. 48)
+How many seconds to wait for a key to enter setup\. 65535 = wait forever\. (manual p\. 48)
 
-Napoveda BIOSu: Number of seconds to wait for setup activation key\. 65535(0xFFFF) means indefinite waiting\.
+BIOS help: Number of seconds to wait for setup activation key\. 65535(0xFFFF) means indefinite waiting\.
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -26243,11 +26243,11 @@ null
 
 **Skin Device** (menu DPTF Configuration), ` Setup+0x443 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Skin Thermal Device\.
+BIOS help: Enable/Disable Skin Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -26273,11 +26273,11 @@ null
 
 **SLP_LAN\# Low on DC Power** (menu PCH-IO Configuration), ` Setup+0x081 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable SLP_LAN\# Low on DC Power\.
+BIOS help: Enable/Disable SLP_LAN\# Low on DC Power\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -26303,13 +26303,13 @@ null
 
 **SLP_S4 Assertion Width** (menu PCH-IO Configuration), ` Setup+0x19D `, 1 B\.
 
-Minimalni delka signalu SLP_S4 (doba odpojeni napajeni pri prechodu do S4/S5)\. (manual str\. 44)
+Minimum length of the SLP_S4 signal (how long power is cut when entering S4/S5)\. (manual p\. 44)
 
-Napoveda BIOSu: Select a minimum assertion width of the SLP_S4\# signal
+BIOS help: Select a minimum assertion width of the SLP_S4\# signal
 
-Tovarni hodnota: ` "1-2 Seconds" `\.
+Factory value: ` "1-2 Seconds" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "1-2 Seconds" ` = 1
@@ -26338,11 +26338,11 @@ null
 
 **Smart Response Technology** (menu Software Feature Mask Configuration), ` Setup+0x21C `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Smart Response Technology\.
+BIOS help: Enable or disable Smart Response Technology\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -26368,9 +26368,9 @@ null
 
 **SMART Self Test** (menu SMART Settings), ` Setup+0x3EC `, 1 B\.
 
-Napoveda BIOSu: Run SMART Self Test on all HDDs during POST\.
+BIOS help: Run SMART Self Test on all HDDs during POST\.
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -26393,11 +26393,11 @@ null
 
 **SMBus Buffer Length** (menu Platform Thermal Configuration), ` Setup+0x238 `, 1 B\.
 
-Napoveda BIOSu: SMBus Block Read message length for EC\.
+BIOS help: SMBus Block Read message length for EC\.
 
-Tovarni hodnota: ` "20" `\.
+Factory value: ` "20" `\.
 
-Hodnoty:
+Values:
 
  - ` "1" ` = 1
  - ` "2" ` = 2
@@ -26428,11 +26428,11 @@ null
 
 **SMI Lock** (menu BIOS Security Configuration), ` Setup+0x090 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable SMI lockdown\.
+BIOS help: Enable or disable SMI lockdown\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -26458,11 +26458,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 1), ` Setup+0x134 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26492,11 +26492,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 2), ` Setup+0x135 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26526,11 +26526,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 3), ` Setup+0x136 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26560,11 +26560,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 4), ` Setup+0x137 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26594,11 +26594,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 5), ` Setup+0x138 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26628,11 +26628,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 6), ` Setup+0x139 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26662,11 +26662,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 7), ` Setup+0x13A `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26696,11 +26696,11 @@ null
 
 **Snoop Latency Multiplier** (menu PCI Express Root Port 8), ` Setup+0x13B `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Multiplier for PCH PCIE\.
+BIOS help: Snoop Latency Multiplier for PCH PCIE\.
 
-Tovarni hodnota: ` "1024 ns" `\.
+Factory value: ` "1024 ns" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 ns" ` = 0
  - ` "32 ns" ` = 1
@@ -26730,11 +26730,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 1), ` Setup+0x12C `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26759,11 +26759,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 2), ` Setup+0x12D `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26790,11 +26790,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 3), ` Setup+0x12E `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26821,11 +26821,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 4), ` Setup+0x12F `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26852,11 +26852,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 5), ` Setup+0x130 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26883,11 +26883,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 6), ` Setup+0x131 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26914,11 +26914,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 7), ` Setup+0x132 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26945,11 +26945,11 @@ null
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 8), ` Setup+0x133 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Ocerride for PCH PCIE\.
+BIOS help: Snoop Latency Ocerride for PCH PCIE\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Manual" ` = 1
@@ -26976,9 +26976,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 1), ` Setup+0x13C `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27001,9 +27001,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 2), ` Setup+0x13D `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27026,9 +27026,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 3), ` Setup+0x13E `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27051,9 +27051,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 4), ` Setup+0x13F `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27076,9 +27076,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 5), ` Setup+0x140 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27101,9 +27101,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 6), ` Setup+0x141 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27126,9 +27126,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 7), ` Setup+0x142 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27151,9 +27151,9 @@ null
 
 **Snoop Latency Value** (menu PCI Express Root Port 8), ` Setup+0x143 `, 1 B\.
 
-Napoveda BIOSu: Snoop Latency Value for PCH PCIE\.
+BIOS help: Snoop Latency Value for PCH PCIE\.
 
-Tovarni hodnota: ` 60 `\.
+Factory value: ` 60 `\.
 
 
 
@@ -27176,11 +27176,11 @@ null
 
 **SPI0 Controller** (menu LPSS Configuration), ` Setup+0x245 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27206,11 +27206,11 @@ null
 
 **SPI1 Controller** (menu LPSS Configuration), ` Setup+0x246 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27236,11 +27236,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1F9 `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27266,11 +27266,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1FA `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27296,11 +27296,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1FB `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27326,11 +27326,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1FC `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27356,11 +27356,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1FD `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27386,11 +27386,11 @@ null
 
 **Spin Up Device** (menu SATA Configuration), ` Setup+0x1FE `, 1 B\.
 
-Napoveda BIOSu: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
+BIOS help: On an edge detect from 0 to 1, the PCH starts a COMRESET initialization sequence to the device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27416,11 +27416,11 @@ null
 
 **Spread Spectrum clock Chip** (menu LCD Control), ` Setup+0x2AF `, 1 B\.
 
-Napoveda BIOSu: >>Hardware: Spread is controlled by chip; >>Software: Spread is controlled by BIOS\.
+BIOS help: >>Hardware: Spread is controlled by chip; >>Software: Spread is controlled by BIOS\.
 
-Tovarni hodnota: ` "Off" `\.
+Factory value: ` "Off" `\.
 
-Hodnoty:
+Values:
 
  - ` "Off" ` = 1
  - ` "Hardware" ` = 2
@@ -27447,9 +27447,9 @@ null
 
 **StandarSpeed SCL High** (menu LPSS Configuration), ` Setup+0x25A `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL High
+BIOS help: StandarSpeed SCL High
 
-Tovarni hodnota: ` 432 `\.
+Factory value: ` 432 `\.
 
 
 
@@ -27472,9 +27472,9 @@ null
 
 **StandarSpeed SCL High** (menu LPSS Configuration), ` Setup+0x272 `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL High
+BIOS help: StandarSpeed SCL High
 
-Tovarni hodnota: ` 432 `\.
+Factory value: ` 432 `\.
 
 
 
@@ -27497,9 +27497,9 @@ null
 
 **StandarSpeed SCL Hold** (menu LPSS Configuration), ` Setup+0x25E `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL Hold
+BIOS help: StandarSpeed SCL Hold
 
-Tovarni hodnota: ` 9 `\.
+Factory value: ` 9 `\.
 
 
 
@@ -27522,9 +27522,9 @@ null
 
 **StandarSpeed SCL Hold** (menu LPSS Configuration), ` Setup+0x276 `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL Hold
+BIOS help: StandarSpeed SCL Hold
 
-Tovarni hodnota: ` 9 `\.
+Factory value: ` 9 `\.
 
 
 
@@ -27547,9 +27547,9 @@ null
 
 **StandarSpeed SCL Low** (menu LPSS Configuration), ` Setup+0x25C `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL Low
+BIOS help: StandarSpeed SCL Low
 
-Tovarni hodnota: ` 507 `\.
+Factory value: ` 507 `\.
 
 
 
@@ -27572,9 +27572,9 @@ null
 
 **StandarSpeed SCL Low** (menu LPSS Configuration), ` Setup+0x274 `, 2 B\.
 
-Napoveda BIOSu: StandarSpeed SCL Low
+BIOS help: StandarSpeed SCL Low
 
-Tovarni hodnota: ` 507 `\.
+Factory value: ` 507 `\.
 
 
 
@@ -27595,13 +27595,13 @@ null
 
 
 
-**Stop Bits** (menu bez titulku), ` Setup+0x475 `, 1 B\.
+**Stop Bits** (menu without title), ` Setup+0x475 `, 1 B\.
 
-Napoveda BIOSu: Stop bits indicate the end of a serial data packet\. (A start bit indicates the beginning)\. The standard setting is 1 stop bit\. Communication with slow devices may require more than 1 stop bit\.
+BIOS help: Stop bits indicate the end of a serial data packet\. (A start bit indicates the beginning)\. The standard setting is 1 stop bit\. Communication with slow devices may require more than 1 stop bit\.
 
-Tovarni hodnota: ` "1" `\.
+Factory value: ` "1" `\.
 
-Hodnoty:
+Values:
 
  - ` "1" ` = 1
  - ` "2" ` = 3
@@ -27627,11 +27627,11 @@ null
 
 **Stop Bits** (menu COM0), ` Setup+0x474 `, 1 B\.
 
-Napoveda BIOSu: Stop bits indicate the end of a serial data packet\. (A start bit indicates the beginning)\. The standard setting is 1 stop bit\. Communication with slow devices may require more than 1 stop bit\.
+BIOS help: Stop bits indicate the end of a serial data packet\. (A start bit indicates the beginning)\. The standard setting is 1 stop bit\. Communication with slow devices may require more than 1 stop bit\.
 
-Tovarni hodnota: ` "1" `\.
+Factory value: ` "1" `\.
 
-Hodnoty:
+Values:
 
  - ` "1" ` = 1
  - ` "2" ` = 3
@@ -27657,16 +27657,16 @@ null
 
 **Subtractive Decode** (menu PCI Express Configuration), ` Setup+0x09A `, 1 B\.
 
-Subtraktivni dekodovani: port prijima i nezarazene adresy (pro mosty na starou PCI)\. (manual str\. 45)
+Subtractive decoding: the port also accepts unclaimed addresses (for bridges to legacy PCI)\. (manual p\. 45)
 
-Napoveda BIOSu: Enable or disable PCI Express Subtractive Decode\.
+BIOS help: Enable or disable PCI Express Subtractive Decode\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -27689,9 +27689,9 @@ null
 
 **Subtractive Decode Port\#** (menu PCI Express Configuration), ` Setup+0x09B `, 1 B\.
 
-Napoveda BIOSu: Select PCI Express Subtractive Decode Root Port\. User to ensure port availability
+BIOS help: Select PCI Express Subtractive Decode Root Port\. User to ensure port availability
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -27714,11 +27714,11 @@ null
 
 **Summary Screen** (menu Info Report Configuration), ` Setup+0x3EA `, 1 B\.
 
-Napoveda BIOSu: Summary Screen Support Enabled/Disabled
+BIOS help: Summary Screen Support Enabled/Disabled
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27744,11 +27744,11 @@ null
 
 **Swing Control** (menu NB PCIe Configuration), ` Setup+0x2C4 `, 1 B\.
 
-Napoveda BIOSu: Perform PEG Swing Control, on IVB C0 and Later\.
+BIOS help: Perform PEG Swing Control, on IVB C0 and Later\.
 
-Tovarni hodnota: ` "Full" `\.
+Factory value: ` "Full" `\.
 
-Hodnoty:
+Values:
 
  - ` "Half" ` = 1
  - ` "Full" ` = 2
@@ -27774,11 +27774,11 @@ null
 
 **Synaptics TouchPad** (menu LPSS Configuration), ` Setup+0x253 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the Synaptics TouchPad
+BIOS help: Enables/Disables the Synaptics TouchPad
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -27804,11 +27804,11 @@ null
 
 **System Language** (menu Main), ` PlatformLang+0x000 `, 2 B\.
 
-Napoveda BIOSu: Choose the system default language
+BIOS help: Choose the system default language
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
-Hodnoty:
+Values:
 
  - ` 0 ` () = 0
  - ` 1 ` () = 1
@@ -27834,9 +27834,9 @@ null
 
 **TCC Activation Offset** (menu CPU Configuration), ` Setup+0x03B `, 1 B\.
 
-Napoveda BIOSu: Offset from the factory TCC activation temperature
+BIOS help: Offset from the factory TCC activation temperature
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -27859,9 +27859,9 @@ null
 
 **tCL** (menu Custom Profile Control), ` Setup+0x392 `, 2 B\.
 
-Napoveda BIOSu: Cas Latency Range 4-18\.
+BIOS help: Cas Latency Range 4-18\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -27884,11 +27884,11 @@ null
 
 **TCM Active Status:** (menu Trusted Computing), ` Setup+0x023 `, 1 B\.
 
-Napoveda BIOSu: Provides the current Capability state of the security device
+BIOS help: Provides the current Capability state of the security device
 
-Tovarni hodnota: ` "Deactivated" `\.
+Factory value: ` "Deactivated" `\.
 
-Hodnoty:
+Values:
 
  - ` "Activated" ` = 0
  - ` "Deactivated" ` = 1
@@ -27914,11 +27914,11 @@ null
 
 **TCM Enabled Status:** (menu Trusted Computing), ` Setup+0x022 `, 1 B\.
 
-Napoveda BIOSu: Provides the current Capability state of the security device
+BIOS help: Provides the current Capability state of the security device
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Enabled" ` = 0
  - ` "Disabled" ` = 1
@@ -27944,11 +27944,11 @@ null
 
 **TCM Owner Status:** (menu Trusted Computing), ` Setup+0x024 `, 1 B\.
 
-Napoveda BIOSu: Provides current Ownership state\. ie: Owned or Unowned
+BIOS help: Provides current Ownership state\. ie: Owned or Unowned
 
-Tovarni hodnota: ` "Unowned" `\.
+Factory value: ` "Unowned" `\.
 
-Hodnoty:
+Values:
 
  - ` "Unowned" ` = 0
  - ` "Owned" ` = 1
@@ -27974,11 +27974,11 @@ null
 
 **TCM State** (menu Trusted Computing), ` Setup+0x020 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Security Device\. NOTE: Your Computer will reboot during restart in order to change State of the Device\.
+BIOS help: Enable/Disable Security Device\. NOTE: Your Computer will reboot during restart in order to change State of the Device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28004,9 +28004,9 @@ null
 
 **tCWL value** (menu Custom Profile Control), ` Setup+0x3A8 `, 2 B\.
 
-Napoveda BIOSu: Minimum CAS Write Latency Time (tCWLmin)\.
+BIOS help: Minimum CAS Write Latency Time (tCWLmin)\.
 
-Tovarni hodnota: ` 5 `\.
+Factory value: ` 5 `\.
 
 
 
@@ -28027,15 +28027,15 @@ null
 
 
 
-**Terminal Type** (menu bez titulku), ` Setup+0x47D `, 1 B\.
+**Terminal Type** (menu without title), ` Setup+0x47D `, 1 B\.
 
-Emulace terminalu pro presmerovanou konzoli\.
+Terminal emulation for the redirected console\.
 
-Napoveda BIOSu: Emulation: ANSI: Extended ASCII char set\. VT100: ASCII char set\. VT100+: Extends VT100 to support color, function keys, etc\. VT-UTF8: Uses UTF8 encoding to map Unicode chars onto 1 or more bytes\.
+BIOS help: Emulation: ANSI: Extended ASCII char set\. VT100: ASCII char set\. VT100+: Extends VT100 to support color, function keys, etc\. VT-UTF8: Uses UTF8 encoding to map Unicode chars onto 1 or more bytes\.
 
-Tovarni hodnota: ` "ANSI" `\.
+Factory value: ` "ANSI" `\.
 
-Hodnoty:
+Values:
 
  - ` "VT100" ` = 0
  - ` "VT100+" ` = 1
@@ -28063,13 +28063,13 @@ null
 
 **Terminal Type** (menu COM0), ` Setup+0x47C `, 1 B\.
 
-Emulace terminalu pro presmerovanou konzoli\.
+Terminal emulation for the redirected console\.
 
-Napoveda BIOSu: Emulation: ANSI: Extended ASCII char set\. VT100: ASCII char set\. VT100+: Extends VT100 to support color, function keys, etc\. VT-UTF8: Uses UTF8 encoding to map Unicode chars onto 1 or more bytes\.
+BIOS help: Emulation: ANSI: Extended ASCII char set\. VT100: ASCII char set\. VT100+: Extends VT100 to support color, function keys, etc\. VT-UTF8: Uses UTF8 encoding to map Unicode chars onto 1 or more bytes\.
 
-Tovarni hodnota: ` "ANSI" `\.
+Factory value: ` "ANSI" `\.
 
-Hodnoty:
+Values:
 
  - ` "VT100" ` = 0
  - ` "VT100+" ` = 1
@@ -28097,13 +28097,13 @@ null
 
 **Terminal Type** (menu Console Redirection Settings), ` Setup+0x48C `, 1 B\.
 
-Emulace terminalu pro presmerovanou konzoli\.
+Terminal emulation for the redirected console\.
 
-Napoveda BIOSu: VT-UTF8 is the preferred terminal type for out-of-band management\. The next best choice is VT100+ and then VT100\. See above, in Console Redirection Settings page, for more Help with Terminal Type/Emulation\.
+BIOS help: VT-UTF8 is the preferred terminal type for out-of-band management\. The next best choice is VT100+ and then VT100\. See above, in Console Redirection Settings page, for more Help with Terminal Type/Emulation\.
 
-Tovarni hodnota: ` "VT-UTF8" `\.
+Factory value: ` "VT-UTF8" `\.
 
-Hodnoty:
+Values:
 
  - ` "VT100" ` = 0
  - ` "VT100+" ` = 1
@@ -28131,9 +28131,9 @@ null
 
 **tFAW** (menu Custom Profile Control), ` Setup+0x3A6 `, 2 B\.
 
-Napoveda BIOSu: Min Four Activate Window Delay Time 1-586\.
+BIOS help: Min Four Activate Window Delay Time 1-586\.
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -28156,11 +28156,11 @@ null
 
 **Thermal Device (B0:D4:F0)** (menu System Agent (SA) Configuration), ` Setup+0x311 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable SA Thermal Device\.
+BIOS help: Enable or disable SA Thermal Device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28186,9 +28186,9 @@ null
 
 **Thermal Reporting EC PEC** (menu Platform Thermal Configuration), ` Setup+0x239 `, 1 B\.
 
-Napoveda BIOSu: Enable Packet Error Checking (PEC) for SMBus Block Read
+BIOS help: Enable Packet Error Checking (PEC) for SMBus Block Read
 
-Tovarni hodnota: false\.
+Factory value: false\.
 
 
 
@@ -28211,11 +28211,11 @@ null
 
 **Throttler CKEMin Defeature** (menu Memory Power and Thermal Throttling), ` Setup+0x38D `, 1 B\.
 
-Napoveda BIOSu: On or Off(Off =Def)\.
+BIOS help: On or Off(Off =Def)\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28241,11 +28241,11 @@ null
 
 **Throttler CKEMin Defeature For LPDDR** (menu Memory Power and Thermal Throttling), ` Setup+0x38F `, 1 B\.
 
-Napoveda BIOSu: For LPDDR Only: On or Off\.
+BIOS help: For LPDDR Only: On or Off\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28271,9 +28271,9 @@ null
 
 **Throttler CKEMin Timer** (menu Memory Power and Thermal Throttling), ` Setup+0x38E `, 1 B\.
 
-Napoveda BIOSu: Range \[64K-1;512] in DLCK800s, (512= Def)\.
+BIOS help: Range \[64K-1;512] in DLCK800s, (512= Def)\.
 
-Tovarni hodnota: ` 48 `\.
+Factory value: ` 48 `\.
 
 
 
@@ -28296,9 +28296,9 @@ null
 
 **Throttler CKEMin Timer For LPDDR** (menu Memory Power and Thermal Throttling), ` Setup+0x390 `, 1 B\.
 
-Napoveda BIOSu: For LPDDR Only: Timer value for CKEMin, range\[255;0]\. Reqd min of SC_ROUND_T + BYTE_LENGTH (4)\.
+BIOS help: For LPDDR Only: Timer value for CKEMin, range\[255;0]\. Reqd min of SC_ROUND_T + BYTE_LENGTH (4)\.
 
-Tovarni hodnota: ` 64 `\.
+Factory value: ` 64 `\.
 
 
 
@@ -28321,9 +28321,9 @@ null
 
 **Timing Margin Steps** (menu NB PCIe Configuration), ` Setup+0x2CB `, 1 B\.
 
-Napoveda BIOSu: Number of margin steps during Preset Search, \[1…255]\.
+BIOS help: Number of margin steps during Preset Search, \[1…255]\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -28346,9 +28346,9 @@ null
 
 **Timing Start Margin** (menu NB PCIe Configuration), ` Setup+0x2CC `, 1 B\.
 
-Napoveda BIOSu: The starting value for the backward margin search, \[4…255]\.
+BIOS help: The starting value for the backward margin search, \[4…255]\.
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -28371,11 +28371,11 @@ null
 
 **Toggle EC** (menu PCH-IO Configuration), ` Setup+0x07D `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Toggle EC
+BIOS help: Enable or disable Toggle EC
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28401,9 +28401,9 @@ null
 
 **TouchPad** (menu Platform Misc Configuration), ` Setup+0x411 `, 2 B\.
 
-Napoveda BIOSu: Delay after applying power to TouchPad device after VR Ramp delay has elapsed\.
+BIOS help: Delay after applying power to TouchPad device after VR Ramp delay has elapsed\.
 
-Tovarni hodnota: ` 68 `\.
+Factory value: ` 68 `\.
 
 
 
@@ -28426,9 +28426,9 @@ null
 
 **TouchPanel** (menu Platform Misc Configuration), ` Setup+0x413 `, 2 B\.
 
-Napoveda BIOSu: Delay after applying power to TouchPanel device after VR Ramp delay has elapsed\.
+BIOS help: Delay after applying power to TouchPanel device after VR Ramp delay has elapsed\.
 
-Tovarni hodnota: ` 68 `\.
+Factory value: ` 68 `\.
 
 
 
@@ -28451,11 +28451,11 @@ null
 
 **TPD4** (menu LPSS Configuration), ` Setup+0x24F `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the TPD4
+BIOS help: Enables/Disables the TPD4
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28481,11 +28481,11 @@ null
 
 **TPM Active Status:** (menu Trusted Computing), ` Setup+0x023 `, 1 B\.
 
-Napoveda BIOSu: Provides the current Capability state of the security device
+BIOS help: Provides the current Capability state of the security device
 
-Tovarni hodnota: ` "Deactivated" `\.
+Factory value: ` "Deactivated" `\.
 
-Hodnoty:
+Values:
 
  - ` "Activated" ` = 0
  - ` "Deactivated" ` = 1
@@ -28511,11 +28511,11 @@ null
 
 **TPM Device Selection** (menu PCH-FW Configuration), ` Setup+0x3CB `, 1 B\.
 
-Napoveda BIOSu: Selects TPM device: PTT or dTPM\. PTT - Enables PTT in SkuMgr dTPM 1\.2 - Disables PTT in SkuMgr Warning !  PTT/dTPM will be disabled and all data saved on it will be lost\.
+BIOS help: Selects TPM device: PTT or dTPM\. PTT - Enables PTT in SkuMgr dTPM 1\.2 - Disables PTT in SkuMgr Warning !  PTT/dTPM will be disabled and all data saved on it will be lost\.
 
-Tovarni hodnota: ` "PTT" `\.
+Factory value: ` "PTT" `\.
 
-Hodnoty:
+Values:
 
  - ` "dTPM 1.2" ` = 0
  - ` "PTT" ` = 1
@@ -28541,11 +28541,11 @@ null
 
 **TPM Enabled Status:** (menu Trusted Computing), ` Setup+0x022 `, 1 B\.
 
-Napoveda BIOSu: Provides the current Capability state of the security device
+BIOS help: Provides the current Capability state of the security device
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Enabled" ` = 0
  - ` "Disabled" ` = 1
@@ -28571,11 +28571,11 @@ null
 
 **TPM Owner Status:** (menu Trusted Computing), ` Setup+0x024 `, 1 B\.
 
-Napoveda BIOSu: Provides current Ownership state\. ie: Owned or Unowned
+BIOS help: Provides current Ownership state\. ie: Owned or Unowned
 
-Tovarni hodnota: ` "Unowned" `\.
+Factory value: ` "Unowned" `\.
 
-Hodnoty:
+Values:
 
  - ` "Unowned" ` = 0
  - ` "Owned" ` = 1
@@ -28601,11 +28601,11 @@ null
 
 **TPM State** (menu Trusted Computing), ` Setup+0x020 `, 1 B\.
 
-Napoveda BIOSu: Enable/Disable Security Device\. NOTE: Your Computer will reboot during restart in order to change State of the Device\.
+BIOS help: Enable/Disable Security Device\. NOTE: Your Computer will reboot during restart in order to change State of the Device\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28631,9 +28631,9 @@ null
 
 **tRAS** (menu Custom Profile Control), ` Setup+0x398 `, 2 B\.
 
-Napoveda BIOSu: Ras Active Time 1-586\.
+BIOS help: Ras Active Time 1-586\.
 
-Tovarni hodnota: ` 9 `\.
+Factory value: ` 9 `\.
 
 
 
@@ -28656,9 +28656,9 @@ null
 
 **tRC** (menu Custom Profile Control), ` Setup+0x3A4 `, 2 B\.
 
-Napoveda BIOSu: Min Active to Active/Refresh Delay Time (tRCmin) 1-586\.
+BIOS help: Min Active to Active/Refresh Delay Time (tRCmin) 1-586\.
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -28681,9 +28681,9 @@ null
 
 **tRCD** (menu Custom Profile Control), ` Setup+0x394 `, 2 B\.
 
-Napoveda BIOSu: Row to Col Delay Range 1-38\.
+BIOS help: Row to Col Delay Range 1-38\.
 
-Tovarni hodnota: ` 3 `\.
+Factory value: ` 3 `\.
 
 
 
@@ -28706,9 +28706,9 @@ null
 
 **tREFI value** (menu Custom Profile Control), ` Setup+0x3AA `, 2 B\.
 
-Napoveda BIOSu: Maximum tREFI Time (Average Periodic Refresh Interval)\.
+BIOS help: Maximum tREFI Time (Average Periodic Refresh Interval)\.
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -28731,9 +28731,9 @@ null
 
 **tRFC** (menu Custom Profile Control), ` Setup+0x39C `, 2 B\.
 
-Napoveda BIOSu: Min Refresh Recovery Delay Time 1-9363\.
+BIOS help: Min Refresh Recovery Delay Time 1-9363\.
 
-Tovarni hodnota: ` 15 `\.
+Factory value: ` 15 `\.
 
 
 
@@ -28756,9 +28756,9 @@ null
 
 **tRP** (menu Custom Profile Control), ` Setup+0x396 `, 2 B\.
 
-Napoveda BIOSu: Ras Precharge Range 1-38\.
+BIOS help: Ras Precharge Range 1-38\.
 
-Tovarni hodnota: ` 3 `\.
+Factory value: ` 3 `\.
 
 
 
@@ -28781,9 +28781,9 @@ null
 
 **tRRD** (menu Custom Profile Control), ` Setup+0x39E `, 2 B\.
 
-Napoveda BIOSu: Min Row Active to Row Active Delay Time 1-38\.
+BIOS help: Min Row Active to Row Active Delay Time 1-38\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -28806,11 +28806,11 @@ null
 
 **TRT Revision** (menu Policy Configuration), ` Setup+0x467 `, 1 B\.
 
-Napoveda BIOSu: Select the TRT influence\.
+BIOS help: Select the TRT influence\.
 
-Tovarni hodnota: ` "Priority" `\.
+Factory value: ` "Priority" `\.
 
-Hodnoty:
+Values:
 
  - ` "Traditional" ` = 0
  - ` "Priority" ` = 1
@@ -28836,9 +28836,9 @@ null
 
 **tRTP** (menu Custom Profile Control), ` Setup+0x3A2 `, 2 B\.
 
-Napoveda BIOSu: Min Internal Read to Precharge Command Delay Time 1-38\.
+BIOS help: Min Internal Read to Precharge Command Delay Time 1-38\.
 
-Tovarni hodnota: ` 4 `\.
+Factory value: ` 4 `\.
 
 
 
@@ -28861,16 +28861,16 @@ null
 
 **Turbo Mode** (menu CPU Configuration), ` Setup+0x04A `, 1 B\.
 
-Intel Turbo Boost: kratkodobe zvyseni frekvence nad zakladni\.
+Intel Turbo Boost: short-term frequency increase above base\.
 
-Napoveda BIOSu: Turbo Mode\.
+BIOS help: Turbo Mode\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -28893,11 +28893,11 @@ null
 
 **Turn off unused PCI/PCIe clocks** (menu Enabled), ` Setup+0x494 `, 1 B\.
 
-Napoveda BIOSu: Disabled: all clocks turned on\. Enabled : clocks for empty PCI/PCIe slots will be turned off to save power\. Platform must be powered off for changes to take effect\.
+BIOS help: Disabled: all clocks turned on\. Enabled : clocks for empty PCI/PCIe slots will be turned off to save power\. Platform must be powered off for changes to take effect\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -28923,11 +28923,11 @@ null
 
 **TV1 Standard** (menu LCD Control), ` Setup+0x2B0 `, 1 B\.
 
-Napoveda BIOSu: Select the ability to configure a TV Format
+BIOS help: Select the ability to configure a TV Format
 
-Tovarni hodnota: ` "VBIOS default" `\.
+Factory value: ` "VBIOS default" `\.
 
-Hodnoty:
+Values:
 
  - ` "VBIOS default" ` = 0
  - ` "NTSC_M" ` = 1
@@ -28976,11 +28976,11 @@ null
 
 **TV2 Standard** (menu LCD Control), ` Setup+0x2B1 `, 1 B\.
 
-Napoveda BIOSu: Select the ability to configure a TV Minor Format
+BIOS help: Select the ability to configure a TV Minor Format
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "NTSC_M" ` = 1
@@ -29029,9 +29029,9 @@ null
 
 **tWR** (menu Custom Profile Control), ` Setup+0x39A `, 2 B\.
 
-Napoveda BIOSu: Min Write Recovery Time Range 1-38\.
+BIOS help: Min Write Recovery Time Range 1-38\.
 
-Tovarni hodnota: ` 5 `\.
+Factory value: ` 5 `\.
 
 
 
@@ -29054,9 +29054,9 @@ null
 
 **tWTR** (menu Custom Profile Control), ` Setup+0x3A0 `, 2 B\.
 
-Napoveda BIOSu: Min Internal Write to Read Command Delay Time 1-38\.
+BIOS help: Min Internal Write to Read Command Delay Time 1-38\.
 
-Tovarni hodnota: ` 3 `\.
+Factory value: ` 3 `\.
 
 
 
@@ -29079,11 +29079,11 @@ null
 
 **UART0 Controller** (menu LPSS Configuration), ` Setup+0x247 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29109,11 +29109,11 @@ null
 
 **UART1 Controller** (menu LPSS Configuration), ` Setup+0x248 `, 1 B\.
 
-Napoveda BIOSu: Enables/Disables the LPSS Controller
+BIOS help: Enables/Disables the LPSS Controller
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29139,16 +29139,16 @@ null
 
 **UEFI Boot** (menu Boot), ` Setup+0x492 `, 1 B\.
 
-Povoli start z UEFI zavadecu\.
+Allows booting from UEFI boot loaders\.
 
-Napoveda BIOSu: This option Enables/Disables boot from the UEFI Devices\.
+BIOS help: This option Enables/Disables boot from the UEFI Devices\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -29171,16 +29171,16 @@ null
 
 **Unpopulated Links** (menu PCI Express Settings), ` Setup+0x00F `, 1 B\.
 
-Co s porty bez pripojeneho zarizeni\. (manual str\. 26)
+What to do with ports that have no device attached\. (manual p\. 26)
 
-Napoveda BIOSu: In order to save power, software will disable unpopulated PCI Express links, if this option set to ‘Disable Link’\.
+BIOS help: In order to save power, software will disable unpopulated PCI Express links, if this option set to ‘Disable Link’\.
 
-Tovarni hodnota: ` "Keep Link ON" `\.
+Factory value: ` "Keep Link ON" `\.
 
-Hodnoty:
+Values:
 
- - ` "Keep Link ON" ` = 0: nechat linku napajenou
- - ` "Disabled" ` = 1: vypnout kvuli uspore
+ - ` "Keep Link ON" ` = 0: keep the link powered
+ - ` "Disabled" ` = 1: turn off to save power
 
 
 
@@ -29203,11 +29203,11 @@ null
 
 **URR** (menu PCI Express Root Port 1), ` Setup+0x0AC `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29233,11 +29233,11 @@ null
 
 **URR** (menu PCI Express Root Port 2), ` Setup+0x0AD `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29263,11 +29263,11 @@ null
 
 **URR** (menu PCI Express Root Port 3), ` Setup+0x0AE `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29293,11 +29293,11 @@ null
 
 **URR** (menu PCI Express Root Port 4), ` Setup+0x0AF `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29323,11 +29323,11 @@ null
 
 **URR** (menu PCI Express Root Port 5), ` Setup+0x0B0 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29353,11 +29353,11 @@ null
 
 **URR** (menu PCI Express Root Port 6), ` Setup+0x0B1 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29383,11 +29383,11 @@ null
 
 **URR** (menu PCI Express Root Port 7), ` Setup+0x0B2 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29413,11 +29413,11 @@ null
 
 **URR** (menu PCI Express Root Port 8), ` Setup+0x0B3 `, 1 B\.
 
-Napoveda BIOSu: Enable or disable PCI Express Unsupported Request Reporting\.
+BIOS help: Enable or disable PCI Express Unsupported Request Reporting\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29441,13 +29441,13 @@ null
 
 
 
-**USB 2\.0 Controller Mode** (menu bez titulku), ` UsbSupport+0x01E `, 1 B\.
+**USB 2\.0 Controller Mode** (menu without title), ` UsbSupport+0x01E `, 1 B\.
 
-Napoveda BIOSu: Configures the USB 2\.0 controller in HiSpeed (480Mbps) or FullSpeed (12Mbps)\.
+BIOS help: Configures the USB 2\.0 controller in HiSpeed (480Mbps) or FullSpeed (12Mbps)\.
 
-Tovarni hodnota: ` "HiSpeed" `\.
+Factory value: ` "HiSpeed" `\.
 
-Hodnoty:
+Values:
 
  - ` "FullSpeed" ` = 0
  - ` "HiSpeed" ` = 1
@@ -29473,9 +29473,9 @@ null
 
 **USB 2\.0 PIN \#0** (menu USB Configuration), ` Setup+0x1BF `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29501,9 +29501,9 @@ null
 
 **USB 2\.0 PIN \#1** (menu USB Configuration), ` Setup+0x1C0 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29529,9 +29529,9 @@ null
 
 **USB 2\.0 PIN \#10** (menu USB Configuration), ` Setup+0x1C9 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29557,9 +29557,9 @@ null
 
 **USB 2\.0 PIN \#11** (menu USB Configuration), ` Setup+0x1CA `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29585,9 +29585,9 @@ null
 
 **USB 2\.0 PIN \#12** (menu USB Configuration), ` Setup+0x1CB `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29613,9 +29613,9 @@ null
 
 **USB 2\.0 PIN \#13** (menu USB Configuration), ` Setup+0x1CC `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29639,9 +29639,9 @@ null
 
 **USB 2\.0 PIN \#2** (menu USB Configuration), ` Setup+0x1C1 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29667,9 +29667,9 @@ null
 
 **USB 2\.0 PIN \#3** (menu USB Configuration), ` Setup+0x1C2 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29695,9 +29695,9 @@ null
 
 **USB 2\.0 PIN \#4** (menu USB Configuration), ` Setup+0x1C3 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29723,9 +29723,9 @@ null
 
 **USB 2\.0 PIN \#5** (menu USB Configuration), ` Setup+0x1C4 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29751,9 +29751,9 @@ null
 
 **USB 2\.0 PIN \#6** (menu USB Configuration), ` Setup+0x1C5 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29779,9 +29779,9 @@ null
 
 **USB 2\.0 PIN \#7** (menu USB Configuration), ` Setup+0x1C6 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29807,9 +29807,9 @@ null
 
 **USB 2\.0 PIN \#8** (menu USB Configuration), ` Setup+0x1C7 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29835,9 +29835,9 @@ null
 
 **USB 2\.0 PIN \#9** (menu USB Configuration), ` Setup+0x1C8 `, 1 B\.
 
-Tovarni hodnota: ` "Route to EHCI" `\.
+Factory value: ` "Route to EHCI" `\.
 
-Hodnoty:
+Values:
 
  - ` "Route to EHCI" ` = 0
  - ` "Route to XHCI" ` = 1
@@ -29863,9 +29863,9 @@ null
 
 **USB 3\.0 PIN \#1** (menu USB Configuration), ` Setup+0x1CE `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29891,9 +29891,9 @@ null
 
 **USB 3\.0 PIN \#2** (menu USB Configuration), ` Setup+0x1CF `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29919,9 +29919,9 @@ null
 
 **USB 3\.0 PIN \#3** (menu USB Configuration), ` Setup+0x1D0 `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29947,9 +29947,9 @@ null
 
 **USB 3\.0 PIN \#4** (menu USB Configuration), ` Setup+0x1D1 `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -29975,9 +29975,9 @@ null
 
 **USB 3\.0 PIN \#5** (menu USB Configuration), ` Setup+0x1D2 `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30003,9 +30003,9 @@ null
 
 **USB 3\.0 PIN \#6** (menu USB Configuration), ` Setup+0x1D3 `, 1 B\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30031,11 +30031,11 @@ null
 
 **USB Camera** (menu Platform Misc Configuration), ` Setup+0x41C `, 1 B\.
 
-Napoveda BIOSu: USB Camera option is applicable only for WhiteTipmountain1 and Sawtoothpeak with USB Camera Feature rework\.
+BIOS help: USB Camera option is applicable only for WhiteTipmountain1 and Sawtoothpeak with USB Camera Feature rework\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30061,16 +30061,16 @@ null
 
 **USB Configure** (menu AMT Configuration), ` Setup+0x3DD `, 1 B\.
 
-Zda lze AMT nakonfigurovat z USB klice\. (manual str\. 33)
+Whether AMT can be configured from a USB key\. (manual p\. 33)
 
-Napoveda BIOSu: Enable/Disable USB Configure function\.
+BIOS help: Enable/Disable USB Configure function\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30093,16 +30093,16 @@ null
 
 **USB Mass Storage Driver Support** (menu USB Configuration), ` UsbSupport+0x01F `, 1 B\.
 
-Ovladac USB disku v BIOSu\.
+USB disk driver in the BIOS\.
 
-Napoveda BIOSu: Enable/Disable USB Mass Storage Driver Support\.
+BIOS help: Enable/Disable USB Mass Storage Driver Support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30125,11 +30125,11 @@ null
 
 **USB Port \#0** (menu USB Configuration), ` Setup+0x1A7 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30155,11 +30155,11 @@ null
 
 **USB Port 1** (menu Platform Misc Configuration), ` Setup+0x418 `, 1 B\.
 
-Napoveda BIOSu: USB RTD3 support\.
+BIOS help: USB RTD3 support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "High Speed" ` = 1
@@ -30186,11 +30186,11 @@ null
 
 **USB Port \#1** (menu USB Configuration), ` Setup+0x1A8 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30216,11 +30216,11 @@ null
 
 **USB Port \#10** (menu USB Configuration), ` Setup+0x1B1 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30246,11 +30246,11 @@ null
 
 **USB Port \#11** (menu USB Configuration), ` Setup+0x1B2 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30276,11 +30276,11 @@ null
 
 **USB Port \#12** (menu USB Configuration), ` Setup+0x1B3 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30306,11 +30306,11 @@ null
 
 **USB Port \#13** (menu USB Configuration), ` Setup+0x1B4 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30336,11 +30336,11 @@ null
 
 **USB Port 2** (menu Platform Misc Configuration), ` Setup+0x419 `, 1 B\.
 
-Napoveda BIOSu: USB RTD3 support\.
+BIOS help: USB RTD3 support\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "High Speed" ` = 1
@@ -30367,11 +30367,11 @@ null
 
 **USB Port \#2** (menu USB Configuration), ` Setup+0x1A9 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30397,11 +30397,11 @@ null
 
 **USB Port \#3** (menu USB Configuration), ` Setup+0x1AA `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30427,11 +30427,11 @@ null
 
 **USB Port \#4** (menu USB Configuration), ` Setup+0x1AB `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30457,11 +30457,11 @@ null
 
 **USB Port \#5** (menu USB Configuration), ` Setup+0x1AC `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30487,11 +30487,11 @@ null
 
 **USB Port \#6** (menu USB Configuration), ` Setup+0x1AD `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30517,11 +30517,11 @@ null
 
 **USB Port \#7** (menu USB Configuration), ` Setup+0x1AE `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30547,11 +30547,11 @@ null
 
 **USB Port \#8** (menu USB Configuration), ` Setup+0x1AF `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30577,11 +30577,11 @@ null
 
 **USB Port \#9** (menu USB Configuration), ` Setup+0x1B0 `, 1 B\.
 
-Napoveda BIOSu: Disable USB port\.
+BIOS help: Disable USB port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30607,16 +30607,16 @@ null
 
 **USB Ports Per-Port Disable Control** (menu USB Configuration), ` Setup+0x1A5 `, 1 B\.
 
-Povoli vypinani jednotlivych portu USB 0-13 zvlast\. (manual str\. 46)
+Allows turning off individual USB ports 0-13 separately\. (manual p\. 46)
 
-Napoveda BIOSu: Control each of the USB ports (0~13) disabling\.
+BIOS help: Control each of the USB ports (0~13) disabling\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30639,16 +30639,16 @@ null
 
 **USB Precondition** (menu USB Configuration), ` Setup+0x1A0 `, 1 B\.
 
-Pripravi radic a porty USB predem pro rychlejsi vyctu zarizeni\. (manual str\. 46)
+Prepares the USB controller and ports in advance for faster device enumeration\. (manual p\. 46)
 
-Napoveda BIOSu: Precondition work on USB host controller and root ports for faster enumeration\.
+BIOS help: Precondition work on USB host controller and root ports for faster enumeration\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30671,11 +30671,11 @@ null
 
 **USB Support** (menu Boot), ` Setup+0x01C `, 1 B\.
 
-Napoveda BIOSu: If Disabled, all USB devices will NOT be available until after OS boot\. If Partial Initial, USB Mass Storage and specific USB port/device will NOT be available before OS boot\. If Enabled, all USB devices will be available in OS and Post\.
+BIOS help: If Disabled, all USB devices will NOT be available until after OS boot\. If Partial Initial, USB Mass Storage and specific USB port/device will NOT be available before OS boot\. If Enabled, all USB devices will be available in OS and Post\.
 
-Tovarni hodnota: ` "Partial Initial" `\.
+Factory value: ` "Partial Initial" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Full Initial" ` = 1
@@ -30702,11 +30702,11 @@ null
 
 **USB Support** (menu USB Configuration), ` UsbSupport+0x000 `, 1 B\.
 
-Napoveda BIOSu: USB Support Parameters
+BIOS help: USB Support Parameters
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30732,13 +30732,13 @@ null
 
 **USB transfer time-out** (menu USB Configuration), ` UsbSupport+0x009 `, 1 B\.
 
-Limit pro prenosy control, bulk a interrupt\. (manual str\. 35)
+Limit for control, bulk and interrupt transfers\. (manual p\. 35)
 
-Napoveda BIOSu: The time-out value for Control, Bulk, and Interrupt transfers\.
+BIOS help: The time-out value for Control, Bulk, and Interrupt transfers\.
 
-Tovarni hodnota: ` "20 sec" `\.
+Factory value: ` "20 sec" `\.
 
-Hodnoty:
+Values:
 
  - ` "1 sec" ` = 1
  - ` "5 sec" ` = 5
@@ -30766,16 +30766,16 @@ null
 
 **USB Wake From S4 Support** (menu PCH-IO Configuration), ` Setup+0x2A1 `, 1 B\.
 
-USB smi probudit stroj z hibernace S4\. (manual str\. 44)
+USB may wake the machine from hibernation S4\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable USB to wake the system from S4\.
+BIOS help: Enable or disable USB to wake the system from S4\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30798,16 +30798,16 @@ null
 
 **USB3\.0 Support** (menu USB Configuration), ` UsbSupport+0x01A `, 1 B\.
 
-Podpora USB 3\.0 (xHCI) v BIOSu\. (manual str\. 35)
+USB 3\.0 (xHCI) support in the BIOS\. (manual p\. 35)
 
-Napoveda BIOSu: Enable/Disable USB3\.0 (XHCI) Controller support\.
+BIOS help: Enable/Disable USB3\.0 (XHCI) Controller support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -30830,11 +30830,11 @@ null
 
 **USB30 Port \#0** (menu USB Configuration), ` Setup+0x1B5 `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30860,11 +30860,11 @@ null
 
 **USB30 Port \#1** (menu USB Configuration), ` Setup+0x1B6 `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30890,11 +30890,11 @@ null
 
 **USB30 Port \#2** (menu USB Configuration), ` Setup+0x1B7 `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30920,11 +30920,11 @@ null
 
 **USB30 Port \#3** (menu USB Configuration), ` Setup+0x1B8 `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30950,11 +30950,11 @@ null
 
 **USB30 Port \#4** (menu USB Configuration), ` Setup+0x1B9 `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -30980,11 +30980,11 @@ null
 
 **USB30 Port \#5** (menu USB Configuration), ` Setup+0x1BA `, 1 B\.
 
-Napoveda BIOSu: Disable USB30 port\.
+BIOS help: Disable USB30 port\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31010,11 +31010,11 @@ null
 
 **Use Watchdog Timer for ICC** (menu Enabled), ` Setup+0x493 `, 1 B\.
 
-Napoveda BIOSu: Enable Watchdog Timer operation for ICC\. If enabled, Watchdog Timer will be started after ICC-related changes\. This timer detects platform instability caused by wrong clock settings\.
+BIOS help: Enable Watchdog Timer operation for ICC\. If enabled, Watchdog Timer will be started after ICC-related changes\. This timer detects platform instability caused by wrong clock settings\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31040,11 +31040,11 @@ null
 
 **User Power Weights Enable** (menu Dram Power Meter), ` Setup+0x357 `, 1 B\.
 
-Napoveda BIOSu: Enable: User provided power weights, scalue factor, and channel power floor values are used\. Disable: BIOS sets power weights, scalue factor, and channel power floor values based on DIMMs present in system\.
+BIOS help: Enable: User provided power weights, scalue factor, and channel power floor values are used\. Disable: BIOS sets power weights, scalue factor, and channel power floor values based on DIMMs present in system\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31070,16 +31070,16 @@ null
 
 **VGA Palette Snoop** (menu PCI Subsystem Settings), ` Setup+0x002 `, 1 B\.
 
-Zda maji dalsi karty sledovat zapisy do palety VGA (jen pro stare zachytne karty)\. (manual str\. 25)
+Whether other cards should watch writes to the VGA palette (only for old capture cards)\. (manual p\. 25)
 
-Napoveda BIOSu: Enables or Disables VGA Palette Registers Snooping\.
+BIOS help: Enables or Disables VGA Palette Registers Snooping\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31102,11 +31102,11 @@ null
 
 **VGA Support** (menu Boot), ` Setup+0x01B `, 1 B\.
 
-Napoveda BIOSu: If Auto, only install Legacy OpRom with Legacy OS and logo would NOT be shown during post\. Efi driver will still be installed with EFI OS\.
+BIOS help: If Auto, only install Legacy OpRom with Legacy OS and logo would NOT be shown during post\. Efi driver will still be installed with EFI OS\.
 
-Tovarni hodnota: ` "EFI Driver" `\.
+Factory value: ` "EFI Driver" `\.
 
-Hodnoty:
+Values:
 
  - ` "Auto" ` = 0
  - ` "EFI Driver" ` = 1
@@ -31132,11 +31132,11 @@ null
 
 **Virtual Temperature Sensor (VTS)** (menu Memory Thermal Configuration), ` Setup+0x34A `, 1 B\.
 
-Napoveda BIOSu: Enable or disable Virtual Temperature Sensor (VTS)\.
+BIOS help: Enable or disable Virtual Temperature Sensor (VTS)\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31162,9 +31162,9 @@ null
 
 **Voltage Margin Steps** (menu NB PCIe Configuration), ` Setup+0x2CD `, 1 B\.
 
-Napoveda BIOSu: Number of margin steps \[1…255] during Preset Search\.
+BIOS help: Number of margin steps \[1…255] during Preset Search\.
 
-Tovarni hodnota: ` 2 `\.
+Factory value: ` 2 `\.
 
 
 
@@ -31187,9 +31187,9 @@ null
 
 **Voltage Start Margin** (menu NB PCIe Configuration), ` Setup+0x2CE `, 1 B\.
 
-Napoveda BIOSu: The starting value \[4…255] for the backward margin search\.
+BIOS help: The starting value \[4…255] for the backward margin search\.
 
-Tovarni hodnota: ` 20 `\.
+Factory value: ` 20 `\.
 
 
 
@@ -31212,9 +31212,9 @@ null
 
 **VR Current value** (menu CPU Configuration), ` Setup+0x042 `, 2 B\.
 
-Napoveda BIOSu: Voltage Regulator Current Limit\.0 means AUTO\.
+BIOS help: Voltage Regulator Current Limit\.0 means AUTO\.
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -31237,11 +31237,11 @@ null
 
 **VR Current value lock** (menu CPU Configuration), ` Setup+0x041 `, 1 B\.
 
-Napoveda BIOSu: Locks VR Current value from further writes until a reset\.
+BIOS help: Locks VR Current value from further writes until a reset\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31267,11 +31267,11 @@ null
 
 **VR Device** (menu DPTF Configuration), ` Setup+0x44D `, 1 B\.
 
-Napoveda BIOSu: Enable/Disabl VR Thermal Device\.
+BIOS help: Enable/Disabl VR Thermal Device\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -31297,9 +31297,9 @@ null
 
 **VR Ramp up delay** (menu Platform Misc Configuration), ` Setup+0x403 `, 2 B\.
 
-Napoveda BIOSu: Delay between subsequent VR ramp ups if they are all Turn ON at the same time
+BIOS help: Delay between subsequent VR ramp ups if they are all Turn ON at the same time
 
-Tovarni hodnota: ` 16 `\.
+Factory value: ` 16 `\.
 
 
 
@@ -31322,9 +31322,9 @@ null
 
 **VR Staggering delay** (menu Platform Misc Configuration), ` Setup+0x401 `, 2 B\.
 
-Napoveda BIOSu: Delay between subsequent VR power on to avoid current spike
+BIOS help: Delay between subsequent VR power on to avoid current spike
 
-Tovarni hodnota: ` 10 `\.
+Factory value: ` 10 `\.
 
 
 
@@ -31347,16 +31347,16 @@ null
 
 **VT-d** (menu System Agent (SA) Configuration), ` Setup+0x313 `, 1 B\.
 
-Intel VT-d (IOMMU) pro predavani zarizeni virtualnim strojum a DMA ochranu\. (manual str\. 40)
+Intel VT-d (IOMMU) for passing devices to virtual machines and DMA protection\. (manual p\. 40)
 
-Napoveda BIOSu: Check to enable VT-d function on MCH\.
+BIOS help: Check to enable VT-d function on MCH\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31377,11 +31377,11 @@ null
 
 
 
-**VT-UTF8 Combo Key Support** (menu bez titulku), ` Setup+0x47F `, 1 B\.
+**VT-UTF8 Combo Key Support** (menu without title), ` Setup+0x47F `, 1 B\.
 
-Napoveda BIOSu: Enable VT-UTF8 Combination Key Support for ANSI/VT100 terminals
+BIOS help: Enable VT-UTF8 Combination Key Support for ANSI/VT100 terminals
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -31404,9 +31404,9 @@ null
 
 **VT-UTF8 Combo Key Support** (menu COM0), ` Setup+0x47E `, 1 B\.
 
-Napoveda BIOSu: Enable VT-UTF8 Combination Key Support for ANSI/VT100 terminals
+BIOS help: Enable VT-UTF8 Combination Key Support for ANSI/VT100 terminals
 
-Tovarni hodnota: true\.
+Factory value: true\.
 
 
 
@@ -31429,11 +31429,11 @@ null
 
 **WA GPIO** (menu Platform Misc Configuration), ` Setup+0x41E `, 1 B\.
 
-Napoveda BIOSu: Steal RTD3 GPIO 77 from SDHC device and use for a PCIE slot\.
+BIOS help: Steal RTD3 GPIO 77 from SDHC device and use for a PCIE slot\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "SLOT 1" ` = 1
@@ -31460,16 +31460,16 @@ null
 
 **Wake on LAN** (menu PCH-IO Configuration), ` Setup+0x080 `, 1 B\.
 
-Probuzeni pres LAN1 ze spanku\. (manual str\. 44)
+Wake from sleep via LAN1\. (manual p\. 44)
 
-Napoveda BIOSu: Enable or disable integrated LAN to wake the system\. (The Wake On LAN cannot be disabled if ME is on at Sx state\.)
+BIOS help: Enable or disable integrated LAN to wake the system\. (The Wake On LAN cannot be disabled if ME is on at Sx state\.)
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31492,16 +31492,16 @@ null
 
 **Wake system with Dynamic Time** (menu S5 RTC Wake Settings), ` Setup+0x02D `, 1 B\.
 
-Probuzeni z S5 po uplynuti zadaneho poctu minut od vypnuti\.
+Wake from S5 after a given number of minutes since power-off\.
 
-Napoveda BIOSu: Enable or disable System wake on alarm event\. When enabled, System will wake on the current time + Increase minute(s)
+BIOS help: Enable or disable System wake on alarm event\. When enabled, System will wake on the current time + Increase minute(s)
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31524,16 +31524,16 @@ null
 
 **Wake system with Fixed Time** (menu S5 RTC Wake Settings), ` Setup+0x02C `, 1 B\.
 
-Probuzeni z vypnuteho stavu (S5) hodinami RTC v pevne zadany cas (den/hodina/minuta/sekunda)\. (manual str\. 29)
+Wake from the off state (S5) by the RTC at a fixed time (day/hour/minute/second)\. (manual p\. 29)
 
-Napoveda BIOSu: Enable or disable System wake on alarm event\. When enabled, System will wake on the hr::min::sec specified
+BIOS help: Enable or disable System wake on alarm event\. When enabled, System will wake on the hr::min::sec specified
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31556,9 +31556,9 @@ null
 
 **Wake up Day** (menu S5 RTC Wake Settings), ` Setup+0x02E `, 1 B\.
 
-Napoveda BIOSu: Select 0 for daily system wake up 1-31 for which day of the month that you would like the system to wake up
+BIOS help: Select 0 for daily system wake up 1-31 for which day of the month that you would like the system to wake up
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -31581,9 +31581,9 @@ null
 
 **Wake up hour** (menu S5 RTC Wake Settings), ` Setup+0x02F `, 1 B\.
 
-Napoveda BIOSu: select 0-23 For example enter 3 for 3am and 15 for 3pm
+BIOS help: select 0-23 For example enter 3 for 3am and 15 for 3pm
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -31606,9 +31606,9 @@ null
 
 **Wake up minute** (menu S5 RTC Wake Settings), ` Setup+0x030 `, 1 B\.
 
-Napoveda BIOSu: 0 - 59
+BIOS help: 0 - 59
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -31631,9 +31631,9 @@ null
 
 **Wake up minute increase** (menu S5 RTC Wake Settings), ` Setup+0x032 `, 1 B\.
 
-Napoveda BIOSu: 1 - 5
+BIOS help: 1 - 5
 
-Tovarni hodnota: ` 1 `\.
+Factory value: ` 1 `\.
 
 
 
@@ -31656,9 +31656,9 @@ null
 
 **Wake up second** (menu S5 RTC Wake Settings), ` Setup+0x031 `, 1 B\.
 
-Napoveda BIOSu: 0 - 59
+BIOS help: 0 - 59
 
-Tovarni hodnota: ` 0 `\.
+Factory value: ` 0 `\.
 
 
 
@@ -31681,9 +31681,9 @@ null
 
 **Warm Budget Ch0 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x36E `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31706,9 +31706,9 @@ null
 
 **Warm Budget Ch0 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x36F `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31731,9 +31731,9 @@ null
 
 **Warm Budget Ch1 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x370 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31756,9 +31756,9 @@ null
 
 **Warm Budget Ch1 Dimm1** (menu Memory Thermal Reporting), ` Setup+0x371 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31781,9 +31781,9 @@ null
 
 **Warm Threshold Ch0 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x366 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31806,9 +31806,9 @@ null
 
 **Warm Threshold Ch0 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x367 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31831,9 +31831,9 @@ null
 
 **Warm Threshold Ch1 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x368 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31856,9 +31856,9 @@ null
 
 **Warm Threshold Ch1 Dimm0** (menu Memory Thermal Reporting), ` Setup+0x369 `, 1 B\.
 
-Napoveda BIOSu: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
+BIOS help: Range\[0;255]=\[0;31\.875] in W, (255= 31\.875W= Def)
 
-Tovarni hodnota: ` 255 `\.
+Factory value: ` 255 `\.
 
 
 
@@ -31881,16 +31881,16 @@ null
 
 **WatchDog** (menu AMT Configuration), ` Setup+0x3E1 `, 1 B\.
 
-Watchdog AMT, ktery hlida start BIOSu a OS\. (manual str\. 34)
+AMT watchdog that monitors the start of the BIOS and the OS\. (manual p\. 34)
 
-Napoveda BIOSu: Enable/Disable WatchDog Timer\.
+BIOS help: Enable/Disable WatchDog Timer\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -31913,9 +31913,9 @@ null
 
 **Write Energy Ch0Dimm0** (menu Dram Power Meter), ` Setup+0x37F `, 1 B\.
 
-Napoveda BIOSu: Write Energy Contribution, range\[255;0]\.
+BIOS help: Write Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 221 `\.
+Factory value: ` 221 `\.
 
 
 
@@ -31938,9 +31938,9 @@ null
 
 **Write Energy Ch0Dimm1** (menu Dram Power Meter), ` Setup+0x37E `, 1 B\.
 
-Napoveda BIOSu: Write Energy Contribution, range\[255;0]\.
+BIOS help: Write Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 221 `\.
+Factory value: ` 221 `\.
 
 
 
@@ -31963,9 +31963,9 @@ null
 
 **Write Energy Ch1Dimm0** (menu Dram Power Meter), ` Setup+0x389 `, 1 B\.
 
-Napoveda BIOSu: Write Energy Contribution, range\[255;0]\.
+BIOS help: Write Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 221 `\.
+Factory value: ` 221 `\.
 
 
 
@@ -31988,9 +31988,9 @@ null
 
 **Write Energy Ch1Dimm1** (menu Dram Power Meter), ` Setup+0x388 `, 1 B\.
 
-Napoveda BIOSu: Write Energy Contribution, range\[255;0]\.
+BIOS help: Write Energy Contribution, range\[255;0]\.
 
-Tovarni hodnota: ` 221 `\.
+Factory value: ` 221 `\.
 
 
 
@@ -32013,16 +32013,16 @@ null
 
 **XHCI Hand-off** (menu USB Configuration), ` UsbSupport+0x01B `, 1 B\.
 
-BIOS preda radic xHCI OS i bez jeho zadosti (obezlicka pro OS bez podpory)\. (manual str\. 35)
+The BIOS hands the xHCI controller to the OS even without being asked (workaround for OSes without support)\. (manual p\. 35)
 
-Napoveda BIOSu: This is a workaround for OSes without XHCI hand-off support\. The XHCI ownership change should be claimed by XHCI driver\.
+BIOS help: This is a workaround for OSes without XHCI hand-off support\. The XHCI ownership change should be claimed by XHCI driver\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: vypnuto
- - ` "Enabled" ` = 1: zapnuto
+ - ` "Disabled" ` = 0: off
+ - ` "Enabled" ` = 1: on
 
 
 
@@ -32045,19 +32045,19 @@ null
 
 **XHCI Mode** (menu USB Configuration), ` Setup+0x1A1 `, 1 B\.
 
-Rezim radice USB 3\.0 (xHCI) a smerovani portu mezi EHCI a xHCI\. (manual str\. 46)
+Mode of the USB 3\.0 (xHCI) controller and routing of ports between EHCI and xHCI\. (manual p\. 46)
 
-Napoveda BIOSu: Mode of operation of xHCI controller\.
+BIOS help: Mode of operation of xHCI controller\.
 
-Tovarni hodnota: ` "Auto" `\.
+Factory value: ` "Auto" `\.
 
-Hodnoty:
+Values:
 
- - ` "Disabled" ` = 0: jen EHCI, USB 3\.0 nefunguje
- - ` "Enabled" ` = 1: vse pres xHCI od startu
- - ` "Auto" ` = 2: BIOS prepne porty na xHCI, kdyz o to OS pozada
- - ` "Smart Auto" ` = 3: dle predchoziho stavu OS
- - ` "Manual" ` = 4: rucni smerovani pinu
+ - ` "Disabled" ` = 0: EHCI only, USB 3\.0 does not work
+ - ` "Enabled" ` = 1: everything via xHCI from power-on
+ - ` "Auto" ` = 2: the BIOS switches the ports to xHCI when the OS asks
+ - ` "Smart Auto" ` = 3: per previous OS state
+ - ` "Manual" ` = 4: manual pin routing
 
 
 
@@ -32080,11 +32080,11 @@ null
 
 **XHCI Pre-Boot Driver** (menu USB Configuration), ` Setup+0x1BB `, 1 B\.
 
-Napoveda BIOSu: Enable or disable XHCI Pre-Boot Driver support\.
+BIOS help: Enable or disable XHCI Pre-Boot Driver support\.
 
-Tovarni hodnota: ` "Enabled" `\.
+Factory value: ` "Enabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -32110,11 +32110,11 @@ null
 
 **ZPODD** (menu Platform Misc Configuration), ` Setup+0x41B `, 1 B\.
 
-Napoveda BIOSu: Zero Power ODD option is applicable only for WhiteTipmountain1 with ZPODD Feature rework\.
+BIOS help: Zero Power ODD option is applicable only for WhiteTipmountain1 with ZPODD Feature rework\.
 
-Tovarni hodnota: ` "Disabled" `\.
+Factory value: ` "Disabled" `\.
 
-Hodnoty:
+Values:
 
  - ` "Disabled" ` = 0
  - ` "Enabled" ` = 1
@@ -32138,8 +32138,8 @@ null
 
 
 
-Verze firmwaru (adresar v bios/versions)\. Offsety voleb plati jen pro ni;
-` ark-bios ` na jinem firmwaru nic nezapise\.
+Firmware version (directory in bios/versions)\. Option offsets are valid only
+for it; ` ark-bios ` writes nothing on other firmware\.
 
 
 

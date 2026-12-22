@@ -310,11 +310,11 @@
  "manual": {
   "title": "ARK-1550 User Manual (Embedded IPC)",
   "url": "https://advdownload.advantech.com/productfile/Downloadfile4/1-1CBEQUH/ARK-1550_User%20Manual(EN)_ed.2.PDF",
-  "edition": "2. vydani (2017); kapitola 3 BIOS settings, str. 21-51"
+  "edition": "2nd edition (2017); chapter 3 BIOS settings, pp. 21-51"
  },
  "bios_download": {
   "url": null,
   "version": "V1.10",
-  "note": "Advantech na webu podpory pro ARK-1550 verejne nabizi jen manualy a ovladace, BIOS ke stazeni ne. Existenci novejsi verze V1.17 (ARK-1550-S9A1E) doklada jen BIOS menu prilozene na foru Intel Community; soubor ROM k dispozici neni."
+  "note": "On its ARK-1550 support page Advantech publicly offers only manuals and drivers, no BIOS download. A newer version V1.17 (ARK-1550-S9A1E) is evidenced only by a BIOS menu attached on the Intel Community forum; the ROM file is not available."
  }
 }

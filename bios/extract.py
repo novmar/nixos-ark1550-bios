@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Vytahne z dumpu flash data jedne verze BIOSu pro ostatni skripty a NixOS modul.
+"""Extract the data of one BIOS version from a flash dump for the other scripts and the NixOS module.
 
   nix develop -c bios/extract.py <full.bin> <id> [--board MIO-5271]
 
-Zapise bios/versions/<id>/options.json (vsechny volby setupu: menu, napoveda,
-promenna+offset, povolene hodnoty, tovarni hodnota) a info.json (co se z firmwaru
-da zjistit: verze, datum, regiony flash, NVRAM, otisk kodu BIOSu pro rozpoznani).
-Do gitu jdou jen tyhle dva JSONy; IFR ani StdDefaults z firmwaru ne.
+Writes bios/versions/<id>/options.json (all setup options: menu, help,
+variable+offset, allowed values, factory value) and info.json (what can be
+learned from the firmware: version, date, flash regions, NVRAM, fingerprint of
+the BIOS code used for identification). Only these two JSON files go into git;
+neither the IFR nor StdDefaults from the firmware do.
 
-Setup modul (FFS 899407D7-...) projde IFRExtractor-rs, tovarni hodnoty jsou
-ze StdDefaults (FFS 9221315B-..., to same, co nahraje clear CMOS). Volitelny
-versions/<id>/manual.json (popisy z manualu vlastnimi slovy) se jen zkontroluje,
-ke kterym volbam patri; spojuje ho az NixOS modul.
+The Setup module (FFS 899407D7-...) goes through IFRExtractor-rs, factory values
+come from StdDefaults (FFS 9221315B-..., the same that clear CMOS loads). The
+optional versions/<id>/manual.json (descriptions in our own words based on the
+manual) is only checked for which options it belongs to; the NixOS module joins it.
 """
 import glob, hashlib, json, os, re, struct, subprocess, sys, tempfile, uuid
 
@@ -22,13 +23,13 @@ import biosdump as bd
 
 SETUP_FFS = "899407d7-99fe-43d8-9a21-79ec328cac21"
 STD_DEFAULTS_FFS = "9221315b-30bb-46b5-813e-1b1bf4712bd3"
-NVAR_STORE_FFS = "cef5b9a3-476d-497f-9fdc-e98143e0422c"   # prvni soubor v NVRAM FV
+NVAR_STORE_FFS = "cef5b9a3-476d-497f-9fdc-e98143e0422c"   # first file in the NVRAM FV
 IFD_SIG = 0x0FF0A55A
 IFD_REGIONS = ["descriptor", "bios", "me", "gbe", "platform-data"]
 
 
 def files(d):
-    """Yield (offset FV, guid FFS souboru, UI jmeno, [sekce]) pro vsechny FFS v obrazu, i vnorene."""
+    """Yield (FV offset, FFS file guid, UI name, [sections]) for all FFS in the image, nested too."""
     def walk(o):
         yield o
         for c in getattr(o, "objects", None) or []:
@@ -48,14 +49,14 @@ def files(d):
 
 
 def run_ifrextractor(section_data):
-    """IFR text vsech formularu (jako jeden soubor), verze IFRExtractoru."""
+    """IFR text of all forms (as one file), IFRExtractor version."""
     with tempfile.TemporaryDirectory() as t:
         p = os.path.join(t, "setup.bin")
         open(p, "wb").write(section_data)
-        # "No IFR data found" konci nenulovym kodem; vysledek pozname podle souboru
+        # "No IFR data found" exits non-zero; the result is judged by the output files
         subprocess.run(["ifrextractor", p], cwd=t, stdout=subprocess.DEVNULL)
         outs = glob.glob(p + ".*.uefi.ifr.txt")
-        # setup.bin.<formular>.<retezce>.en-US.uefi.ifr.txt, poradi podle cisla formulare
+        # setup.bin.<form>.<strings>.en-US.uefi.ifr.txt, ordered by form number
         outs.sort(key=lambda f: int(f[len(p) + 1:].split(".")[0]))
         text = "".join(open(f, encoding="utf-8", errors="replace").read() for f in outs)
     m = re.match(r"Program version: ([^,]+)", text)
@@ -94,7 +95,7 @@ def questions(ifr_lines):
             continue
         m = re.match(r'OneOfOption Option: "([^"]*)" Value: (\d+)(.*)', s)
         if m and q:
-            # U Numeric vypisuje IFRExtractor vychozi hodnotu jako OneOfOption - neni to volba.
+            # For Numeric, IFRExtractor prints the default value as a OneOfOption - not a choice.
             if q["kind"] != "Numeric":
                 q["opts"][int(m[2])] = m[1].strip()
             if "Default" in m[3] and q["default"] is None:
@@ -108,7 +109,7 @@ def slug(s):
 
 
 def assign_keys(qs):
-    """Klic NixOS volby: slug promptu; pri kolizi + slug menu; kdyz ani to nestaci, + offset."""
+    """NixOS option key: slug of the prompt; on collision + slug of the menu; if still not unique, + offset."""
     def at(q):
         return ("" if q["var"] == "Setup" else slug(q["var"]) + "-") + f"0x{q['off']:03x}"
     groups = {}
@@ -125,11 +126,11 @@ def assign_keys(qs):
             for q in sg:
                 q["key"] = k if k and len(sg) == 1 else f"{base}-{at(q)}"
     keys = [q["key"] for q in qs]
-    assert len(set(keys)) == len(keys), "duplicitni klice"
+    assert len(set(keys)) == len(keys), "duplicate keys"
 
 
 def std_defaults(sections):
-    """{(jmeno, guid): bytes} ze StdDefaults: NVAR "StdDefaults", v jeho datech dalsi NVAR + GUID store."""
+    """{(name, guid): bytes} from StdDefaults: NVAR "StdDefaults" holding more NVARs + a GUID store."""
     for s in sections:
         if s.type != 0x19:
             continue
@@ -137,11 +138,11 @@ def std_defaults(sections):
         for (name, _), (_, a, z) in outer.items():
             if name == "StdDefaults":
                 return bd.nvars(s.data, a, z - a)
-    sys.exit("StdDefaults bez NVAR StdDefaults")
+    sys.exit("StdDefaults without NVAR StdDefaults")
 
 
 def smbios_type0(blobs):
-    """Vychozi SMBIOS typ 0 (vendor, verze, datum) zabudovany ve firmwaru."""
+    """Default SMBIOS type 0 (vendor, version, date) built into the firmware."""
     for b in blobs:
         for m in re.finditer(rb"\x00([\x12-\x20])..\x01\x02..\x03", b, re.S):
             st = b[m.start() + m[1][0]:].split(b"\0")[:3]
@@ -151,7 +152,7 @@ def smbios_type0(blobs):
 
 
 def amifid(blobs):
-    """AMI $FID (FW_VERSION): BIOS tag, GUID, verze jadra a projektu, cas sestaveni, OEM id."""
+    """AMI $FID (FW_VERSION): BIOS tag, GUID, core and project version, build time, OEM id."""
     for b in blobs:
         i = b.find(b"$FID")
         if i < 0 or b[i + 4] != 4:
@@ -173,7 +174,7 @@ def amifid(blobs):
 
 
 def sign_on(blobs):
-    """Text, ktery BIOS vypisuje pri startu ($SGN$; bez formatovacich retezcu)."""
+    """Text the BIOS prints at startup ($SGN$; without format strings)."""
     for b in blobs:
         for m in re.finditer(rb"\$SGN\$", b):
             st = [x.decode("ascii", "replace").strip("* ") for x in b[m.end() + 3:m.end() + 400].split(b"\0")[:2]]
@@ -197,7 +198,7 @@ def flash_regions(d):
 
 
 def nvram_stores(d):
-    """[(offset, delka)] FV, jejichz prvni soubor je NVAR store."""
+    """[(offset, length)] of FVs whose first file is an NVAR store."""
     out = []
     for m in re.finditer(b"_FVH", d):
         b = m.start() - 40
@@ -226,9 +227,9 @@ def main():
     setup = [secs for _, g, _, secs in ffs if g == SETUP_FFS]
     std = [secs for _, g, _, secs in ffs if g == STD_DEFAULTS_FFS]
     if not setup or not std:
-        sys.exit(f"v dumpu chybi Setup modul ({SETUP_FFS}) nebo StdDefaults ({STD_DEFAULTS_FFS})")
+        sys.exit(f"the dump lacks the Setup module ({SETUP_FFS}) or StdDefaults ({STD_DEFAULTS_FFS})")
 
-    # IFR je v jedne ze sekci Setup modulu (u Aptio 4 freeform 0x18 s HII balicky).
+    # The IFR is in one of the Setup module sections (on Aptio 4 freeform 0x18 with HII packages).
     ifr = ifr_ver = ifr_src = None
     for s in setup[0]:
         if s.type in (0x10, 0x18, 0x19):
@@ -237,11 +238,11 @@ def main():
                 ifr, ifr_ver, ifr_src = text, ver, s.data
                 break
     if not ifr:
-        sys.exit("IFRExtractor v Setup modulu nic nenasel")
+        sys.exit("IFRExtractor found nothing in the Setup module")
 
     defaults = std_defaults(std[0])
-    # Deduplikace: kazda volba je v IFR vickrat (skryty souhrnny formular bez titulku
-    # + skutecne menu); poradi podle prvniho vyskytu, menu z prvniho vyskytu s titulkem.
+    # Deduplication: each option appears in the IFR several times (hidden summary form
+    # without a title + the real menu); order by first occurrence, menu from the first titled one.
     qs = {}
     for q in questions(ifr.splitlines()):
         k = (q["prompt"], q["var"], q["off"])
@@ -249,7 +250,7 @@ def main():
             qs[k] = q if k not in qs else {**qs[k], "form": q["form"]}
     opts = []
     for q in qs.values():
-        # Tovarni hodnota: StdDefaults (co nahraje clear CMOS), jen pro Setup; jinak IFR default.
+        # Factory value: StdDefaults (what clear CMOS loads), only for Setup; otherwise the IFR default.
         std_var = defaults.get(("Setup", q["guid"])) if q["var"] == "Setup" else None
         default = int.from_bytes(std_var[q["off"]:q["off"] + q["size"]], "little") \
             if std_var and q["off"] + q["size"] <= len(std_var) else q["default"]
@@ -262,11 +263,11 @@ def main():
     variables = sorted({(m[3], m[1], int(m[2], 16)) for m in re.finditer(
         r'VarStore(?:Efi)? Guid: ([0-9A-F-]+), VarStoreId: 0x[0-9A-F]+.*?Size: (0x[0-9A-F]+).*Name: "([^"]*)"', ifr)})
 
-    # Otisk pro rozpoznani verze: kod BIOSu od prvniho FV za NVRAM do konce flash.
-    # NVRAM (A/B + prazdny blok za nimi) se meni pri kazdem ulozeni nastaveni.
+    # Fingerprint for identifying the version: BIOS code from the first FV after NVRAM to
+    # the end of flash. NVRAM (A/B + the empty block after them) changes on every settings save.
     stores = nvram_stores(d)
     if not stores:
-        sys.exit("v dumpu neni NVAR store")
+        sys.exit("no NVAR store in the dump")
     code_start = min(o for o, *_ in ffs if o > stores[0][0] and o not in {b for b, _ in stores})
     info = dict(
         id=vid,
@@ -297,9 +298,9 @@ def main():
         for e in man.get("options", []):
             counts[e["prompt"]] = counts.get(e["prompt"], 0) + 1
         for e in man.get("options", []):
-            # stejne pravidlo jako NixOS modul: (menu, prompt), jinak prompt, je-li v manual.json jednou
+            # same rule as the NixOS module: (menu, prompt), else prompt if it occurs once in manual.json
             if (e["menu"], e["prompt"]) not in by_mp and not (e["prompt"] in prompts and counts[e["prompt"]] == 1):
-                print(f"manual.json: '{e['menu']}' / '{e['prompt']}' nepatri k zadne volbe", file=sys.stderr)
+                print(f"manual.json: '{e['menu']}' / '{e['prompt']}' matches no option", file=sys.stderr)
 
     os.makedirs(outdir, exist_ok=True)
     for name, obj in (("options.json", opts), ("info.json", info)):
@@ -307,7 +308,7 @@ def main():
             json.dump(obj, f, ensure_ascii=False, indent=1)
             f.write("\n")
     nomenu = sum(not o["menu"] for o in opts)
-    print(f"{outdir}: {len(opts)} voleb ({nomenu} bez menu), kod BIOSu {info['fw_code']['start']}-konec "
+    print(f"{outdir}: {len(opts)} options ({nomenu} without menu), BIOS code {info['fw_code']['start']}-end "
           f"sha256 {info['fw_code']['sha256'][:12]}...", file=sys.stderr)
 
 

@@ -1,8 +1,9 @@
-# NixOS modul: nastaveni BIOSu ARK-1550 jako NixOS volby.
+# NixOS module: ARK-1550 BIOS settings as NixOS options.
 #
-# Volby se generuji pri evaluaci z bios/versions/<verze>/options.json (vytazene
-# bios/extract.py z firmwaru), popisy vlastnimi slovy z manual.json. Vysledek je
-# /etc/ark-bios/nastaveni, ktery `ark-bios obnov` zapise do flash.
+# Options are generated at evaluation time from bios/versions/<version>/options.json
+# (extracted from the firmware by bios/extract.py), descriptions in our own words come
+# from manual.json. The result is /etc/ark-bios/settings, which `ark-bios apply`
+# writes to the flash.
 { config, lib, pkgs, ... }:
 let
   inherit (lib) mkOption types;
@@ -14,13 +15,13 @@ let
   options = lib.importJSON (dir + "/options.json");
   manual = if builtins.pathExists (dir + "/manual.json") then lib.importJSON (dir + "/manual.json") else { options = [ ]; };
 
-  # Popis z manualu: podle (menu, prompt), jinak podle promptu, je-li v manual.json jen jednou.
+  # Manual description: by (menu, prompt), else by prompt if it occurs only once in manual.json.
   byMenuPrompt = lib.listToAttrs (map (e: lib.nameValuePair "${e.menu}\n${e.prompt}" e) manual.options);
   byPrompt = lib.mapAttrs (_: builtins.head)
     (lib.filterAttrs (_: es: builtins.length es == 1) (lib.groupBy (e: e.prompt) manual.options));
   manualFor = q: byMenuPrompt."${q.menu}\n${q.prompt}" or byPrompt.${q.prompt} or null;
 
-  # OneOf bez hodnot (Boot Option #%d, System Language...) plni BIOS za behu, nastavit nejdou.
+  # OneOf without values (Boot Option #%d, System Language...) is filled by the BIOS at runtime, cannot be set.
   settable = q: !(q.kind == "OneOf" && q.opts == { });
   qs = builtins.filter settable options;
 
@@ -37,7 +38,7 @@ let
     else if builtins.isString v then (lib.findFirst (x: x.label == v) null (values q)).value
     else v;
   show = q: v:
-    if v == null then "neuvedena"
+    if v == null then "not given"
     else if q.kind == "CheckBox" then lib.boolToString (v != 0)
     else if q.kind == "OneOf" && byLabel q && q.opts ? ${toString v} then ''`"${q.opts.${toString v}}"`''
     else "`${toString v}`";
@@ -47,18 +48,18 @@ let
   describe = q:
     let m = manualFor q; in
     lib.concatStringsSep "\n\n" (lib.filter (s: s != "") [
-      "**${md q.prompt}** (menu ${if q.menu == "" then "bez titulku" else md q.menu}), `${loc q}`, ${toString q.size} B."
+      "**${md q.prompt}** (menu ${if q.menu == "" then "without title" else md q.menu}), `${loc q}`, ${toString q.size} B."
       (lib.optionalString (m != null)
-        (m.description + lib.optionalString (m.page or null != null) " (manual str. ${toString m.page})"))
-      (lib.optionalString (q.help != "") "Napoveda BIOSu: ${md q.help}")
-      "Tovarni hodnota: ${show q q.default}."
-      (lib.optionalString (q.kind == "OneOf") ("Hodnoty:\n" + lib.concatMapStrings (x:
+        (m.description + lib.optionalString (m.page or null != null) " (manual p. ${toString m.page})"))
+      (lib.optionalString (q.help != "") "BIOS help: ${md q.help}")
+      "Factory value: ${show q q.default}."
+      (lib.optionalString (q.kind == "OneOf") ("Values:\n" + lib.concatMapStrings (x:
         "\n- ${if byLabel q then ''`"${x.label}"`'' else "`${toString x.value}` (${md x.label})"} = ${toString x.value}"
         + lib.optionalString (m != null && m.values ? ${x.label}) ": ${m.values.${x.label}}") (values q)))
     ]);
 
-  # Zapisy pro biosset.py, poradi jako v setupu; note jde jako komentar do souboru.
-  entries = lib.optional cfg.clearPassword { line = "Password=clear"; note = "heslo spravce i uzivatele pryc"; }
+  # Writes for biosset.py, in setup order; note goes into the file as a comment.
+  entries = lib.optional cfg.clearPassword { line = "Password=clear"; note = "administrator and user password removed"; }
     ++ lib.concatMap (q: let v = cfg.settings.${q.key}; i = toInt q v; in
       lib.optional (v != null) {
         line = "${loc q}=${toString i}";
@@ -67,21 +68,21 @@ let
 in
 {
   options.ark1550.bios = {
-    enable = lib.mkEnableOption "ark-bios a /etc/ark-bios/nastaveni (zaloha a nastaveni BIOSu ARK-1550)";
+    enable = lib.mkEnableOption "ark-bios and /etc/ark-bios/settings (backup and setting of the ARK-1550 BIOS)";
 
     version = mkOption {
       type = types.enum versions;
       default = "mio5271-v110";
       description = ''
-        Verze firmwaru (adresar v bios/versions). Offsety voleb plati jen pro ni;
-        `ark-bios` na jinem firmwaru nic nezapise.
+        Firmware version (directory in bios/versions). Option offsets are valid only
+        for it; `ark-bios` writes nothing on other firmware.
       '';
     };
 
     clearPassword = mkOption {
       type = types.bool;
       default = false;
-      description = "Smazat heslo spravce i uzivatele (promenna AMITSESetup).";
+      description = "Remove the administrator and user password (variable AMITSESetup).";
     };
 
     settings = mkOption {
@@ -94,15 +95,15 @@ in
       };
       default = { };
       description = ''
-        Volby setupu BIOSu. Klic je slug promptu, pri kolizi doplneny o menu,
-        pripadne o offset. `null` = hodnotu v BIOSu nemenit.
+        BIOS setup options. The key is the slug of the prompt, on collision extended
+        by the menu, or by the offset. `null` = leave the value in the BIOS unchanged.
       '';
     };
 
     lines = mkOption {
       type = types.listOf types.str;
       readOnly = true;
-      description = "Vysledne zapisy pro biosset.py (`Setup+0x19E=1`, `Password=clear`).";
+      description = "Resulting writes for biosset.py (`Setup+0x19E=1`, `Password=clear`).";
     };
   };
 
@@ -110,8 +111,8 @@ in
     ark1550.bios.lines = map (e: e.line) entries;
     environment = lib.mkIf cfg.enable {
       systemPackages = [ (pkgs.callPackage ./package.nix { }) ];
-      etc."ark-bios/nastaveni".text = ''
-        # Generovano NixOS modulem ark1550.bios, cte `ark-bios obnov`.
+      etc."ark-bios/settings".text = ''
+        # Generated by the NixOS module ark1550.bios, read by `ark-bios apply`.
         Version=${cfg.version}
       '' + lib.concatMapStrings (e: "${e.line}  # ${e.note}\n") entries;
     };

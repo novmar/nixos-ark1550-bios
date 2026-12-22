@@ -1,8 +1,8 @@
-# NixOS ISO s ark-bios a standardnim nastavenim BIOSu flotily.
+# NixOS ISO with ark-bios and the fleet's standard BIOS settings.
 { lib, pkgs, modulesPath, ... }:
 let
-  # Pristup do ISO (SSH klice, heslo roota) z local.nix, ktery NENI v gitu.
-  # Flake ho uvidi jen pri sestaveni pres path: (scripts/build-iso.sh).
+  # Access to the ISO (SSH keys, root password) from local.nix, which is NOT in git.
+  # The flake sees it only when built via path: (scripts/build-iso.sh).
   local =
     if builtins.pathExists ./local.nix then import ./local.nix
     else { rootAuthorizedKeys = [ ]; rootPassword = null; };
@@ -10,7 +10,7 @@ in
 {
   imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
 
-  # Standardni nastaveni flotily. Poradi bootu se nemeni - zalezi na disku kusu.
+  # Fleet standard. The boot order is not changed - it depends on the unit's disk.
   ark1550.bios = {
     enable = true;
     clearPassword = true;
@@ -20,13 +20,13 @@ in
       lan2-pxe-rom = "Enabled";
       wake-on-lan = "Enabled";
       pcie-wake-from-s5 = "Enabled";
-      # Bez Hot Plug BIOS vypne cely SATA radic, kdyz pri startu na portu nenajde disk.
-      hot-plug-0x1e1 = "Enabled"; # port 0, 2.5" sachta
+      # Without Hot Plug the BIOS disables the whole SATA controller when it finds no disk on a port at boot.
+      hot-plug-0x1e1 = "Enabled"; # port 0, 2.5" bay
       hot-plug-0x1e2 = "Enabled";
       hot-plug-0x1e3 = "Enabled";
       hot-plug-0x1e4 = "Enabled";
       boot-option-filter = "UEFI and Legacy";
-      console-redirection-0x47a = true; # COM0 v setupu = fyzicky COM1
+      console-redirection-0x47a = true; # COM0 in setup = physical COM1
       terminal-type-com0 = "VT-UTF8";
       setup-prompt-timeout = 3;
       ec-watch-dog-function = "Disable";
@@ -40,9 +40,9 @@ in
 
   environment.systemPackages = with pkgs; [ flashrom python3 dmidecode pciutils smartmontools ethtool efibootmgr ];
 
-  # lpc_ich/iTCO_wdt drzi oblast, pres kterou flashrom cte SPI flash.
+  # lpc_ich/iTCO_wdt hold the region flashrom reads the SPI flash through.
   boot.blacklistedKernelModules = [ "lpc_ich" "iTCO_wdt" ];
-  # Konzole i na COM1 (BIOS ma po ark-bios Console Redirection 115200).
+  # Console on COM1 too (after ark-bios the BIOS has Console Redirection at 115200).
   boot.kernelParams = [ "console=tty0" "console=ttyS0,115200" ];
 
   users.users.root.openssh.authorizedKeys.keys = local.rootAuthorizedKeys;
@@ -53,8 +53,8 @@ in
 
   services.getty.helpLine = lib.mkForce ''
 
-        ARK-1550 BIOS:  ark-bios stav      co by se zmenilo (nic nezapise)
-                        ark-bios obnov     zapise /etc/ark-bios/nastaveni + smaze heslo
-        Zalohy: /root/ark-bios (a na Ventoy flashce ark-bios/, kdyz z ni bootuje)
+        ARK-1550 BIOS:  ark-bios status    what would change (writes nothing)
+                        ark-bios apply     writes /etc/ark-bios/settings + removes the password
+        Backups: /root/ark-bios (and ark-bios/ on a Ventoy stick when booted from one)
   '';
 }

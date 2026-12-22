@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Vypis nastaveni AMI Aptio 4 BIOSu (ARK-1550 / MIO-5271) z dumpu flash.
+"""List the settings of an AMI Aptio 4 BIOS (ARK-1550 / MIO-5271) from a flash dump.
 
-  biosdump.py <full.bin>             > nastaveni.txt
-  biosdump.py <full.bin> --tabulka   > tabulka.tsv
+  biosdump.py <full.bin>           > settings.txt
+  biosdump.py <full.bin> --table   > table.tsv
 
-Verzi firmwaru pozna podle otisku kodu BIOSu (versions/*/info.json vedle
-skriptu) a volby i tovarni hodnoty bere z jejiho options.json (vytazene
-extract.py z IFR Setup modulu a StdDefaults). Neznamy firmware odmitne.
-Hodnoty se ctou z aktivniho NVAR store (FFSv2 FV 8C8CE578-... s NVAR); bere se
-posledni platny zaznam v retezci aktualizaci. Diff dvou vypisu = co se v BIOSu zmenilo.
+Identifies the firmware version by the fingerprint of the BIOS code
+(versions/*/info.json next to the script) and takes the options and factory
+values from its options.json (extracted by extract.py from the IFR of the Setup
+module and StdDefaults). Refuses unknown firmware.
+Values are read from the active NVAR store (FFSv2 FV 8C8CE578-... with NVAR); the
+last valid entry in the update chain wins. Diff of two listings = what changed in the BIOS.
 """
 import glob, hashlib, json, os, re, struct, sys, uuid
 
@@ -17,7 +18,7 @@ VERSIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "versions")
 
 
 def identify(d):
-    """(info, options) verze firmwaru, jejiz otisk kodu BIOSu sedi na dump; jinak konec."""
+    """(info, options) of the firmware version whose BIOS code fingerprint matches the dump; else exit."""
     for p in sorted(glob.glob(os.path.join(VERSIONS, "*", "info.json"))):
         info = json.load(open(p, encoding="utf-8"))
         c = info["fw_code"]
@@ -27,9 +28,9 @@ def identify(d):
             for q in options:
                 q["opts"] = {int(k): v for k, v in q["opts"].items()}
             return info, options
-    sys.exit("neznamy firmware: otisk kodu BIOSu nesedi na zadnou verzi v " + VERSIONS + ".\n"
-             "Offsety voleb by neplatily, nic nedelam. Novou verzi pridas z dumpu:\n"
-             "  nix develop -c bios/extract.py <full.bin> <id>   (README, Nova verze BIOSu)")
+    sys.exit("unknown firmware: the BIOS code fingerprint matches no version in " + VERSIONS + ".\n"
+             "Option offsets would not be valid, doing nothing. Add a new version from a dump:\n"
+             "  nix develop -c bios/extract.py <full.bin> <id>   (README, New BIOS version)")
 
 
 def fvs(d):
@@ -40,21 +41,21 @@ def fvs(d):
         ln = struct.unpack_from("<Q", d, b + 32)[0]
         if b + ln > len(d) or not d.count(b"NVAR", b, b + ln):
             continue
-        # Dva NVRAM FV (A/B). Po garbage collection se stary oznaci v FFS
-        # hlavicce NVAR store jako MARKED_FOR_UPDATE (state 0xF0 misto 0xF8),
-        # aktivni je ten bez toho priznaku.
+        # Two NVRAM FVs (A/B). After garbage collection the old one is marked in the
+        # FFS header of the NVAR store as MARKED_FOR_UPDATE (state 0xF0 instead of
+        # 0xF8); the active one lacks that flag.
         state = d[b + struct.unpack_from("<H", d, b + 48)[0] + 23]
         if state & 0x08:
             yield b, ln
 
 
 def nvars(d, base, ln):
-    """{(name, guid): bytes} - posledni platna hodnota kazde promenne."""
+    """{(name, guid): bytes} - last valid value of each variable."""
     return {k: d[s:e] for k, (_, s, e) in nvar_locs(d, base, ln).items()}
 
 
 def nvar_locs(d, base, ln):
-    """{(name, guid): (zaznam, zacatek_dat, konec_dat)} posledniho platneho zaznamu."""
+    """{(name, guid): (entry, data_start, data_end)} of the last valid entry."""
     end = base + ln
     pos = d.find(b"NVAR", base, end)
     out = {}
@@ -64,11 +65,11 @@ def nvar_locs(d, base, ln):
         if size < 10 or size == 0xFFFF:
             break
         attr = d[pos + 9]
-        if pos not in seen and attr & 0x80 and not attr & 0x08:   # platny, ne DATA_ONLY
+        if pos not in seen and attr & 0x80 and not attr & 0x08:   # valid, not DATA_ONLY
             p = pos + 10
             if attr & 0x04:
                 guid = str(uuid.UUID(bytes_le=d[p:p + 16])).upper(); p += 16
-            else:   # index do GUID store na konci FV, roste od konce dolu
+            else:   # index into the GUID store at the end of the FV, grows downwards
                 gi = d[p]; p += 1
                 g = end - 16 * (gi + 1)
                 guid = str(uuid.UUID(bytes_le=d[g:g + 16])).upper()
@@ -79,7 +80,7 @@ def nvar_locs(d, base, ln):
                 while d[z:z + 2] != b"\0\0": z += 2
                 name = d[p:z].decode("utf-16le"); p = z + 2
             loc = (pos, p, entry_end(d, pos))
-            # projdi retezec aktualizaci az na posledni platny clanek
+            # walk the update chain to the last valid link
             cur = pos
             while True:
                 nxt = int.from_bytes(d[cur + 6:cur + 9], "little")
@@ -99,7 +100,7 @@ def nvar_locs(d, base, ln):
 def entry_end(d, start):
     size, = struct.unpack_from("<H", d, start + 4)
     end = start + size
-    if d[start + 9] & 0x10:   # EXT_HDR: velikost ext. hlavicky v poslednich 2 B
+    if d[start + 9] & 0x10:   # EXT_HDR: size of the ext. header in the last 2 B
         end -= struct.unpack_from("<H", d, end - 2)[0]
     return end
 
@@ -109,9 +110,9 @@ def fmt(v, opts):
 
 
 def active(d):
-    """(base, len) aktivniho NVRAM store - toho s promennou Setup."""
+    """(base, len) of the active NVRAM store - the one holding the Setup variable."""
     st = [s for s in fvs(d) if any(k[0] == "Setup" for k in nvar_locs(d, *s))]
-    assert len(st) == 1, f"cekam jeden aktivni NVRAM store, nasel jsem {len(st)}"
+    assert len(st) == 1, f"expected one active NVRAM store, found {len(st)}"
     return st[0]
 
 
@@ -121,10 +122,10 @@ def main():
     d = open(sys.argv[1], "rb").read()
     _, options = identify(d)
     best = nvars(d, *active(d))
-    # --tabulka: TSV s menu, tovarni hodnotou, moznostmi a napovedou (pro tabulkovy procesor).
-    table = "--tabulka" in sys.argv
+    # --table: TSV with menu, factory value, choices and help (for a spreadsheet).
+    table = "--table" in sys.argv
     if table:
-        print("menu\tvolba\tpromenna+offset\tbajtu\thodnota\tvychozi\tlisi_se\tmoznosti\tnapoveda")
+        print("menu\toption\tvariable+offset\tbytes\tvalue\tdefault\tdiffers\tchoices\thelp")
     for q in options:
         data = best.get((q["var"], q["guid"]))
         cur = int.from_bytes(data[q["off"]:q["off"] + q["size"]], "little") \

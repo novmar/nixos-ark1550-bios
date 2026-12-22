@@ -1,5 +1,5 @@
 {
-  description = "Advantech ARK-1550 (MIO-5271, BIOS V1.10): zaloha a nastaveni BIOSu ze skriptu, volby BIOSu jako NixOS modul + NixOS ISO";
+  description = "Advantech ARK-1550 (MIO-5271, BIOS V1.10): back up and set the BIOS from a script, BIOS options as a NixOS module + NixOS ISO";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
@@ -9,7 +9,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
       lib = nixpkgs.lib;
 
-      # Extrakce IFR ze Setup modulu (bios/extract.py); v nixpkgs neni.
+      # IFR extraction from the Setup module (bios/extract.py); not in nixpkgs.
       ifrextractor = pkgs.rustPlatform.buildRustPackage rec {
         pname = "ifrextractor";
         version = "1.6.1";
@@ -22,7 +22,7 @@
         cargoHash = "sha256-Co8mzfZJRUCBSEXr65vWbQUtmXZSN1AMgLID/Zo9BVc=";
       };
 
-      # Jen modul, bez ISO: pro dokumentaci voleb a kontrolu standardu.
+      # Module only, without the ISO: for the option docs and the standard check.
       moduleOnly = modules: lib.nixosSystem {
         modules = [ self.nixosModules.default { nixpkgs.hostPlatform = system; } ] ++ modules;
       };
@@ -35,14 +35,14 @@
         default = self.packages.${system}.ark-bios;
         inherit ifrextractor;
         iso = self.nixosConfigurations.ark-bios-iso.config.system.build.isoImage;
-        # nix build .#docs -> markdown se vsemi volbami BIOSu
+        # nix build .#docs -> markdown with all BIOS options
         docs = (pkgs.nixosOptionsDoc {
           options = { inherit ((moduleOnly [ ]).options) ark1550; };
           transformOptions = o: o // { declarations = [ ]; };
         }).optionsCommonMark;
       };
 
-      # Nastaveni z ISO musi dat presne dnesni standard flotily (drive natvrdo v ark-bios.sh).
+      # The ISO settings must give exactly the fleet standard (formerly hardcoded in ark-bios.sh).
       checks.${system}.standard =
         let
           got = self.nixosConfigurations.ark-bios-iso.config.ark1550.bios.lines;
@@ -54,7 +54,7 @@
           ];
         in
         assert lib.assertMsg (lib.sort lib.lessThan got == lib.sort lib.lessThan want)
-          "ISO nastaveni ${toString got} != standard ${toString want}";
+          "ISO settings ${toString got} != standard ${toString want}";
         pkgs.runCommand "standard-ok" { } "touch $out";
 
       devShells.${system}.default = pkgs.mkShell {
