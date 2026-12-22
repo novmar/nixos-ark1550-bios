@@ -27,7 +27,31 @@ true
 
 
 
+## ark1550\.bios\.applyOnBoot
+
+Run ` ark-bios apply -y ` once at boot and print the result to the system
+console (` console=ttyS0 ` → COM1)\. Only on boards reporting SMBIOS board_name
+SHARKBAY (MIO-5271); ` ark-bios ` itself still refuses unknown firmware\.
+Meant for the ISO: boot the stick, read “ARK-BIOS: OK” on the serial console\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## ark1550\.bios\.clearPassword
+
+
 
 Remove the administrator and user password (variable AMITSESetup)\.
 
@@ -3348,8 +3372,6 @@ null
 
 ## ark1550\.bios\.settings\.c7-latency
 
-
-
 **C7 Latency** (menu CPU Configuration), ` Setup+0x060 `, 1 B\.
 
 BIOS help: Configure Short/Long latency for C7
@@ -3377,6 +3399,8 @@ null
 
 
 ## ark1550\.bios\.settings\.cer-pci-express-root-port-1
+
+
 
 **CER** (menu PCI Express Root Port 1), ` Setup+0x0C4 `, 1 B\.
 
@@ -6408,8 +6432,6 @@ null
 
 ## ark1550\.bios\.settings\.device-power-up-delay
 
-
-
 **Device power-up delay** (menu USB Configuration), ` UsbSupport+0x01C `, 1 B\.
 
 How long to wait for a device to report to the controller\. Auto = 100 ms for a root port, per descriptor for hubs\. (manual p\. 35)
@@ -6439,6 +6461,8 @@ null
 
 
 ## ark1550\.bios\.settings\.device-power-up-delay-in-seconds
+
+
 
 **Device power-up delay in seconds** (menu USB Configuration), ` UsbSupport+0x01D `, 1 B\.
 
@@ -9233,8 +9257,6 @@ null
 
 ## ark1550\.bios\.settings\.fastspeed-scl-low-0x27a
 
-
-
 **FastSpeed SCL Low** (menu LPSS Configuration), ` Setup+0x27A `, 2 B\.
 
 BIOS help: FastSpeed SCL Low
@@ -9257,6 +9279,8 @@ null
 
 
 ## ark1550\.bios\.settings\.fastspeedplus-scl-high-0x266
+
+
 
 **FastSpeedPlus SCL High** (menu LPSS Configuration), ` Setup+0x266 `, 2 B\.
 
@@ -11957,8 +11981,6 @@ null
 
 ## ark1550\.bios\.settings\.hot-plug-pci-express-root-port-7
 
-
-
 **Hot Plug** (menu PCI Express Root Port 7), ` Setup+0x10A `, 1 B\.
 
 Hot swapping of a card on PCIe root port 7\. (manual p\. 45)
@@ -11988,6 +12010,8 @@ null
 
 
 ## ark1550\.bios\.settings\.hot-plug-pci-express-root-port-8
+
+
 
 **Hot Plug** (menu PCI Express Root Port 8), ` Setup+0x10B `, 1 B\.
 
@@ -15093,8 +15117,6 @@ null
 
 ## ark1550\.bios\.settings\.memory-scrambler
 
-
-
 **Memory Scrambler** (menu Memory Configuration), ` Setup+0x339 `, 1 B\.
 
 BIOS help: Enable or disable Memory Scrambler support\.
@@ -15122,6 +15144,8 @@ null
 
 
 ## ark1550\.bios\.settings\.memory-thermal-management
+
+
 
 **Memory Thermal Management** (menu Memory Thermal Configuration), ` Setup+0x346 `, 1 B\.
 
@@ -17957,8 +17981,6 @@ null
 
 ## ark1550\.bios\.settings\.parity-0x473
 
-
-
 **Parity** (menu without title), ` Setup+0x473 `, 1 B\.
 
 BIOS help: A parity bit can be sent with the data bits to detect some transmission errors\. Even: parity bit is 0 if the num of 1’s in the data bits is even\. Odd: parity bit is 0 if num of 1’s in the data bits is odd\.  Mark: parity bit is always 1\. Space: Parity bit is always 0\. Mark and Space Parity do not allow for error detection\. They can be used as an additional data bit\.
@@ -17989,6 +18011,8 @@ null
 
 
 ## ark1550\.bios\.settings\.parity-com0
+
+
 
 **Parity** (menu COM0), ` Setup+0x472 `, 1 B\.
 
@@ -21057,8 +21081,6 @@ null
 
 ## ark1550\.bios\.settings\.port-4
 
-
-
 **Port 4** (menu SATA Configuration), ` Setup+0x1DF `, 1 B\.
 
 Turns SATA port 4 on or off\. (manual p\. 31)
@@ -21088,6 +21110,8 @@ null
 
 
 ## ark1550\.bios\.settings\.port-5
+
+
 
 **Port 5** (menu SATA Configuration), ` Setup+0x1E0 `, 1 B\.
 
@@ -23784,8 +23808,6 @@ null
 
 ## ark1550\.bios\.settings\.rmh1
 
-
-
 **RMH1** (menu without title), ` Setup+0x1A2 `, 1 B\.
 
 BIOS help: Enable or disable RMH1\.
@@ -23813,6 +23835,8 @@ null
 
 
 ## ark1550\.bios\.settings\.rmt-crosser-support
+
+
 
 **RMT Crosser Support** (menu Memory Configuration), ` Setup+0x33A `, 1 B\.
 
@@ -26726,8 +26750,6 @@ null
 
 ## ark1550\.bios\.settings\.snoop-latency-ocerride-pci-express-root-port-1
 
-
-
 **Snoop Latency Ocerride** (menu PCI Express Root Port 1), ` Setup+0x12C `, 1 B\.
 
 BIOS help: Snoop Latency Ocerride for PCH PCIE\.
@@ -26756,6 +26778,8 @@ null
 
 
 ## ark1550\.bios\.settings\.snoop-latency-ocerride-pci-express-root-port-2
+
+
 
 **Snoop Latency Ocerride** (menu PCI Express Root Port 2), ` Setup+0x12D `, 1 B\.
 
@@ -29609,8 +29633,6 @@ null
 
 ## ark1550\.bios\.settings\.usb-2-0-pin-13
 
-
-
 **USB 2\.0 PIN \#13** (menu USB Configuration), ` Setup+0x1CC `, 1 B\.
 
 Factory value: ` "Route to EHCI" `\.
@@ -29636,6 +29658,8 @@ null
 
 
 ## ark1550\.bios\.settings\.usb-2-0-pin-2
+
+
 
 **USB 2\.0 PIN \#2** (menu USB Configuration), ` Setup+0x1C1 `, 1 B\.
 
